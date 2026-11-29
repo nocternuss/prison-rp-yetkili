@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -34,24 +34,61 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
 
   <style>
+    :root,
+    html[data-theme="light"] {
+      --bg-page: #f3f5f9;
+      --bg-surface: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f8fafc;
+      --bg-header: rgba(255, 255, 255, 0.92);
+      --bg-chip: #f1f5f9;
+      --bg-sub: rgba(185, 28, 28, 0.06);
+      --bg-box: #ffffff;
+      --border-hairline: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --accent: #b91c1c;
+      --accent-bright: #dc2626;
+      --accent-soft: rgba(220, 38, 38, 0.08);
+      --accent-border: rgba(220, 38, 38, 0.28);
+      --accent-text: #991b1b;
+      --tag-red: #b91c1c;
+      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.045);
+      --shadow-md: 0 12px 28px rgba(15, 23, 42, 0.09);
+      --shadow-card-hover: 0 10px 24px rgba(15, 23, 42, 0.075);
+      --copy-bg: #f8fafc;
+      --copy-bg-hover: rgba(220, 38, 38, 0.08);
+      --copy-bg-done: rgba(220, 38, 38, 0.12);
+    }
 
-    :root {
-      --bg-page: #0c0d10;
-      --bg-surface: #13151a;
-      --bg-card: #171920;
-      --bg-card-hover: #1c1f28;
-      --bg-header: rgba(12, 13, 16, 0.9);
-      --border-hairline: #262933;
-      --border-strong: #343846;
+    html[data-theme="dark"] {
+      --bg-page: #0b0d13;
+      --bg-surface: #111520;
+      --bg-card: #141925;
+      --bg-card-hover: #191f2e;
+      --bg-header: rgba(11, 13, 19, 0.92);
+      --bg-chip: #0f131d;
+      --bg-sub: rgba(204, 0, 0, 0.12);
+      --bg-box: #151a27;
+      --border-hairline: #232a3b;
+      --border-strong: #323b52;
       --text-primary: #f8fafc;
       --text-secondary: #cbd5e1;
       --text-muted: #94a3b8;
       --accent: #cc0000;
       --accent-bright: #ef4444;
       --accent-soft: rgba(204, 0, 0, 0.16);
-      --accent-border: rgba(239, 68, 68, 0.35);
-      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
-      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.5);
+      --accent-border: rgba(239, 68, 68, 0.36);
+      --accent-text: #fca5a5;
+      --tag-red: #ff5c5c;
+      --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.32);
+      --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.5);
+      --shadow-card-hover: 0 12px 26px rgba(0, 0, 0, 0.45);
+      --copy-bg: rgba(255, 255, 255, 0.03);
+      --copy-bg-hover: rgba(204, 0, 0, 0.12);
+      --copy-bg-done: rgba(204, 0, 0, 0.18);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -64,9 +101,18 @@
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
       overflow-x: clip;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
     body.drawer-locked { overflow: hidden; }
-    .search-hidden { display: none !important; }
+    .search-hidden, .view-hidden { display: none !important; }
+
+    @keyframes sectionFadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .is-entering {
+      animation: sectionFadeUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
 
     /* TOP BAR */
     .topbar {
@@ -78,6 +124,7 @@
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-hairline);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
     }
     .topbar-inner {
       max-width: 1320px;
@@ -107,6 +154,7 @@
       color: var(--text-primary);
       cursor: pointer;
       flex-shrink: 0;
+      transition: border-color 0.15s ease, transform 0.15s ease;
     }
     .menu-btn:hover { border-color: var(--accent-bright); }
     .brand-link {
@@ -128,45 +176,56 @@
     }
     .brand-link svg {
       flex-shrink: 0;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.18);
     }
 
     .nav-actions {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       flex-shrink: 0;
     }
-    .nav-switcher {
-      display: flex;
+    .theme-switcher {
+      display: inline-flex;
       align-items: center;
-      background: var(--bg-card);
+      background: var(--bg-chip);
       border: 1px solid var(--border-hairline);
       border-radius: 9px;
       padding: 3px;
       gap: 2px;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
     }
-    .nav-tab {
+    .theme-btn {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
       padding: 5px 9px;
       border-radius: 6px;
-      text-decoration: none;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--text-muted);
+      cursor: pointer;
       white-space: nowrap;
-      transition: background-color 0.15s ease, color 0.15s ease;
+      transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
     }
-    @media (min-width: 640px) { .nav-tab { padding: 6px 11px; font-size: 0.8125rem; } }
-    .nav-tab:hover { color: var(--text-primary); }
-    .nav-tab.is-active {
+    .theme-btn:hover { color: var(--text-primary); }
+    .theme-btn.is-active {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+    }
+    html[data-theme="dark"] .theme-btn.is-active {
       background: var(--accent);
       color: #ffffff;
     }
-    .nav-tab svg { display: none; }
-    @media (min-width: 640px) { .nav-tab svg { display: inline-block; } }
+    .theme-label-full { display: none; }
+    @media (min-width: 600px) {
+      .theme-label-short { display: none; }
+      .theme-label-full { display: inline; }
+    }
 
     .pdf-btn {
       display: inline-flex;
@@ -211,16 +270,16 @@
       }
     }
 
-    /* SIDEBAR & MOBILE DRAWER */
+    /* SIDEBAR & ACCORDION NAVIGATION */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.55);
+      background: rgba(15, 23, 42, 0.45);
       backdrop-filter: blur(2px);
       z-index: 55;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.2s ease;
+      transition: opacity 0.22s ease;
     }
     .drawer-backdrop.is-open { opacity: 1; pointer-events: auto; }
 
@@ -236,10 +295,10 @@
       padding: 16px;
       overflow-y: auto;
       transform: translateX(-105%);
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 10px;
     }
     .sidebar.is-open { transform: translateX(0); }
     @media (min-width: 960px) {
@@ -284,49 +343,108 @@
       cursor: pointer;
     }
 
-    .side-group-title {
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
+    .sidebar-acc {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 10px;
+      padding: 6px;
+      box-shadow: var(--shadow-sm);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+    .acc-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--text-primary);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
       text-transform: uppercase;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+    .acc-trigger:hover { background: var(--bg-card-hover); }
+    .sidebar-acc.is-active-view > .acc-trigger {
+      color: var(--accent-bright);
+    }
+    .acc-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .acc-count {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--bg-chip);
+      border: 1px solid var(--border-hairline);
       color: var(--text-muted);
-      margin-bottom: 8px;
-      padding-left: 8px;
+    }
+    .acc-chevron {
+      color: var(--text-muted);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .sidebar-acc.is-open .acc-chevron {
+      transform: rotate(180deg);
+    }
+    .acc-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .sidebar-acc.is-open .acc-body {
+      grid-template-rows: 1fr;
+    }
+    .acc-inner {
+      overflow: hidden;
     }
     .toc-list {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
+      padding-top: 4px;
     }
     .toc-link {
       display: flex;
       align-items: center;
       gap: 8px;
-      padding: 8px 10px;
-      border-radius: 8px;
+      padding: 7px 9px;
+      border-radius: 7px;
       text-decoration: none;
       color: var(--text-secondary);
-      font-size: 0.875rem;
+      font-size: 0.855rem;
       font-weight: 500;
       border-left: 2px solid transparent;
-      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
     }
     .toc-link:hover {
       background: var(--bg-card-hover);
       color: var(--text-primary);
+      transform: translateX(2px);
     }
     .toc-link.is-active {
       background: var(--accent-soft);
-      color: #fca5a5;
+      color: var(--accent-text);
       border-left-color: var(--accent-bright);
       font-weight: 600;
     }
     .toc-tag {
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 700;
       padding: 2px 6px;
       border-radius: 4px;
-      background: var(--bg-card);
+      background: var(--bg-chip);
       border: 1px solid var(--border-hairline);
       color: var(--text-muted);
       flex-shrink: 0;
@@ -334,7 +452,7 @@
     }
     .toc-link.is-active .toc-tag {
       border-color: var(--accent-border);
-      color: #fecaca;
+      color: var(--accent-text);
     }
     .toc-text {
       min-width: 0;
@@ -342,33 +460,6 @@
       text-overflow: ellipsis;
       white-space: nowrap;
     }
-
-    .side-cross-card {
-      margin-top: 8px;
-      padding: 12px 14px;
-      border-radius: 10px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-hairline);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .side-cross-card p {
-      margin: 0;
-      font-size: 0.8rem;
-      line-height: 1.45;
-      color: var(--text-muted);
-    }
-    .side-cross-link {
-      display: inline-flex;
-      align-items: center;
-      justify-content: space-between;
-      text-decoration: none;
-      font-size: 0.825rem;
-      font-weight: 700;
-      color: #f87171;
-    }
-    .side-cross-link:hover { text-decoration: underline; }
 
     /* MAIN READING CANVAS */
     .main-col {
@@ -384,6 +475,7 @@
       padding: 20px;
       margin-bottom: 20px;
       box-shadow: var(--shadow-sm);
+      transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
     @media (min-width: 640px) { .doc-hero { padding: 26px 28px; } }
     .hero-top {
@@ -423,7 +515,7 @@
       font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: #fca5a5;
+      color: var(--accent-text);
       margin-bottom: 6px;
     }
     .doc-hero h1 {
@@ -441,6 +533,36 @@
       color: var(--text-secondary);
       line-height: 1.6;
     }
+
+    .view-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .view-tab-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-chip);
+      color: var(--text-secondary);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+    }
+    .view-tab-btn:hover {
+      border-color: var(--accent-bright);
+      color: var(--text-primary);
+      transform: translateY(-1px);
+    }
+    .view-tab-btn.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
     .hero-chips {
       display: flex;
       flex-wrap: wrap;
@@ -453,10 +575,10 @@
       font-size: 0.78rem;
       font-weight: 600;
       text-decoration: none;
-      background: var(--bg-page);
+      background: var(--bg-chip);
       border: 1px solid var(--border-hairline);
       color: var(--text-secondary);
-      transition: border-color 0.15s ease, color 0.15s ease;
+      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
     }
     .hero-chip:hover {
       border-color: var(--accent-bright);
@@ -464,9 +586,7 @@
     }
 
     /* SEARCH BAR */
-    .search-bar-wrap {
-      margin-bottom: 24px;
-    }
+    .search-bar-wrap { margin-bottom: 24px; }
     .search-box {
       display: flex;
       align-items: center;
@@ -474,9 +594,9 @@
       background: var(--bg-surface);
       border: 1px solid var(--border-strong);
       border-radius: 10px;
-      padding: 8px 12px;
+      padding: 9px 14px;
       box-shadow: var(--shadow-sm);
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.25s ease;
     }
     .search-box:focus-within {
       border-color: var(--accent-bright);
@@ -506,7 +626,7 @@
     }
     .search-clear {
       border: 1px solid var(--border-hairline);
-      background: var(--bg-page);
+      background: var(--bg-chip);
       color: var(--text-primary);
       font-size: 0.75rem;
       font-weight: 600;
@@ -543,7 +663,7 @@
       border-radius: 8px;
       border: 1px solid var(--accent-border);
       background: var(--accent-soft);
-      color: #fecaca;
+      color: var(--accent-text);
       font-weight: 700;
       font-size: 0.85rem;
       cursor: pointer;
@@ -557,9 +677,7 @@
       border-bottom: 1px solid var(--border-hairline);
     }
     .doc-section:last-of-type { border-bottom: none; }
-    .sec-head {
-      margin-bottom: 18px;
-    }
+    .sec-head { margin-bottom: 18px; }
     .sec-eyebrow {
       display: inline-block;
       font-family: 'Montserrat', sans-serif;
@@ -567,7 +685,7 @@
       font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: #f87171;
+      color: var(--accent-bright);
       margin-bottom: 4px;
     }
     .sec-head h2 {
@@ -585,193 +703,16 @@
       color: var(--text-muted);
     }
 
-    /* === RULES PORTAL CONTENT STYLES === */
-    .modern-card {
-      width: 100%;
-      background: var(--bg-card);
-      border: 1px solid var(--border-hairline);
-      border-radius: 10px;
-      padding: 16px 18px;
-      margin-bottom: 14px;
-      font-size: 0.9375rem;
-      line-height: 1.62;
-      color: var(--text-secondary);
-      box-shadow: var(--shadow-sm);
-    }
-    .modern-card strong { color: var(--text-primary); }
-    .modern-card ul { margin: 8px 0 0 18px; padding: 0; }
-    .modern-card ul li { margin-bottom: 7px; }
-    .modern-card ul li:last-child { margin-bottom: 0; }
-
-    .card-border-crimson { border-left: 4px solid #991b1b; background: #fffafa; }
-    .card-border-emerald { border-left: 4px solid #059669; background: #f0fdf4; color: #14532d; }
-    .card-border-blue { border-left: 4px solid #2563eb; background: #eff6ff; color: #1e3a8a; }
-    .card-border-amber { border-left: 4px solid #d97706; background: #fefce8; color: #713f12; }
-    .card-border-slate { border-left: 4px solid #475569; background: #f8fafc; color: #1e293b; }
-
-    .card-header-badge {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 1rem;
-      font-weight: 800;
-      margin-bottom: 8px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      color: #0f172a;
-    }
-    .badge-tag {
-      font-size: 0.7rem;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 5px;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-    .tag-crimson { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
-    .tag-emerald { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
-    .tag-blue { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
-    .tag-amber { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
-    .tag-dark { background: #0f172a; color: #ffffff; }
-
-    .item-list { display: flex; flex-direction: column; gap: 9px; margin-top: 8px; }
-    .list-row { display: block; font-size: 0.9375rem; line-height: 1.58; }
-    .bullet-dot { color: #991b1b; font-weight: 900; margin-right: 6px; }
-    .row-title { font-weight: 700; color: #0f172a; margin-right: 5px; }
-    .row-text { color: #334155; }
-    .red-pill {
-      color: #991b1b;
-      font-weight: 700;
-      background: #fee2e2;
-      padding: 1px 7px;
-      border-radius: 4px;
-      display: inline-block;
-      border: 1px solid #fca5a5;
-      font-size: 0.85em;
-    }
-
-    .tools-grid, .roles-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-      margin: 12px 0 16px 0;
-    }
-    @media (min-width: 700px) {
-      .tools-grid, .roles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    .tool-card, .role-box {
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      padding: 14px 16px;
-      box-shadow: var(--shadow-sm);
-    }
-    .tool-title, .role-box-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 6px;
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 800;
-      font-size: 0.95rem;
-      color: #0f172a;
-    }
-    .tool-desc, .role-text {
-      font-size: 0.875rem;
-      color: #334155;
-      line-height: 1.55;
-    }
-    .role-name { font-family: 'Montserrat', sans-serif; font-size: 0.98rem; font-weight: 800; color: #0f172a; }
-    .role-badge {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: #991b1b;
-      background: #fee2e2;
-      padding: 2px 8px;
-      border-radius: 5px;
-      border: 1px solid #fca5a5;
-      white-space: nowrap;
-    }
-
-    /* RESPONSIVE TABLES */
-    .table-wrap {
-      margin: 14px 0 16px 0;
-      border-radius: 10px;
-      overflow: hidden;
-      border: 1px solid #cbd5e1;
-      background: #ffffff;
-      box-shadow: var(--shadow-sm);
-    }
-    .table-official {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.9rem;
-    }
-    .table-official th {
-      background: #0f172a;
-      color: #ffffff;
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 700;
-      font-size: 0.78rem;
-      letter-spacing: 0.04em;
-      text-align: left;
-      padding: 11px 14px;
-    }
-    .table-official td {
-      padding: 10px 14px;
-      border-top: 1px solid #cbd5e1;
-      vertical-align: middle;
-      line-height: 1.5;
-    }
-    .row-amber { background: #fefce8; color: #713f12; font-weight: 500; }
-    .row-rose-light { background: #fff1f2; color: #881337; font-weight: 500; }
-    .row-rose-medium { background: #ffe4e6; color: #9f1239; font-weight: 600; }
-    .row-white { background: #ffffff; color: #1e293b; font-weight: 500; }
-
-    @media (max-width: 639px) {
-      .table-wrap { border: none; background: transparent; box-shadow: none; border-radius: 0; }
-      .table-official, .table-official tbody, .table-official tr, .table-official td {
-        display: block;
-        width: 100%;
-      }
-      .table-official thead { display: none; }
-      .table-official tr {
-        border: 1px solid #cbd5e1;
-        border-radius: 10px;
-        margin-bottom: 10px;
-        overflow: hidden;
-        box-shadow: var(--shadow-sm);
-      }
-      .table-official td {
-        border-top: 1px solid rgba(15, 23, 42, 0.08);
-        padding: 9px 12px;
-      }
-      .table-official td:first-child { border-top: none; }
-      .table-official td[data-label]::before {
-        content: attr(data-label);
-        display: block;
-        font-size: 0.68rem;
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        color: #64748b;
-        margin-bottom: 2px;
-      }
-    }
-
-    /* === STAFF PORTAL CONTENT STYLES === */
+    /* STAFF PORTAL CONTENT STYLES */
     .sub-section-label {
       font-family: 'Montserrat', sans-serif;
       font-size: 0.78rem;
       font-weight: 800;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #f87171;
-      background: rgba(204, 0, 0, 0.12);
-      border-left: 3px solid #cc0000;
+      color: var(--accent-text);
+      background: var(--bg-sub);
+      border-left: 3px solid var(--accent-bright);
       padding: 7px 12px;
       border-radius: 4px;
       margin: 0 0 12px 0;
@@ -779,26 +720,18 @@
     .sub-gap { margin-top: 24px; }
     .cards-container { display: flex; flex-direction: column; gap: 14px; }
     .rule-card {
-      background: #15171d;
-      border: 1px solid #262933;
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-left: 3px solid var(--border-strong);
       border-radius: 10px;
       padding: 18px 20px;
       box-shadow: var(--shadow-sm);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.25s ease;
     }
-    .rule-title {
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 800;
-      font-size: 1rem;
-      color: #ffffff;
-      line-height: 1.35;
-    }
-    .en-tag {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.82rem;
-      font-weight: 500;
-      color: #94a3b8;
-      margin-left: 4px;
-      display: inline-block;
+    .rule-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-card-hover);
+      border-left-color: var(--accent-bright);
     }
     .rule-head {
       display: flex;
@@ -806,8 +739,21 @@
       justify-content: space-between;
       gap: 12px;
     }
-    .rule-head .rule-title {
+    .rule-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--text-primary);
+      line-height: 1.35;
       min-width: 0;
+    }
+    .en-tag {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-left: 4px;
+      display: inline-block;
     }
     .copy-reason-btn {
       display: inline-flex;
@@ -815,44 +761,40 @@
       gap: 4px;
       padding: 4px 8px;
       border-radius: 6px;
-      border: 1px solid #262933;
-      background: transparent;
-      color: #94a3b8;
+      border: 1px solid var(--border-hairline);
+      background: var(--copy-bg);
+      color: var(--text-muted);
       font-family: 'Inter', sans-serif;
       font-size: 0.75rem;
       font-weight: 600;
       line-height: 1.2;
       cursor: pointer;
       flex-shrink: 0;
-      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+      transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease, transform 0.12s ease;
     }
     .copy-reason-btn:hover {
-      border-color: rgba(239, 68, 68, 0.45);
-      background: rgba(204, 0, 0, 0.12);
-      color: #f8fafc;
+      border-color: var(--accent-border);
+      background: var(--copy-bg-hover);
+      color: var(--text-primary);
     }
+    .copy-reason-btn:active { transform: scale(0.96); }
     .copy-reason-btn:focus-visible {
-      outline: 2px solid #ef4444;
+      outline: 2px solid var(--accent-bright);
       outline-offset: 2px;
     }
-    .copy-reason-btn .icon-check {
-      display: none;
-    }
+    .copy-reason-btn .icon-check { display: none; }
     .copy-reason-btn.is-copied {
-      border-color: rgba(239, 68, 68, 0.55);
-      background: rgba(204, 0, 0, 0.16);
-      color: #fecaca;
+      border-color: var(--accent-border);
+      background: var(--copy-bg-done);
+      color: var(--accent-text);
     }
-    .copy-reason-btn.is-copied .icon-copy {
-      display: none;
-    }
-    .copy-reason-btn.is-copied .icon-check {
-      display: inline-block;
-    }
+    .copy-reason-btn.is-copied .icon-copy { display: none; }
+    .copy-reason-btn.is-copied .icon-check { display: inline-block; }
+
     .rule-desc {
       font-size: 0.9rem;
-      color: #cbd5e1;
-      margin: 6px 0 10px 0;
+      color: var(--text-secondary);
+      margin: 7px 0 11px 0;
       line-height: 1.55;
     }
     .sanction-list { display: flex; flex-direction: column; gap: 7px; }
@@ -864,35 +806,42 @@
       font-size: 0.9rem;
       line-height: 1.5;
     }
-    .bullet { color: #ef4444; font-weight: 900; margin-right: 4px; }
-    .sanction-label { font-weight: 700; color: #ffffff; }
-    .sanction-text { color: #e2e8f0; }
+    .bullet { color: var(--accent-bright); font-weight: 900; margin-right: 4px; }
+    .sanction-label { font-weight: 700; color: var(--text-primary); }
+    .sanction-text { color: var(--text-secondary); }
     .sanction-tag {
-      color: #ff4d4d;
+      color: var(--tag-red);
       font-weight: 700;
       font-size: 0.82rem;
       margin-left: 4px;
       display: inline-block;
     }
-    .note-tag {
-      color: #94a3b8;
+    .reason-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 5px;
+      background: var(--bg-chip);
+      border: 1px solid var(--border-hairline);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.8rem;
-      margin-left: 4px;
+      color: var(--accent-text);
     }
 
     .directive-box, .protocol-box, .harmful-box, .notice-card {
-      background: #171920;
-      border: 1px solid #2a2e39;
-      border-left: 4px solid #cc0000;
+      background: var(--bg-box);
+      border: 1px solid var(--border-hairline);
+      border-left: 4px solid var(--accent);
       border-radius: 10px;
       padding: 16px 18px;
       margin-top: 16px;
+      box-shadow: var(--shadow-sm);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
     }
     .directive-header, .protocol-header, .harmful-header, .notice-title {
       font-family: 'Montserrat', sans-serif;
       font-size: 0.92rem;
       font-weight: 800;
-      color: #ffffff;
+      color: var(--text-primary);
       margin-bottom: 8px;
       line-height: 1.35;
     }
@@ -900,18 +849,20 @@
       font-family: 'Inter', sans-serif;
       font-size: 0.78rem;
       font-weight: 500;
-      color: #94a3b8;
+      color: var(--text-muted);
     }
     .directive-desc, .harmful-desc, .notice-desc {
       font-size: 0.88rem;
-      color: #cbd5e1;
+      color: var(--text-secondary);
       line-height: 1.58;
     }
-    .directive-desc strong, .harmful-desc strong, .notice-desc strong, .protocol-text strong { color: #ffffff; }
+    .directive-desc strong, .harmful-desc strong, .notice-desc strong, .protocol-text strong {
+      color: var(--text-primary);
+    }
     .protocol-list { display: flex; flex-direction: column; gap: 8px; }
-    .protocol-item { font-size: 0.88rem; line-height: 1.55; color: #cbd5e1; }
-    .protocol-label { font-weight: 700; color: #ffffff; margin-right: 4px; }
-    .protocol-text { color: #cbd5e1; }
+    .protocol-item { font-size: 0.88rem; line-height: 1.55; color: var(--text-secondary); }
+    .protocol-label { font-weight: 700; color: var(--text-primary); margin-right: 4px; }
+    .protocol-text { color: var(--text-secondary); }
 
     /* FOOTER & BACK TO TOP */
     .site-footer {
@@ -927,7 +878,7 @@
       color: var(--text-muted);
     }
     .site-footer a {
-      color: #f87171;
+      color: var(--accent-bright);
       font-weight: 600;
       text-decoration: none;
     }
@@ -951,7 +902,7 @@
       opacity: 0;
       pointer-events: none;
       transform: translateY(10px);
-      transition: opacity 0.2s ease, transform 0.2s ease, border-color 0.15s ease;
+      transition: opacity 0.2s ease, transform 0.2s ease, border-color 0.15s ease, background-color 0.25s ease;
       z-index: 40;
     }
     .scroll-top-btn.is-visible {
@@ -960,10 +911,6 @@
       transform: translateY(0);
     }
     .scroll-top-btn:hover { border-color: var(--accent-bright); }
-
-    .sidebar-group { margin-bottom: 18px; }
-    .sidebar-group:last-child { margin-bottom: 0; }
-
   </style>
 </head>
 <body>
@@ -980,6 +927,16 @@
       </div>
 
       <div class="nav-actions">
+        <div class="theme-switcher" role="group" aria-label="Tema versiyonu seç">
+          <button type="button" class="theme-btn is-active" data-theme-btn="light" title="Versiyon 1: Ferah Beyaz">
+            <span class="theme-label-full">Ferah Beyaz</span>
+            <span class="theme-label-short">Beyaz</span>
+          </button>
+          <button type="button" class="theme-btn" data-theme-btn="dark" title="Versiyon 2: Zengin Koyu">
+            <span class="theme-label-full">Zengin Koyu</span>
+            <span class="theme-label-short">Koyu</span>
+          </button>
+        </div>
         <a href="./downloads/staff.pdf" class="pdf-btn" download title="PDF olarak indir">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span class="pdf-label">PDF</span>
         </a>
@@ -992,33 +949,61 @@
   <div class="shell">
     <aside id="sidebar" class="sidebar" aria-label="Bölüm Listesi">
       <div class="drawer-head">
-        <span class="drawer-title">Bölümler</span>
+        <span class="drawer-title">Kategoriler</span>
         <button id="drawer-close" class="drawer-close" type="button" aria-label="Menüyü kapat">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
 
-      <div class="sidebar-group">
-        <div class="side-group-title">Oyun İçi Kurallar</div>
-        <nav class="toc-list">
-                    <a class="toc-link is-active" href="#sozel"><span class="toc-tag">VERBAL</span><span class="toc-text">Sözel İhlaller</span></a>
-          <a class="toc-link" href="#rol-yapma"><span class="toc-tag">ROLEPLAY</span><span class="toc-text">Rol Yapma</span></a>
-          <a class="toc-link" href="#yetkili-iliskileri"><span class="toc-tag">INTERSTAFF</span><span class="toc-text">Yetkili İlişkileri</span></a>
-          <a class="toc-link" href="#ses"><span class="toc-tag">SES / MIC</span><span class="toc-text">Ses Kuralları</span></a>
-          <a class="toc-link" href="#flort-rp"><span class="toc-tag">FRP / 18+</span><span class="toc-text">Flört RP / 18+</span></a>
-          <a class="toc-link" href="#zararli"><span class="toc-tag">HARMFUL</span><span class="toc-text">Zararlı Eylemler</span></a>
-          <a class="toc-link" href="#diger-yaptirimlar"><span class="toc-tag">DİĞER</span><span class="toc-text">Diğer Yaptırımlar</span></a>
-        </nav>
+      <div class="sidebar-acc is-open is-active-view" data-acc-view="game">
+        <button type="button" class="acc-trigger" aria-expanded="true">
+          <span>Oyun İçi Kurallar</span>
+          <span class="acc-meta"><span class="acc-count">45</span><svg class="acc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </button>
+        <div class="acc-body">
+          <div class="acc-inner">
+            <nav class="toc-list">
+                            <a class="toc-link is-active" href="#sozel" data-target-view="game"><span class="toc-tag">VERBAL</span><span class="toc-text">Sözel İhlaller</span></a>
+              <a class="toc-link" href="#rol-yapma" data-target-view="game"><span class="toc-tag">ROLEPLAY</span><span class="toc-text">Rol Yapma</span></a>
+              <a class="toc-link" href="#yetkili-iliskileri" data-target-view="game"><span class="toc-tag">INTERSTAFF</span><span class="toc-text">Yetkili İlişkileri</span></a>
+              <a class="toc-link" href="#ses" data-target-view="game"><span class="toc-tag">SES / MIC</span><span class="toc-text">Ses Kuralları</span></a>
+              <a class="toc-link" href="#flort-rp" data-target-view="game"><span class="toc-tag">FRP / 18+</span><span class="toc-text">Flört RP / 18+</span></a>
+              <a class="toc-link" href="#zararli" data-target-view="game"><span class="toc-tag">HARMFUL</span><span class="toc-text">Zararlı Eylemler</span></a>
+              <a class="toc-link" href="#diger-yaptirimlar" data-target-view="game"><span class="toc-tag">DİĞER</span><span class="toc-text">Diğer Yaptırımlar</span></a>
+            </nav>
+          </div>
+        </div>
       </div>
 
-      <div class="sidebar-group">
-        <div class="side-group-title">Discord Kuralları</div>
-        <nav class="toc-list">
-                    <a class="toc-link" href="#discord-verbal"><span class="toc-tag">DC VERBAL</span><span class="toc-text">Discord Sözel</span></a>
-          <a class="toc-link" href="#discord-profile"><span class="toc-tag">DC PROFILE</span><span class="toc-text">Discord Profil</span></a>
-          <a class="toc-link" href="#discord-audio"><span class="toc-tag">DC AUDIO</span><span class="toc-text">Discord Ses</span></a>
-          <a class="toc-link" href="#discord-harmful"><span class="toc-tag">DC HARMFUL</span><span class="toc-text">Discord Zararlı</span></a>
-        </nav>
+      <div class="sidebar-acc" data-acc-view="esaslar">
+        <button type="button" class="acc-trigger" aria-expanded="false">
+          <span>Uygulama Esasları</span>
+          <span class="acc-meta"><span class="acc-count">4</span><svg class="acc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </button>
+        <div class="acc-body">
+          <div class="acc-inner">
+            <nav class="toc-list">
+                            <a class="toc-link" href="#genel-esaslar" data-target-view="esaslar"><span class="toc-tag">GENEL</span><span class="toc-text">Uygulama Esasları</span></a>
+            </nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-acc" data-acc-view="discord">
+        <button type="button" class="acc-trigger" aria-expanded="false">
+          <span>Discord Kuralları</span>
+          <span class="acc-meta"><span class="acc-count">21</span><svg class="acc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </button>
+        <div class="acc-body">
+          <div class="acc-inner">
+            <nav class="toc-list">
+                            <a class="toc-link" href="#discord-verbal" data-target-view="discord"><span class="toc-tag">VERBAL</span><span class="toc-text">Discord Sözel</span></a>
+              <a class="toc-link" href="#discord-profile" data-target-view="discord"><span class="toc-tag">PROFILE</span><span class="toc-text">Discord Profil</span></a>
+              <a class="toc-link" href="#discord-audio" data-target-view="discord"><span class="toc-tag">AUDIO</span><span class="toc-text">Discord Ses</span></a>
+              <a class="toc-link" href="#discord-harmful" data-target-view="discord"><span class="toc-tag">HARMFUL</span><span class="toc-text">Discord Zararlı</span></a>
+            </nav>
+          </div>
+        </div>
       </div>
     </aside>
 
@@ -1033,16 +1018,21 @@
             </div>
           </div>
         </div>
-        <p class="hero-lead">Oyun İçi ve Discord kuralları için kademeli yaptırım rehberi, İngilizce ceza gerekçeleri ve kanıt protokolleri.</p>
+        <p class="hero-lead">Resmi Prison RP Staff Sanction Book'a göre güncellenmiş Oyun İçi, Discord ve Uygulama Esasları rehberi.</p>
+        <div class="view-tabs" role="tablist" aria-label="Bölüm görünümü seç">
+          <button type="button" class="view-tab-btn is-active" data-view-tab="game">Oyun İçi Kurallar (45)</button>
+          <button type="button" class="view-tab-btn" data-view-tab="esaslar">Uygulama Esasları</button>
+          <button type="button" class="view-tab-btn" data-view-tab="discord">Discord Kuralları (21)</button>
+        </div>
         <div class="hero-chips">
-          <a class="hero-chip" href="#sozel">Sözel İhlaller</a><a class="hero-chip" href="#rol-yapma">Rol Yapma</a><a class="hero-chip" href="#yetkili-iliskileri">Yetkili İlişkileri</a><a class="hero-chip" href="#ses">Ses Kuralları</a><a class="hero-chip" href="#flort-rp">Flört RP / 18+</a><a class="hero-chip" href="#zararli">Zararlı Eylemler</a><a class="hero-chip" href="#diger-yaptirimlar">Diğer Yaptırımlar</a><a class="hero-chip" href="#discord-verbal">Discord Kuralları</a>
+          <a class="hero-chip view-hidden" href="#genel-esaslar" data-chip-view="esaslar">Uygulama Esasları</a><a class="hero-chip" href="#sozel" data-chip-view="game">Sözel İhlaller</a><a class="hero-chip" href="#rol-yapma" data-chip-view="game">Rol Yapma</a><a class="hero-chip" href="#yetkili-iliskileri" data-chip-view="game">Yetkili İlişkileri</a><a class="hero-chip" href="#ses" data-chip-view="game">Ses Kuralları</a><a class="hero-chip" href="#flort-rp" data-chip-view="game">Flört RP / 18+</a><a class="hero-chip" href="#zararli" data-chip-view="game">Zararlı Eylemler</a><a class="hero-chip" href="#diger-yaptirimlar" data-chip-view="game">Diğer Yaptırımlar</a><a class="hero-chip view-hidden" href="#discord-verbal" data-chip-view="discord">Discord Sözel</a><a class="hero-chip view-hidden" href="#discord-profile" data-chip-view="discord">Discord Profil</a><a class="hero-chip view-hidden" href="#discord-audio" data-chip-view="discord">Discord Ses</a><a class="hero-chip view-hidden" href="#discord-harmful" data-chip-view="discord">Discord Zararlı</a>
         </div>
       </section>
 
       <div class="search-bar-wrap">
         <div class="search-box">
           <span class="search-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
-          <input id="doc-search" class="search-input" type="search" placeholder="Kural, yaptırım veya kavram ara... (Örn: Freekill, Timeout, Dox, 30 günlük)" autocomplete="off" aria-label="Belge içinde ara">
+          <input id="doc-search" class="search-input" type="search" placeholder="Tüm kurallarda ara... (Örn: Freekill, Timeout, Dox, 30 gün)" autocomplete="off" aria-label="Belge içinde ara">
           <span id="search-status" class="search-status"></span>
           <button id="search-clear" class="search-clear" type="button" hidden>Temizle</button>
           <span class="search-kbd" aria-hidden="true">/</span>
@@ -1054,7 +1044,66 @@
         <button id="reset-search-btn" class="reset-btn" type="button">Aramayı Sıfırla</button>
       </div>
 
-      <section class="doc-section" id="sozel" aria-labelledby="heading-sozel">
+      <section class="doc-section view-hidden" id="genel-esaslar" data-view="esaslar" aria-labelledby="heading-genel-esaslar">
+        <div class="sec-head">
+          <span class="sec-eyebrow">STAFF SANCTION BOOK · GENEL ESASLAR</span>
+          <h2 id="heading-genel-esaslar">Uygulama Esasları, Süre Aşımı ve Kanıt Kuralları</h2>
+          <p class="sec-desc">Resmi Prison RP Staff Team yaptırım kitabına göre ceza araçları, 30/90 gün sicil düşümü, klip şartları ve İngilizce gerekçe formatı.</p>
+        </div>
+        <div class="sec-body">
+          <div class="cards-container">
+    <div class="rule-card staff-card">
+      <div class="rule-head">
+        <div class="rule-title">Sanction Tools <span class='en-tag'>(Yaptırım Araçları)</span></div>
+        <button type="button" class="copy-reason-btn" data-copy="Notify / Warn / Kick / Timeout / Ban" aria-label="Kopyala: Notify / Warn / Kick / Timeout / Ban" title="Kopyala">
+          <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span class="copy-btn-label">Kopyala</span>
+        </button>
+      </div>
+      <div class="rule-desc">Her yaptırımın amacı oyuncuyu gereksiz cezalandırmak değil, davranışı düzeltip sunucuyu adil ve keyifli tutmaktır.</div>
+      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">Bildirim:</span><span class="sanction-text">Oyun içi eğitici hatırlatma. Küçük ihlallerde ilk adımda kullanılır.<span class="sanction-tag">(Notify)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">Uyarı:</span><span class="sanction-text">Oyuncunun sicil dosyasına işlenen resmi uyarı.<span class="sanction-tag">(Warn)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">Sunucudan Atma:</span><span class="sanction-text">İhlali anında durdurur; oyuncu tekrar giriş yapabilir.<span class="sanction-tag">(Kick)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">Zaman Aşımı:</span><span class="sanction-text">Yalnızca Discord&#x27;da uygulanır. Üyeyi 1, 3 veya 7 gün susturur.<span class="sanction-tag">(Timeout)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">Yasaklama:</span><span class="sanction-text">Oyun içinde 3, 7, 14 veya 30 gün. Kalıcı yasaklama yalnızca kural merdiveninde yazıyorsa verilir.<span class="sanction-tag">(Ban)</span></span></div></div>
+    </div>
+    <div class="rule-card staff-card">
+      <div class="rule-head">
+        <div class="rule-title">Expiration Rules <span class='en-tag'>(Sicil ve Süre Aşımı Kuralları (30 / 90 Gün))</span></div>
+        <button type="button" class="copy-reason-btn" data-copy="30 Days (Notify/Warn/Kick) | 90 Days (Ban)" aria-label="Kopyala: 30 Days (Notify/Warn/Kick) | 90 Days (Ban)" title="Kopyala">
+          <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span class="copy-btn-label">Kopyala</span>
+        </button>
+      </div>
+      <div class="rule-desc">Süresi dolan eski cezalar oyuncunun dosyasında kalır ancak kademe merdiveni hesabına dahil edilmez. İşlem yapmadan önce tarihleri mutlaka kontrol edin.</div>
+      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">30 Gün Kuralı:</span><span class="sanction-text">30 günden eski Notify, Warn ve Kick cezaları merdiven hesabında sayılmaz.<span class="sanction-tag">(Notify / Warn / Kick)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">90 Gün Kuralı:</span><span class="sanction-text">90 günden eski Ban cezaları merdiven hesabında sayılmaz.<span class="sanction-tag">(Ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">Örnek Uygulama:</span><span class="sanction-text">40 gün önce Freekill nedeniyle Warn almış bir oyuncu bugün tekrar Freekill yaparsa, bu durum yeniden 1. İhlal sayılır.</span></div></div>
+    </div>
+    <div class="rule-card staff-card">
+      <div class="rule-head">
+        <div class="rule-title">Proof and Clips <span class='en-tag'>(Kanıt ve Klip Kuralları)</span></div>
+        <button type="button" class="copy-reason-btn" data-copy="No proof, no ban" aria-label="Kopyala: No proof, no ban" title="Kopyala">
+          <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span class="copy-btn-label">Kopyala</span>
+        </button>
+      </div>
+      <div class="rule-desc">Her ban gerekçesinde mutlaka klip, ekran görüntüsü veya log bağlantısı bulunmalıdır.</div>
+      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">No proof, no ban:</span><span class="sanction-text">Geçerli kanıt olmadan ban uygulanamaz; kanıtsız durumda en fazla Uyarı verilebilir.<span class="sanction-tag">(Warn)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">Bağlam Gerektiren Durumlar (~20 sn):</span><span class="sanction-text">Rol yapma kurallarının çoğu eylemin öncesini gösteren ~20 saniyelik (15–30 sn olabilir) net klip gerektirir; kesik veya anlaşılmaz klipler kabul edilmez.</span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">Tek Eylem Yeterli:</span><span class="sanction-text">Öncesi ne olursa olsun kural ihlali sayılan ağır durumlarda eylemin kendisini gösteren klip veya ekran görüntüsü ban için yeterlidir.</span></div></div>
+    </div>
+    <div class="rule-card staff-card">
+      <div class="rule-head">
+        <div class="rule-title">Reason Format &amp; Staff Rules <span class='en-tag'>(İngilizce Gerekçe Formatı &amp; Yetkili Uygulama Kuralları)</span></div>
+        <button type="button" class="copy-reason-btn" data-copy="Offense | step | duration | proof" aria-label="Kopyala: Offense | step | duration | proof" title="Kopyala">
+          <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span class="copy-btn-label">Kopyala</span>
+        </button>
+      </div>
+      <div class="rule-desc">Tüm oyun içi yaptırımlar diğer bölgelerdeki yetkililerin de anlayabilmesi için İngilizce kaydedilmelidir.</div>
+      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">Gerekçe Formatı:</span><span class="sanction-text">Offense | step | duration | proof (Örn: Freekill | 5th offense | 7-day ban | clip link)</span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">Tekrar Kuralı (Repeat):</span><span class="sanction-text">Son basamağa ulaşan oyuncunun sonraki her ihlalinde aynı son basamak tekrarlanır; merdivende yoksa asla kalıcı bana dönüşmez.</span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">Tek Olay, Tek Yaptırım:</span><span class="sanction-text">Aynı sahnede birden fazla ihlal varsa yalnızca en ağır olan uygulanır, cezalar üst üste yığılmaz.</span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1 Basamak Esneklik:</span><span class="sanction-text">Ciddiyete ve bağlama göre 1 basamak yukarı veya aşağı çıkılabilir; merdiven ulaşmadan asla kalıcı ban atılmaz.</span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">Kalıcı Ban &amp; İtiraz:</span><span class="sanction-text">Kalıcı ban yalnızca Junior Admin ve üzeri tarafından kanıt loglara işlenerek verilir. Blacklist banlara itiraz edilemez; tereddütte Staff Manager’a danışın.<span class="sanction-tag">(Ban)</span></span></div></div>
+    </div>
+          </div>
+        </div>
+      </section>
+      <section class="doc-section" id="sozel" data-view="game" aria-labelledby="heading-sozel">
         <div class="sec-head">
           <span class="sec-eyebrow">VERBAL</span>
           <h2 id="heading-sozel">1. Sözel İhlaller</h2>
@@ -1065,7 +1114,7 @@
     <div class="rule-card staff-card">
       <div class="rule-head">
         <div class="rule-title">Disrespect Towards a Player <span class='en-tag'>(Oyuncuya Yönelik Saygısızlık)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Disrespect Towards a Player" aria-label="İngilizce ceza sebebini kopyala: Disrespect Towards a Player" title="İngilizce ceza sebebini kopyala">
+        <button type="button" class="copy-reason-btn" data-copy="Disrespect Towards a Player" aria-label="Kopyala: Disrespect Towards a Player" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
@@ -1077,7 +1126,7 @@
     <div class="rule-card staff-card">
       <div class="rule-head">
         <div class="rule-title">Insults Towards a Player <span class='en-tag'>(Oyuncuya Yönelik Hakaret)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Insults Towards a Player" aria-label="İngilizce ceza sebebini kopyala: Insults Towards a Player" title="İngilizce ceza sebebini kopyala">
+        <button type="button" class="copy-reason-btn" data-copy="Insults Towards a Player" aria-label="Kopyala: Insults Towards a Player" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
@@ -1089,7 +1138,7 @@
     <div class="rule-card staff-card">
       <div class="rule-head">
         <div class="rule-title">Repeated Provocation <span class='en-tag'>(Sürekli Kışkırtma)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Repeated Provocation" aria-label="İngilizce ceza sebebini kopyala: Repeated Provocation" title="İngilizce ceza sebebini kopyala">
+        <button type="button" class="copy-reason-btn" data-copy="Repeated Provocation" aria-label="Kopyala: Repeated Provocation" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
@@ -1101,7 +1150,7 @@
     <div class="rule-card staff-card">
       <div class="rule-head">
         <div class="rule-title">Harassment <span class='en-tag'>(Taciz)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Harassment" aria-label="İngilizce ceza sebebini kopyala: Harassment" title="İngilizce ceza sebebini kopyala">
+        <button type="button" class="copy-reason-btn" data-copy="Harassment" aria-label="Kopyala: Harassment" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
@@ -1113,7 +1162,7 @@
     <div class="rule-card staff-card">
       <div class="rule-head">
         <div class="rule-title">Discriminatory Remarks (Racism, Homophobia, Antisemitism, etc.) <span class='en-tag'>(Ayrımcı İfadeler)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Discriminatory Remarks (Racism, Homophobia, Antisemitism, etc.)" aria-label="İngilizce ceza sebebini kopyala: Discriminatory Remarks (Racism, Homophobia, Antisemitism, etc.)" title="İngilizce ceza sebebini kopyala">
+        <button type="button" class="copy-reason-btn" data-copy="Discriminatory Remarks (Racism, Homophobia, Antisemitism, etc.)" aria-label="Kopyala: Discriminatory Remarks (Racism, Homophobia, Antisemitism, etc.)" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
@@ -1125,7 +1174,7 @@
     <div class="rule-card staff-card">
       <div class="rule-head">
         <div class="rule-title">Targeted Hate <span class='en-tag'>(Hedefli Nefret Söylemi)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Targeted Hate" aria-label="İngilizce ceza sebebini kopyala: Targeted Hate" title="İngilizce ceza sebebini kopyala">
+        <button type="button" class="copy-reason-btn" data-copy="Targeted Hate" aria-label="Kopyala: Targeted Hate" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
@@ -1137,7 +1186,7 @@
     <div class="rule-card staff-card">
       <div class="rule-head">
         <div class="rule-title">IRL Threats / Threats to Dox <span class='en-tag'>(Gerçek Hayata Yönelik Tehditler / Dox Tehdidi)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="IRL Threats / Threats to Dox" aria-label="İngilizce ceza sebebini kopyala: IRL Threats / Threats to Dox" title="İngilizce ceza sebebini kopyala">
+        <button type="button" class="copy-reason-btn" data-copy="IRL Threats / Threats to Dox" aria-label="Kopyala: IRL Threats / Threats to Dox" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
@@ -1147,34 +1196,9 @@
       <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">İlk sefer:</span><span class="sanction-text">Kalıcı Yasaklama<span class="sanction-tag">(Ban)</span></span></div></div>
     </div>
           </div>
-  <div class="protocol-box">
-    <div class="protocol-header">STAFF CEZA İŞLEM VE KANIT PROTOKOLÜ <span class="protocol-en">(STAFF APPLICATION PROTOCOL)</span></div>
-    <div class="protocol-list">
-      <div class="protocol-item">
-        <span class="bullet">•</span>
-        <span class="protocol-label">İngilizce Gerekçe Formatı:</span>
-        <span class="protocol-text">Tüm oyun içi yaptırımlar İngilizce kaydedilmelidir: <strong>Offense | step | duration | proof</strong> (Örn: <strong>Freekill | 5th offense | 7-day ban | clip link</strong>).</span>
-      </div>
-      <div class="protocol-item">
-        <span class="bullet">•</span>
-        <span class="protocol-label">30 / 90 Gün Süre Aşımı:</span>
-        <span class="protocol-text"><strong>30 gün</strong>den eski Notify, Warn ve Kick ile <strong>90 gün</strong>den eski Ban cezaları merdiven hesabında sayılmaz.</span>
-      </div>
-      <div class="protocol-item">
-        <span class="bullet">•</span>
-        <span class="protocol-label">Kanıt Yoksa Ban Yok (~20 sn Klip):</span>
-        <span class="protocol-text">Her ban için klip, ekran görüntüsü veya log bağlantısı zorunludur (RP ihlallerinde öncesini gösteren ~20 sn klip). Kanıt yoksa maksimum ceza <strong>Warn</strong>'dır.</span>
-      </div>
-      <div class="protocol-item">
-        <span class="bullet">•</span>
-        <span class="protocol-label">Tek Olay, Tek Yaptırım &amp; Yetki:</span>
-        <span class="protocol-text">Aynı sahnede birden fazla ihlal varsa yalnızca en ağır olan uygulanır. Kalıcı ban yetkisi <strong>Junior Admin ve üzeri</strong>ne aittir; <strong>Blacklist</strong> banlara itiraz edilemez.</span>
-      </div>
-    </div>
-  </div>
         </div>
       </section>
-      <section class="doc-section" id="rol-yapma" aria-labelledby="heading-rol-yapma">
+      <section class="doc-section" id="rol-yapma" data-view="game" aria-labelledby="heading-rol-yapma">
         <div class="sec-head">
           <span class="sec-eyebrow">ROLEPLAY</span>
           <h2 id="heading-rol-yapma">2. Rol Yapma &amp; Çatışma İhlalleri</h2>
@@ -1186,7 +1210,7 @@
     <div class="rule-card staff-card">
       <div class="rule-head">
         <div class="rule-title">Unintentional FailRP (NoFear, NoPain, minor RP mistakes) <span class='en-tag'>(Kasıtsız Hatalı Rol Yapma)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Unintentional FailRP (NoFear, NoPain, minor RP mistakes)" aria-label="İngilizce ceza sebebini kopyala: Unintentional FailRP (NoFear, NoPain, minor RP mistakes)" title="İngilizce ceza sebebini kopyala">
+        <button type="button" class="copy-reason-btn" data-copy="Unintentional FailRP (NoFear, NoPain, minor RP mistakes)" aria-label="Kopyala: Unintentional FailRP (NoFear, NoPain, minor RP mistakes)" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
@@ -1198,7 +1222,7 @@
     <div class="rule-card staff-card">
       <div class="rule-head">
         <div class="rule-title">Intentional FailRP / Troll RP <span class='en-tag'>(Kasıtlı Hatalı Rol Yapma / Troll RP)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Intentional FailRP / Troll RP" aria-label="İngilizce ceza sebebini kopyala: Intentional FailRP / Troll RP" title="İngilizce ceza sebebini kopyala">
+        <button type="button" class="copy-reason-btn" data-copy="Intentional FailRP / Troll RP" aria-label="Kopyala: Intentional FailRP / Troll RP" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
@@ -1210,7 +1234,7 @@
     <div class="rule-card staff-card">
       <div class="rule-head">
         <div class="rule-title">Freekill / Freeshoot / Freearrest / Freecuff / Freepunch / Freetase <span class='en-tag'>(Sebepsiz Eylemler)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Freekill / Freeshoot / Freearrest / Freecuff / Freepunch / Freetase" aria-label="İngilizce ceza sebebini kopyala: Freekill / Freeshoot / Freearrest / Freecuff / Freepunch / Freetase" title="İngilizce ceza sebebini kopyala">
+        <button type="button" class="copy-reason-btn" data-copy="Freekill / Freeshoot / Freearrest / Freecuff / Freepunch / Freetase" aria-label="Kopyala: Freekill / Freeshoot / Freearrest / Freecuff / Freepunch / Freetase" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
@@ -1222,7 +1246,7 @@
     <div class="rule-card staff-card">
       <div class="rule-head">
         <div class="rule-title">Mass Freekill <span class='en-tag'>(Toplu Sebepsiz Öldürme)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Mass Freekill" aria-label="İngilizce ceza sebebini kopyala: Mass Freekill" title="İngilizce ceza sebebini kopyala">
+        <button type="button" class="copy-reason-btn" data-copy="Mass Freekill" aria-label="Kopyala: Mass Freekill" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
@@ -1234,7 +1258,7 @@
     <div class="rule-card staff-card">
       <div class="rule-head">
         <div class="rule-title">Refusing an RP Scene <span class='en-tag'>(Rol Yapma Sahnesini Reddetme)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Refusing an RP Scene" aria-label="İngilizce ceza sebebini kopyala: Refusing an RP Scene" title="İngilizce ceza sebebini kopyala">
+        <button type="button" class="copy-reason-btn" data-copy="Refusing an RP Scene" aria-label="Kopyala: Refusing an RP Scene" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
@@ -1246,7 +1270,7 @@
     <div class="rule-card staff-card">
       <div class="rule-head">
         <div class="rule-title">Warden: Abuse of Demotion / Removing a Role Without Valid Reason <span class='en-tag'>(Warden: Geçersiz Sebeple Görevden Alma / Rütbe Düşürme)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Warden: Abuse of Demotion / Removing a Role Without Valid Reason" aria-label="İngilizce ceza sebebini kopyala: Warden: Abuse of Demotion / Removing a Role Without Valid Reason" title="İngilizce ceza sebebini kopyala">
+        <button type="button" class="copy-reason-btn" data-copy="Warden: Abuse of Demotion / Removing a Role Without Valid Reason" aria-label="Kopyala: Warden: Abuse of Demotion / Removing a Role Without Valid Reason" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
@@ -1261,7 +1285,7 @@
     <div class="rule-card staff-card">
       <div class="rule-head">
         <div class="rule-title">Abusive Cop Baiting <span class='en-tag'>(Aşırı Polis Kışkırtma)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Abusive Cop Baiting" aria-label="İngilizce ceza sebebini kopyala: Abusive Cop Baiting" title="İngilizce ceza sebebini kopyala">
+        <button type="button" class="copy-reason-btn" data-copy="Abusive Cop Baiting" aria-label="Kopyala: Abusive Cop Baiting" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
@@ -1273,7 +1297,7 @@
     <div class="rule-card staff-card">
       <div class="rule-head">
         <div class="rule-title">Combat Logging / Disconnecting to Avoid a Scene <span class='en-tag'>(Çatışmadan / Sahneden Kaçmak İçin Çıkma)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Combat Logging / Disconnecting to Avoid a Scene" aria-label="İngilizce ceza sebebini kopyala: Combat Logging / Disconnecting to Avoid a Scene" title="İngilizce ceza sebebini kopyala">
+        <button type="button" class="copy-reason-btn" data-copy="Combat Logging / Disconnecting to Avoid a Scene" aria-label="Kopyala: Combat Logging / Disconnecting to Avoid a Scene" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
@@ -1285,7 +1309,7 @@
     <div class="rule-card staff-card">
       <div class="rule-head">
         <div class="rule-title">Bunny Hopping / Unrealistic Movement <span class='en-tag'>(Sürekli Zıplama / Gerçek Dışı Hareketler)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Bunny Hopping / Unrealistic Movement" aria-label="İngilizce ceza sebebini kopyala: Bunny Hopping / Unrealistic Movement" title="İngilizce ceza sebebini kopyala">
+        <button type="button" class="copy-reason-btn" data-copy="Bunny Hopping / Unrealistic Movement" aria-label="Kopyala: Bunny Hopping / Unrealistic Movement" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
@@ -1297,7 +1321,7 @@
     <div class="rule-card staff-card">
       <div class="rule-head">
         <div class="rule-title">Bug Abuse (no cheat software) <span class='en-tag'>(Hata Kullanımı (Hilesiz))</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Bug Abuse (no cheat software)" aria-label="İngilizce ceza sebebini kopyala: Bug Abuse (no cheat software)" title="İngilizce ceza sebebini kopyala">
+        <button type="button" class="copy-reason-btn" data-copy="Bug Abuse (no cheat software)" aria-label="Kopyala: Bug Abuse (no cheat software)" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
@@ -1309,7 +1333,7 @@
     <div class="rule-card staff-card">
       <div class="rule-head">
         <div class="rule-title">Large-scale Bug Abuse / Economy Exploitation <span class='en-tag'>(Büyük Ölçekli Hata İstismarı / Ekonomi Sömürüsü)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Large-scale Bug Abuse / Economy Exploitation" aria-label="İngilizce ceza sebebini kopyala: Large-scale Bug Abuse / Economy Exploitation" title="İngilizce ceza sebebini kopyala">
+        <button type="button" class="copy-reason-btn" data-copy="Large-scale Bug Abuse / Economy Exploitation" aria-label="Kopyala: Large-scale Bug Abuse / Economy Exploitation" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
@@ -1321,7 +1345,7 @@
     <div class="rule-card staff-card">
       <div class="rule-head">
         <div class="rule-title">Server Sabotage Without Cheats <span class='en-tag'>(Hilesiz Sunucu Sabotajı)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Server Sabotage Without Cheats" aria-label="İngilizce ceza sebebini kopyala: Server Sabotage Without Cheats" title="İngilizce ceza sebebini kopyala">
+        <button type="button" class="copy-reason-btn" data-copy="Server Sabotage Without Cheats" aria-label="Kopyala: Server Sabotage Without Cheats" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
@@ -1331,15 +1355,9 @@
       <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">14 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal ve sonrası:</span><span class="sanction-text">30 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div></div>
     </div>
           </div>
-  <div class="directive-box">
-    <div class="directive-header">ROL YAPMA VE SAHNE BÜTÜNLÜĞÜ ESASLARI <span class="directive-en">(ROLEPLAY &amp; CLIP CONTEXT)</span></div>
-    <div class="directive-desc">
-      Rol yapma ihlallerinde cezanın doğru uygulanabilmesi için eylemin öncesini de gösteren yaklaşık <strong>20 saniyelik bağlam klibi</strong> şarttır. Combat Logging vakalarında oyuncunun dönüşte aldığı otomatik oyun içi cezaya ek olarak yönetmelik merdiveni uygulanır.
-    </div>
-  </div>
         </div>
       </section>
-      <section class="doc-section" id="yetkili-iliskileri" aria-labelledby="heading-yetkili-iliskileri">
+      <section class="doc-section" id="yetkili-iliskileri" data-view="game" aria-labelledby="heading-yetkili-iliskileri">
         <div class="sec-head">
           <span class="sec-eyebrow">INTERSTAFF</span>
           <h2 id="heading-yetkili-iliskileri">3. Yetkili İlişkileri (Interstaff)</h2>
@@ -1350,7 +1368,7 @@
     <div class="rule-card staff-card">
       <div class="rule-head">
         <div class="rule-title">Disrespect Towards Staff <span class='en-tag'>(Yetkiliye Saygısızlık)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Disrespect Towards Staff" aria-label="İngilizce ceza sebebini kopyala: Disrespect Towards Staff" title="İngilizce ceza sebebini kopyala">
+        <button type="button" class="copy-reason-btn" data-copy="Disrespect Towards Staff" aria-label="Kopyala: Disrespect Towards Staff" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
@@ -1362,7 +1380,7 @@
     <div class="rule-card staff-card">
       <div class="rule-head">
         <div class="rule-title">Insults Towards Staff <span class='en-tag'>(Yetkiliye Hakaret)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Insults Towards Staff" aria-label="İngilizce ceza sebebini kopyala: Insults Towards Staff" title="İngilizce ceza sebebini kopyala">
+        <button type="button" class="copy-reason-btn" data-copy="Insults Towards Staff" aria-label="Kopyala: Insults Towards Staff" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
@@ -1374,7 +1392,7 @@
     <div class="rule-card staff-card">
       <div class="rule-head">
         <div class="rule-title">Leaving an Interstaff Without a Valid Reason <span class='en-tag'>(Interstaff Görüşmesinden İzinsiz Ayrılma)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Leaving an Interstaff Without a Valid Reason" aria-label="İngilizce ceza sebebini kopyala: Leaving an Interstaff Without a Valid Reason" title="İngilizce ceza sebebini kopyala">
+        <button type="button" class="copy-reason-btn" data-copy="Leaving an Interstaff Without a Valid Reason" aria-label="Kopyala: Leaving an Interstaff Without a Valid Reason" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
@@ -1386,7 +1404,7 @@
     <div class="rule-card staff-card">
       <div class="rule-head">
         <div class="rule-title">Refusing to Cooperate With Staff <span class='en-tag'>(Yetkili ile İş Birliğini Reddetme)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Refusing to Cooperate With Staff" aria-label="İngilizce ceza sebebini kopyala: Refusing to Cooperate With Staff" title="İngilizce ceza sebebini kopyala">
+        <button type="button" class="copy-reason-btn" data-copy="Refusing to Cooperate With Staff" aria-label="Kopyala: Refusing to Cooperate With Staff" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
@@ -1398,7 +1416,7 @@
     <div class="rule-card staff-card">
       <div class="rule-head">
         <div class="rule-title">Lying to Staff <span class='en-tag'>(Yetkiliye Yalan Söyleme)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Lying to Staff" aria-label="İngilizce ceza sebebini kopyala: Lying to Staff" title="İngilizce ceza sebebini kopyala">
+        <button type="button" class="copy-reason-btn" data-copy="Lying to Staff" aria-label="Kopyala: Lying to Staff" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
@@ -1410,7 +1428,7 @@
     <div class="rule-card staff-card">
       <div class="rule-head">
         <div class="rule-title">False Report / False Accusation <span class='en-tag'>(Sahte Rapor / Asılsız Suçlama)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="False Report / False Accusation" aria-label="İngilizce ceza sebebini kopyala: False Report / False Accusation" title="İngilizce ceza sebebini kopyala">
+        <button type="button" class="copy-reason-btn" data-copy="False Report / False Accusation" aria-label="Kopyala: False Report / False Accusation" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
@@ -1420,15 +1438,9 @@
       <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">Uyarı<span class="sanction-tag">(Warn)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal:</span><span class="sanction-text">3 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">3. İhlal:</span><span class="sanction-text">7 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">4. İhlal:</span><span class="sanction-text">14 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">5. İhlal ve sonrası:</span><span class="sanction-text">30 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div></div>
     </div>
           </div>
-  <div class="directive-box">
-    <div class="directive-header">INTERSTAFF VE İŞ BİRLİĞİ PROTOKOLÜ <span class="directive-en">(STAFF COOPERATION DIRECTIVE)</span></div>
-    <div class="directive-desc">
-      Yetkili görüşmelerine (Interstaff) çekilen oyuncuların sakin, saygılı ve dürüst bir tutum sergilemesi zorunludur. Yanıltıcı beyanlar, sahte raporlar veya görüşmeyi izinsiz terk etme eylemleri asıl ihlalin cezasına ek yaptırım getirir.
-    </div>
-  </div>
         </div>
       </section>
-      <section class="doc-section" id="ses" aria-labelledby="heading-ses">
+      <section class="doc-section" id="ses" data-view="game" aria-labelledby="heading-ses">
         <div class="sec-head">
           <span class="sec-eyebrow">SES / AUDIO</span>
           <h2 id="heading-ses">4. Ses &amp; Mikrofon Kuralları</h2>
@@ -1439,7 +1451,7 @@
     <div class="rule-card staff-card">
       <div class="rule-head">
         <div class="rule-title">Soundboard <span class='en-tag'>(Ses Panosu Kullanımı)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Soundboard" aria-label="İngilizce ceza sebebini kopyala: Soundboard" title="İngilizce ceza sebebini kopyala">
+        <button type="button" class="copy-reason-btn" data-copy="Soundboard" aria-label="Kopyala: Soundboard" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
@@ -1451,7 +1463,7 @@
     <div class="rule-card staff-card">
       <div class="rule-head">
         <div class="rule-title">Mic Spam / Screaming / Noise Nuisance <span class='en-tag'>(Mikrofon Spamı / Bağırma / Gürültü Kirliliği)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Mic Spam / Screaming / Noise Nuisance" aria-label="İngilizce ceza sebebini kopyala: Mic Spam / Screaming / Noise Nuisance" title="İngilizce ceza sebebini kopyala">
+        <button type="button" class="copy-reason-btn" data-copy="Mic Spam / Screaming / Noise Nuisance" aria-label="Kopyala: Mic Spam / Screaming / Noise Nuisance" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
@@ -1463,7 +1475,7 @@
     <div class="rule-card staff-card">
       <div class="rule-head">
         <div class="rule-title">Abusive Voice Changer <span class='en-tag'>(Aşırı Ses Değiştirici Kullanımı)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Abusive Voice Changer" aria-label="İngilizce ceza sebebini kopyala: Abusive Voice Changer" title="İngilizce ceza sebebini kopyala">
+        <button type="button" class="copy-reason-btn" data-copy="Abusive Voice Changer" aria-label="Kopyala: Abusive Voice Changer" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
@@ -1475,7 +1487,7 @@
     <div class="rule-card staff-card">
       <div class="rule-head">
         <div class="rule-title">Earrape / Intentionally Aggressive Sounds <span class='en-tag'>(Kulak Tırmalayan Ses / Kasıtlı Agresif Sesler)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Earrape / Intentionally Aggressive Sounds" aria-label="İngilizce ceza sebebini kopyala: Earrape / Intentionally Aggressive Sounds" title="İngilizce ceza sebebini kopyala">
+        <button type="button" class="copy-reason-btn" data-copy="Earrape / Intentionally Aggressive Sounds" aria-label="Kopyala: Earrape / Intentionally Aggressive Sounds" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
@@ -1487,7 +1499,7 @@
           </div>
         </div>
       </section>
-      <section class="doc-section" id="flort-rp" aria-labelledby="heading-flort-rp">
+      <section class="doc-section" id="flort-rp" data-view="game" aria-labelledby="heading-flort-rp">
         <div class="sec-head">
           <span class="sec-eyebrow">FRP / 18+</span>
           <h2 id="heading-flort-rp">5. Flört RP ve +18 İçerik</h2>
@@ -1498,7 +1510,7 @@
     <div class="rule-card staff-card">
       <div class="rule-head">
         <div class="rule-title">Type A: Light Flirting / Suggestive Behavior <span class='en-tag'>(Tip A — Hafif Flört / İmalı Davranış)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Type A: Light Flirting / Suggestive Behavior" aria-label="İngilizce ceza sebebini kopyala: Type A: Light Flirting / Suggestive Behavior" title="İngilizce ceza sebebini kopyala">
+        <button type="button" class="copy-reason-btn" data-copy="Type A: Light Flirting / Suggestive Behavior" aria-label="Kopyala: Type A: Light Flirting / Suggestive Behavior" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
@@ -1510,7 +1522,7 @@
     <div class="rule-card staff-card">
       <div class="rule-head">
         <div class="rule-title">Type B: Sexual Remarks / Inappropriate Messages <span class='en-tag'>(Tip B — Cinsel Söylemler / Uygunsuz Mesajlar)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Type B: Sexual Remarks / Inappropriate Messages" aria-label="İngilizce ceza sebebini kopyala: Type B: Sexual Remarks / Inappropriate Messages" title="İngilizce ceza sebebini kopyala">
+        <button type="button" class="copy-reason-btn" data-copy="Type B: Sexual Remarks / Inappropriate Messages" aria-label="Kopyala: Type B: Sexual Remarks / Inappropriate Messages" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
@@ -1522,7 +1534,7 @@
     <div class="rule-card staff-card">
       <div class="rule-head">
         <div class="rule-title">Type C: Sexual Noises / Explicit Sexual RP <span class='en-tag'>(Tip C — Cinsel Sesler / Açık Cinsel RP)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Type C: Sexual Noises / Explicit Sexual RP" aria-label="İngilizce ceza sebebini kopyala: Type C: Sexual Noises / Explicit Sexual RP" title="İngilizce ceza sebebini kopyala">
+        <button type="button" class="copy-reason-btn" data-copy="Type C: Sexual Noises / Explicit Sexual RP" aria-label="Kopyala: Type C: Sexual Noises / Explicit Sexual RP" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
@@ -1534,7 +1546,7 @@
     <div class="rule-card staff-card">
       <div class="rule-head">
         <div class="rule-title">Sexual Harassment Towards a Player <span class='en-tag'>(Bir Oyuncuya Yönelik Cinsel Taciz)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Sexual Harassment Towards a Player" aria-label="İngilizce ceza sebebini kopyala: Sexual Harassment Towards a Player" title="İngilizce ceza sebebini kopyala">
+        <button type="button" class="copy-reason-btn" data-copy="Sexual Harassment Towards a Player" aria-label="Kopyala: Sexual Harassment Towards a Player" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
@@ -1546,7 +1558,7 @@
           </div>
         </div>
       </section>
-      <section class="doc-section" id="zararli" aria-labelledby="heading-zararli">
+      <section class="doc-section" id="zararli" data-view="game" aria-labelledby="heading-zararli">
         <div class="sec-head">
           <span class="sec-eyebrow">HARMFUL</span>
           <h2 id="heading-zararli">6. Zararlı ve Güvenlik İhlalleri</h2>
@@ -1557,7 +1569,7 @@
     <div class="rule-card staff-card">
       <div class="rule-head">
         <div class="rule-title">Exploit / Script / Cheat <span class='en-tag'>(Açık Kullanımı / Betik / Hile)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Exploit / Script / Cheat" aria-label="İngilizce ceza sebebini kopyala: Exploit / Script / Cheat" title="İngilizce ceza sebebini kopyala">
+        <button type="button" class="copy-reason-btn" data-copy="Exploit / Script / Cheat" aria-label="Kopyala: Exploit / Script / Cheat" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
@@ -1569,7 +1581,7 @@
     <div class="rule-card staff-card">
       <div class="rule-head">
         <div class="rule-title">Alt Account to Bypass a Ban <span class='en-tag'>(Ban Aşmak İçin Yan Hesap)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Alt Account to Bypass a Ban" aria-label="İngilizce ceza sebebini kopyala: Alt Account to Bypass a Ban" title="İngilizce ceza sebebini kopyala">
+        <button type="button" class="copy-reason-btn" data-copy="Alt Account to Bypass a Ban" aria-label="Kopyala: Alt Account to Bypass a Ban" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
@@ -1581,7 +1593,7 @@
     <div class="rule-card staff-card">
       <div class="rule-head">
         <div class="rule-title">Robux / Real-Money Scam (attempt included) <span class='en-tag'>(Robux / Gerçek Para Dolandırıcılığı)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Robux / Real-Money Scam (attempt included)" aria-label="İngilizce ceza sebebini kopyala: Robux / Real-Money Scam (attempt included)" title="İngilizce ceza sebebini kopyala">
+        <button type="button" class="copy-reason-btn" data-copy="Robux / Real-Money Scam (attempt included)" aria-label="Kopyala: Robux / Real-Money Scam (attempt included)" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
@@ -1593,7 +1605,7 @@
     <div class="rule-card staff-card">
       <div class="rule-head">
         <div class="rule-title">Sharing NSFW / Forbidden Content <span class='en-tag'>(NSFW / Yasaklı İçerik Paylaşımı)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Sharing NSFW / Forbidden Content" aria-label="İngilizce ceza sebebini kopyala: Sharing NSFW / Forbidden Content" title="İngilizce ceza sebebini kopyala">
+        <button type="button" class="copy-reason-btn" data-copy="Sharing NSFW / Forbidden Content" aria-label="Kopyala: Sharing NSFW / Forbidden Content" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
@@ -1605,7 +1617,7 @@
     <div class="rule-card staff-card">
       <div class="rule-head">
         <div class="rule-title">Doxxing / Leaking Private Information <span class='en-tag'>(Doxxing / Özel Bilgi Sızdırma)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Doxxing / Leaking Private Information" aria-label="İngilizce ceza sebebini kopyala: Doxxing / Leaking Private Information" title="İngilizce ceza sebebini kopyala">
+        <button type="button" class="copy-reason-btn" data-copy="Doxxing / Leaking Private Information" aria-label="Kopyala: Doxxing / Leaking Private Information" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
@@ -1617,7 +1629,7 @@
     <div class="rule-card staff-card">
       <div class="rule-head">
         <div class="rule-title">In-Game Scam Above $3,000 (Trade Value) <span class='en-tag'>(3.000$ Üzeri Oyun İçi Dolandırıcılık)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="In-Game Scam Above $3,000 (Trade Value)" aria-label="İngilizce ceza sebebini kopyala: In-Game Scam Above $3,000 (Trade Value)" title="İngilizce ceza sebebini kopyala">
+        <button type="button" class="copy-reason-btn" data-copy="In-Game Scam Above $3,000 (Trade Value)" aria-label="Kopyala: In-Game Scam Above $3,000 (Trade Value)" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
@@ -1629,7 +1641,7 @@
     <div class="rule-card staff-card">
       <div class="rule-head">
         <div class="rule-title">Unauthorized Advertising <span class='en-tag'>(İzinsiz Reklam)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Unauthorized Advertising" aria-label="İngilizce ceza sebebini kopyala: Unauthorized Advertising" title="İngilizce ceza sebebini kopyala">
+        <button type="button" class="copy-reason-btn" data-copy="Unauthorized Advertising" aria-label="Kopyala: Unauthorized Advertising" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
@@ -1641,7 +1653,7 @@
     <div class="rule-card staff-card">
       <div class="rule-head">
         <div class="rule-title">Mass Advertising / Bot Spam <span class='en-tag'>(Toplu Reklam / Bot Spamı)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Mass Advertising / Bot Spam" aria-label="İngilizce ceza sebebini kopyala: Mass Advertising / Bot Spam" title="İngilizce ceza sebebini kopyala">
+        <button type="button" class="copy-reason-btn" data-copy="Mass Advertising / Bot Spam" aria-label="Kopyala: Mass Advertising / Bot Spam" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
@@ -1651,15 +1663,9 @@
       <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">14 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal ve sonrası:</span><span class="sanction-text">30 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div></div>
     </div>
           </div>
-  <div class="harmful-box">
-    <div class="harmful-header">ZARARLI EYLEMLER VE HİLE PROTOKOLÜ <span class="harmful-en">(ZERO TOLERANCE POLICY)</span></div>
-    <div class="harmful-desc">
-      Hile, exploit, üçüncü taraf yazılım, doxxing veya gerçek para/Robux dolandırıcılığı içeren eylemlerde kademeli ceza sistemi uygulanmaz; ilk seferde doğrudan <strong>Kalıcı Yasaklama (Ban)</strong> ve gerekli durumlarda <strong>Kara Liste (Blacklist)</strong> uygulanır. Blacklist banlara itiraz edilemez.
-    </div>
-  </div>
         </div>
       </section>
-      <section class="doc-section" id="diger-yaptirimlar" aria-labelledby="heading-diger-yaptirimlar">
+      <section class="doc-section" id="diger-yaptirimlar" data-view="game" aria-labelledby="heading-diger-yaptirimlar">
         <div class="sec-head">
           <span class="sec-eyebrow">OTHER</span>
           <h2 id="heading-diger-yaptirimlar">7. Diğer Oyun İçi Yaptırımlar</h2>
@@ -1670,7 +1676,7 @@
     <div class="rule-card staff-card">
       <div class="rule-head">
         <div class="rule-title">Abusive AFK Farming <span class='en-tag'>(Aşırı AFK Kasılma)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Abusive AFK Farming" aria-label="İngilizce ceza sebebini kopyala: Abusive AFK Farming" title="İngilizce ceza sebebini kopyala">
+        <button type="button" class="copy-reason-btn" data-copy="Abusive AFK Farming" aria-label="Kopyala: Abusive AFK Farming" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
@@ -1682,7 +1688,7 @@
     <div class="rule-card staff-card">
       <div class="rule-head">
         <div class="rule-title">Intentional Anti-Game Behavior <span class='en-tag'>(Kasıtlı Anti-Oyun Davranışı)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Intentional Anti-Game Behavior" aria-label="İngilizce ceza sebebini kopyala: Intentional Anti-Game Behavior" title="İngilizce ceza sebebini kopyala">
+        <button type="button" class="copy-reason-btn" data-copy="Intentional Anti-Game Behavior" aria-label="Kopyala: Intentional Anti-Game Behavior" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
@@ -1694,7 +1700,7 @@
     <div class="rule-card staff-card">
       <div class="rule-head">
         <div class="rule-title">Troll / Non-RP Username <span class='en-tag'>(Trol / RP Dışı Kullanıcı Adı)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Troll / Non-RP Username" aria-label="İngilizce ceza sebebini kopyala: Troll / Non-RP Username" title="İngilizce ceza sebebini kopyala">
+        <button type="button" class="copy-reason-btn" data-copy="Troll / Non-RP Username" aria-label="Kopyala: Troll / Non-RP Username" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
@@ -1706,7 +1712,7 @@
     <div class="rule-card staff-card">
       <div class="rule-head">
         <div class="rule-title">Sanction Evasion <span class='en-tag'>(Yaptırımdan Kaçma)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Sanction Evasion" aria-label="İngilizce ceza sebebini kopyala: Sanction Evasion" title="İngilizce ceza sebebini kopyala">
+        <button type="button" class="copy-reason-btn" data-copy="Sanction Evasion" aria-label="Kopyala: Sanction Evasion" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
@@ -1718,10 +1724,10 @@
           </div>
         </div>
       </section>
-      <section class="doc-section" id="discord-verbal" aria-labelledby="heading-discord-verbal">
+      <section class="doc-section view-hidden" id="discord-verbal" data-view="discord" aria-labelledby="heading-discord-verbal">
         <div class="sec-head">
           <span class="sec-eyebrow">DISCORD · VERBAL</span>
-          <h2 id="heading-discord-verbal">8. Discord — Sözel İhlaller</h2>
+          <h2 id="heading-discord-verbal">1. Discord — Sözel İhlaller</h2>
           <p class="sec-desc">Üyelerin Discord kanallarında, alt başlıklarda, ses odalarında, ticketlarda ve DM üzerinden iletişim kuralları.</p>
         </div>
         <div class="sec-body">
@@ -1729,7 +1735,7 @@
     <div class="rule-card staff-card">
       <div class="rule-head">
         <div class="rule-title">Insulting Comments Toward a Member <span class='en-tag'>(Üyeye Yönelik Hakaret)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Insulting Comments Toward a Member" aria-label="İngilizce ceza sebebini kopyala: Insulting Comments Toward a Member" title="İngilizce ceza sebebini kopyala">
+        <button type="button" class="copy-reason-btn" data-copy="Insulting Comments Toward a Member" aria-label="Kopyala: Insulting Comments Toward a Member" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
@@ -1741,7 +1747,7 @@
     <div class="rule-card staff-card">
       <div class="rule-head">
         <div class="rule-title">Insulting Comments Toward Staff <span class='en-tag'>(Yetkiliye Yönelik Hakaret)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Insulting Comments Toward Staff" aria-label="İngilizce ceza sebebini kopyala: Insulting Comments Toward Staff" title="İngilizce ceza sebebini kopyala">
+        <button type="button" class="copy-reason-btn" data-copy="Insulting Comments Toward Staff" aria-label="Kopyala: Insulting Comments Toward Staff" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
@@ -1753,7 +1759,7 @@
     <div class="rule-card staff-card">
       <div class="rule-head">
         <div class="rule-title">Parental Insults <span class='en-tag'>(Ailevi Değerlere Küfür)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Parental Insults" aria-label="İngilizce ceza sebebini kopyala: Parental Insults" title="İngilizce ceza sebebini kopyala">
+        <button type="button" class="copy-reason-btn" data-copy="Parental Insults" aria-label="Kopyala: Parental Insults" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
@@ -1765,7 +1771,7 @@
     <div class="rule-card staff-card">
       <div class="rule-head">
         <div class="rule-title">Inappropriate Comments <span class='en-tag'>(Uygunsuz Söylemler)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Inappropriate Comments" aria-label="İngilizce ceza sebebini kopyala: Inappropriate Comments" title="İngilizce ceza sebebini kopyala">
+        <button type="button" class="copy-reason-btn" data-copy="Inappropriate Comments" aria-label="Kopyala: Inappropriate Comments" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
@@ -1777,7 +1783,7 @@
     <div class="rule-card staff-card">
       <div class="rule-head">
         <div class="rule-title">Disrespect Toward a Player <span class='en-tag'>(Oyuncuya Yönelik Saygısızlık)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Disrespect Toward a Player" aria-label="İngilizce ceza sebebini kopyala: Disrespect Toward a Player" title="İngilizce ceza sebebini kopyala">
+        <button type="button" class="copy-reason-btn" data-copy="Disrespect Toward a Player" aria-label="Kopyala: Disrespect Toward a Player" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
@@ -1789,7 +1795,7 @@
     <div class="rule-card staff-card">
       <div class="rule-head">
         <div class="rule-title">Disrespect Toward Staff <span class='en-tag'>(Yetkiliye Yönelik Saygısızlık)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Disrespect Toward Staff" aria-label="İngilizce ceza sebebini kopyala: Disrespect Toward Staff" title="İngilizce ceza sebebini kopyala">
+        <button type="button" class="copy-reason-btn" data-copy="Disrespect Toward Staff" aria-label="Kopyala: Disrespect Toward Staff" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
@@ -1801,7 +1807,7 @@
     <div class="rule-card staff-card">
       <div class="rule-head">
         <div class="rule-title">Spam in a Public Channel <span class='en-tag'>(Herkese Açık Kanalda Spam)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Spam in a Public Channel" aria-label="İngilizce ceza sebebini kopyala: Spam in a Public Channel" title="İngilizce ceza sebebini kopyala">
+        <button type="button" class="copy-reason-btn" data-copy="Spam in a Public Channel" aria-label="Kopyala: Spam in a Public Channel" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
@@ -1813,10 +1819,10 @@
           </div>
         </div>
       </section>
-      <section class="doc-section" id="discord-profile" aria-labelledby="heading-discord-profile">
+      <section class="doc-section view-hidden" id="discord-profile" data-view="discord" aria-labelledby="heading-discord-profile">
         <div class="sec-head">
           <span class="sec-eyebrow">DISCORD · PROFILE</span>
-          <h2 id="heading-discord-profile">9. Discord — Profil Kuralları</h2>
+          <h2 id="heading-discord-profile">2. Discord — Profil Kuralları</h2>
           <p class="sec-desc">Discord kullanıcı adları, biyografiler ve profil fotoğrafları/banner kuralları. Uygunsuz profiller uyarı olmadan anında kalıcı ban ile sonuçlanır.</p>
         </div>
         <div class="sec-body">
@@ -1824,7 +1830,7 @@
     <div class="rule-card staff-card">
       <div class="rule-head">
         <div class="rule-title">Inappropriate Username <span class='en-tag'>(Uygunsuz Kullanıcı Adı)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Inappropriate Username" aria-label="İngilizce ceza sebebini kopyala: Inappropriate Username" title="İngilizce ceza sebebini kopyala">
+        <button type="button" class="copy-reason-btn" data-copy="Inappropriate Username" aria-label="Kopyala: Inappropriate Username" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
@@ -1836,7 +1842,7 @@
     <div class="rule-card staff-card">
       <div class="rule-head">
         <div class="rule-title">Inappropriate Bio <span class='en-tag'>(Uygunsuz Biyografi / Durum)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Inappropriate Bio" aria-label="İngilizce ceza sebebini kopyala: Inappropriate Bio" title="İngilizce ceza sebebini kopyala">
+        <button type="button" class="copy-reason-btn" data-copy="Inappropriate Bio" aria-label="Kopyala: Inappropriate Bio" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
@@ -1848,7 +1854,7 @@
     <div class="rule-card staff-card">
       <div class="rule-head">
         <div class="rule-title">Inappropriate Profile Picture <span class='en-tag'>(Uygunsuz Profil Fotoğrafı / Banner)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Inappropriate Profile Picture" aria-label="İngilizce ceza sebebini kopyala: Inappropriate Profile Picture" title="İngilizce ceza sebebini kopyala">
+        <button type="button" class="copy-reason-btn" data-copy="Inappropriate Profile Picture" aria-label="Kopyala: Inappropriate Profile Picture" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
@@ -1860,10 +1866,10 @@
           </div>
         </div>
       </section>
-      <section class="doc-section" id="discord-audio" aria-labelledby="heading-discord-audio">
+      <section class="doc-section view-hidden" id="discord-audio" data-view="discord" aria-labelledby="heading-discord-audio">
         <div class="sec-head">
           <span class="sec-eyebrow">DISCORD · AUDIO</span>
-          <h2 id="heading-discord-audio">10. Discord — Ses Kanalı Kuralları</h2>
+          <h2 id="heading-discord-audio">3. Discord — Ses Kanalı Kuralları</h2>
           <p class="sec-desc">Discord ses kanallarında soundboard, kulak tırmalayan ses (earrape) ve ses değiştirici kullanımı.</p>
         </div>
         <div class="sec-body">
@@ -1871,7 +1877,7 @@
     <div class="rule-card staff-card">
       <div class="rule-head">
         <div class="rule-title">Soundboard <span class='en-tag'>(Soundboard Kullanımı)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Soundboard" aria-label="İngilizce ceza sebebini kopyala: Soundboard" title="İngilizce ceza sebebini kopyala">
+        <button type="button" class="copy-reason-btn" data-copy="Soundboard" aria-label="Kopyala: Soundboard" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
@@ -1883,7 +1889,7 @@
     <div class="rule-card staff-card">
       <div class="rule-head">
         <div class="rule-title">Soundboard Earrape <span class='en-tag'>(Soundboard Earrape)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Soundboard Earrape" aria-label="İngilizce ceza sebebini kopyala: Soundboard Earrape" title="İngilizce ceza sebebini kopyala">
+        <button type="button" class="copy-reason-btn" data-copy="Soundboard Earrape" aria-label="Kopyala: Soundboard Earrape" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
@@ -1895,7 +1901,7 @@
     <div class="rule-card staff-card">
       <div class="rule-head">
         <div class="rule-title">Earrape <span class='en-tag'>(Mikrofon Earrape)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Earrape" aria-label="İngilizce ceza sebebini kopyala: Earrape" title="İngilizce ceza sebebini kopyala">
+        <button type="button" class="copy-reason-btn" data-copy="Earrape" aria-label="Kopyala: Earrape" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
@@ -1907,7 +1913,7 @@
     <div class="rule-card staff-card">
       <div class="rule-head">
         <div class="rule-title">Voice Changer <span class='en-tag'>(Ses Değiştirici Kullanımı)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Voice Changer" aria-label="İngilizce ceza sebebini kopyala: Voice Changer" title="İngilizce ceza sebebini kopyala">
+        <button type="button" class="copy-reason-btn" data-copy="Voice Changer" aria-label="Kopyala: Voice Changer" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
@@ -1919,10 +1925,10 @@
           </div>
         </div>
       </section>
-      <section class="doc-section" id="discord-harmful" aria-labelledby="heading-discord-harmful">
+      <section class="doc-section view-hidden" id="discord-harmful" data-view="discord" aria-labelledby="heading-discord-harmful">
         <div class="sec-head">
           <span class="sec-eyebrow">DISCORD · HARMFUL</span>
-          <h2 id="heading-discord-harmful">11. Discord — Zararlı Eylemler</h2>
+          <h2 id="heading-discord-harmful">4. Discord — Zararlı Eylemler</h2>
           <p class="sec-desc">Reklam, taciz, yasaklı içerik paylaşımı ve kişisel bilgi/doxxing dahil en ağır Discord ihlalleri. Bu kategoride esneklik gösterilmez.</p>
         </div>
         <div class="sec-body">
@@ -1930,7 +1936,7 @@
     <div class="rule-card staff-card">
       <div class="rule-head">
         <div class="rule-title">Advertising Another Server <span class='en-tag'>(Başka Sunucu Reklamı)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Advertising Another Server" aria-label="İngilizce ceza sebebini kopyala: Advertising Another Server" title="İngilizce ceza sebebini kopyala">
+        <button type="button" class="copy-reason-btn" data-copy="Advertising Another Server" aria-label="Kopyala: Advertising Another Server" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
@@ -1942,7 +1948,7 @@
     <div class="rule-card staff-card">
       <div class="rule-head">
         <div class="rule-title">Advertising of Any Kind <span class='en-tag'>(Her Türlü Reklam / Tanıtım)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Advertising of Any Kind" aria-label="İngilizce ceza sebebini kopyala: Advertising of Any Kind" title="İngilizce ceza sebebini kopyala">
+        <button type="button" class="copy-reason-btn" data-copy="Advertising of Any Kind" aria-label="Kopyala: Advertising of Any Kind" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
@@ -1954,7 +1960,7 @@
     <div class="rule-card staff-card">
       <div class="rule-head">
         <div class="rule-title">Harmful Criticism <span class='en-tag'>(Zararlı Eleştiri / Saldırı)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Harmful Criticism" aria-label="İngilizce ceza sebebini kopyala: Harmful Criticism" title="İngilizce ceza sebebini kopyala">
+        <button type="button" class="copy-reason-btn" data-copy="Harmful Criticism" aria-label="Kopyala: Harmful Criticism" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
@@ -1966,7 +1972,7 @@
     <div class="rule-card staff-card">
       <div class="rule-head">
         <div class="rule-title">Harassment <span class='en-tag'>(Taciz (Discord))</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Harassment" aria-label="İngilizce ceza sebebini kopyala: Harassment" title="İngilizce ceza sebebini kopyala">
+        <button type="button" class="copy-reason-btn" data-copy="Harassment" aria-label="Kopyala: Harassment" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
@@ -1978,7 +1984,7 @@
     <div class="rule-card staff-card">
       <div class="rule-head">
         <div class="rule-title">Sharing Prohibited Content <span class='en-tag'>(Yasaklı İçerik Paylaşımı)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Sharing Prohibited Content" aria-label="İngilizce ceza sebebini kopyala: Sharing Prohibited Content" title="İngilizce ceza sebebini kopyala">
+        <button type="button" class="copy-reason-btn" data-copy="Sharing Prohibited Content" aria-label="Kopyala: Sharing Prohibited Content" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
@@ -1990,7 +1996,7 @@
     <div class="rule-card staff-card">
       <div class="rule-head">
         <div class="rule-title">Repeated Requests for Personal Information <span class='en-tag'>(Tekrarlı Kişisel Bilgi Talebi)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Repeated Requests for Personal Information" aria-label="İngilizce ceza sebebini kopyala: Repeated Requests for Personal Information" title="İngilizce ceza sebebini kopyala">
+        <button type="button" class="copy-reason-btn" data-copy="Repeated Requests for Personal Information" aria-label="Kopyala: Repeated Requests for Personal Information" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
@@ -2002,7 +2008,7 @@
     <div class="rule-card staff-card">
       <div class="rule-head">
         <div class="rule-title">DOX Threats <span class='en-tag'>(DOX Tehditleri)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="DOX Threats" aria-label="İngilizce ceza sebebini kopyala: DOX Threats" title="İngilizce ceza sebebini kopyala">
+        <button type="button" class="copy-reason-btn" data-copy="DOX Threats" aria-label="Kopyala: DOX Threats" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
@@ -2012,12 +2018,6 @@
       <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">İlk sefer:</span><span class="sanction-text">Kalıcı Yasaklama<span class="sanction-tag">(Ban)</span></span></div></div>
     </div>
           </div>
-  <div class="notice-card">
-    <div class="notice-title">YÖNETİM, DİSİPLİN VE İTİRAZ ESASLARI <span class="notice-en">(GENERAL DISCIPLINARY &amp; APPEALS)</span></div>
-    <div class="notice-desc">
-      Oyun içi veya Discord üzerinde uygulanan yaptırımlarda sicil süresi <strong>Notify, Warn ve Kick için 30 gün</strong>, <strong>Ban için 90 gün</strong>dür; süresi dolan cezalar kademe hesabında sayılmaz. Her türlü itiraz Discord destek kanalları üzerinden geçerli video/ekran kaydı kanıtlarıyla değerlendirilir.
-    </div>
-  </div>
         </div>
       </section>
 
@@ -2033,8 +2033,26 @@
   <button id="scroll-top-btn" class="scroll-top-btn" type="button" aria-label="Yukarı çık">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
   </button>
+
   <script>
 (function () {
+  // 1. Theme switcher (Versiyon 1: Ferah Beyaz / Versiyon 2: Zengin Koyu)
+  const themeBtns = Array.from(document.querySelectorAll('[data-theme-btn]'));
+  function setTheme(theme) {
+    const valid = theme === 'dark' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', valid);
+    themeBtns.forEach((b) => b.classList.toggle('is-active', b.getAttribute('data-theme-btn') === valid));
+    try { localStorage.setItem('prison_rp_staff_theme', valid); } catch (_) {}
+  }
+  try {
+    const savedTheme = localStorage.getItem('prison_rp_staff_theme');
+    if (savedTheme === 'dark' || savedTheme === 'light') setTheme(savedTheme);
+  } catch (_) {}
+  themeBtns.forEach((b) => {
+    b.addEventListener('click', () => setTheme(b.getAttribute('data-theme-btn')));
+  });
+
+  // 2. Mobile drawer
   const sidebar = document.getElementById('sidebar');
   const backdrop = document.getElementById('drawer-backdrop');
   const openBtn = document.getElementById('menu-toggle');
@@ -2055,7 +2073,6 @@
       lastFocus = null;
     }
   }
-
   if (openBtn) openBtn.addEventListener('click', () => setDrawer(true));
   if (closeBtn) closeBtn.addEventListener('click', () => setDrawer(false));
   if (backdrop) backdrop.addEventListener('click', () => setDrawer(false));
@@ -2074,15 +2091,88 @@
     }
   });
 
-  // Keep URL clean without #hash or ?query while preserving smooth section navigation
+  // 3. Clean URL helper (no #hash or ?query in address bar)
   function cleanUrl() {
     if ((window.location.hash || window.location.search) && window.history && window.history.replaceState) {
       window.history.replaceState(null, '', window.location.pathname);
     }
   }
+
+  // 4. View switcher & Click-to-open Sidebar Accordions
+  let activeView = 'game';
+  const sections = Array.from(document.querySelectorAll('.doc-section'));
+  const viewTabs = Array.from(document.querySelectorAll('[data-view-tab]'));
+  const heroChips = Array.from(document.querySelectorAll('[data-chip-view]'));
+  const accGroups = Array.from(document.querySelectorAll('.sidebar-acc'));
+
+  function setView(view, opts) {
+    const options = opts || {};
+    activeView = view;
+    viewTabs.forEach((b) => b.classList.toggle('is-active', b.getAttribute('data-view-tab') === view));
+    heroChips.forEach((c) => c.classList.toggle('view-hidden', c.getAttribute('data-chip-view') !== view));
+
+    accGroups.forEach((grp) => {
+      const gv = grp.getAttribute('data-acc-view');
+      const match = gv === view;
+      grp.classList.toggle('is-active-view', match);
+      if (match) {
+        grp.classList.add('is-open');
+        const trig = grp.querySelector('.acc-trigger');
+        if (trig) trig.setAttribute('aria-expanded', 'true');
+      } else if (options.collapseOthers) {
+        grp.classList.remove('is-open');
+        const trig = grp.querySelector('.acc-trigger');
+        if (trig) trig.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    sections.forEach((sec) => {
+      const match = sec.getAttribute('data-view') === view;
+      sec.classList.toggle('view-hidden', !match);
+      if (match) {
+        sec.classList.remove('is-entering');
+        void sec.offsetWidth;
+        sec.classList.add('is-entering');
+      }
+    });
+
+    const firstSec = sections.find((s) => s.getAttribute('data-view') === view);
+    if (firstSec) {
+      document.querySelectorAll('.toc-link').forEach((a) => {
+        a.classList.toggle('is-active', a.getAttribute('href') === '#' + firstSec.id);
+      });
+    }
+    if (options.scrollToFirst && firstSec) {
+      firstSec.scrollIntoView({ behavior: 'smooth' });
+    }
+  }
+
+  accGroups.forEach((grp) => {
+    const trig = grp.querySelector('.acc-trigger');
+    const gv = grp.getAttribute('data-acc-view');
+    if (!trig) return;
+    trig.addEventListener('click', () => {
+      const wasOpen = grp.classList.contains('is-open');
+      if (gv !== activeView) {
+        setView(gv, { collapseOthers: true, scrollToFirst: true });
+      } else {
+        grp.classList.toggle('is-open', !wasOpen);
+        trig.setAttribute('aria-expanded', !wasOpen ? 'true' : 'false');
+      }
+    });
+  });
+
+  viewTabs.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      setView(btn.getAttribute('data-view-tab'), { collapseOthers: true, scrollToFirst: true });
+    });
+  });
+
   if (window.location.hash) {
     const initialTarget = document.getElementById(window.location.hash.slice(1));
     if (initialTarget) {
+      const tv = initialTarget.getAttribute('data-view');
+      if (tv) setView(tv, { collapseOthers: true, scrollToFirst: false });
       requestAnimationFrame(() => initialTarget.scrollIntoView());
     }
   }
@@ -2091,6 +2181,10 @@
   document.querySelectorAll('.toc-link, .hero-chip').forEach((link) => {
     link.addEventListener('click', (e) => {
       const href = link.getAttribute('href');
+      const tv = link.getAttribute('data-target-view') || link.getAttribute('data-chip-view');
+      if (tv && tv !== activeView) {
+        setView(tv, { collapseOthers: true, scrollToFirst: false });
+      }
       if (href && href.startsWith('#')) {
         const target = document.getElementById(href.slice(1));
         if (target) {
@@ -2106,13 +2200,12 @@
     });
   });
 
-  // Scroll spy
-  const sections = Array.from(document.querySelectorAll('.doc-section'));
+  // 5. Scroll spy within active view
   const tocLinks = Array.from(document.querySelectorAll('.toc-link'));
   if (sections.length && tocLinks.length && 'IntersectionObserver' in window) {
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
+        if (entry.isIntersecting && !entry.target.classList.contains('view-hidden') && !entry.target.classList.contains('search-hidden')) {
           const id = entry.target.id;
           tocLinks.forEach((a) => {
             a.classList.toggle('is-active', a.getAttribute('href') === '#' + id);
@@ -2123,7 +2216,7 @@
     sections.forEach((sec) => observer.observe(sec));
   }
 
-  // Turkish + ASCII-fold normalization for search
+  // 6. Search across ALL sections (Oyun İçi + Uygulama Esasları + Discord)
   function normTr(str) {
     return (str || '')
       .toLocaleLowerCase('tr-TR')
@@ -2143,8 +2236,7 @@
   const emptyEl = document.getElementById('search-empty');
   const resetEmptyBtn = document.getElementById('reset-search-btn');
 
-  const searchableSelector = '.rule-card, .protocol-box';
-  const items = Array.from(document.querySelectorAll(searchableSelector));
+  const items = Array.from(document.querySelectorAll('.rule-card'));
   items.forEach((el) => {
     const clone = el.cloneNode(true);
     clone.querySelectorAll('.copy-reason-btn').forEach((b) => b.remove());
@@ -2160,13 +2252,17 @@
     let visibleCount = 0;
     if (!q) {
       items.forEach((el) => el.classList.remove('search-hidden'));
-      document.querySelectorAll('.doc-section, .cards-container').forEach((w) => {
+      document.querySelectorAll('.doc-section, .cards-container, .sub-section-label').forEach((w) => {
         w.classList.remove('search-hidden');
       });
+      setView(activeView, { collapseOthers: false, scrollToFirst: false });
       if (statusEl) statusEl.textContent = '';
       if (emptyEl) emptyEl.hidden = true;
       return;
     }
+
+    // Temporarily unhide all sections during search so Discord & Esaslar are searchable too
+    sections.forEach((sec) => sec.classList.remove('view-hidden'));
 
     const tokens = q.split(/\s+/).filter(Boolean);
     items.forEach((el) => {
@@ -2181,8 +2277,11 @@
       g.classList.toggle('search-hidden', !hasChild);
     });
     sections.forEach((sec) => {
-      const hasVisible = sec.querySelector('.rule-card:not(.search-hidden), .protocol-box:not(.search-hidden)');
+      const hasVisible = sec.querySelector('.rule-card:not(.search-hidden)');
       sec.classList.toggle('search-hidden', !hasVisible);
+    });
+    document.querySelectorAll('.sub-section-label').forEach((lbl) => {
+      lbl.classList.add('search-hidden');
     });
 
     if (statusEl) {
@@ -2195,7 +2294,7 @@
   if (clearBtn) clearBtn.addEventListener('click', () => { searchInput.value = ''; applySearch(); searchInput.focus(); });
   if (resetEmptyBtn) resetEmptyBtn.addEventListener('click', () => { searchInput.value = ''; applySearch(); searchInput.focus(); });
 
-  // Copy English sanction reason handler
+  // 7. Copy button handler
   function fallbackCopy(text) {
     return new Promise((resolve) => {
       const ta = document.createElement('textarea');
@@ -2239,7 +2338,7 @@
     });
   });
 
-  // Back to top button
+  // 8. Back to top button
   const topBtn = document.getElementById('scroll-top-btn');
   if (topBtn) {
     window.addEventListener('scroll', () => {
