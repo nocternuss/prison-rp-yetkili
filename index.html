@@ -37,13 +37,13 @@
     :root,
     html[data-theme="light"] {
       --bg-page: #f3f5f9;
-      --bg-surface: #ffffff;
-      --bg-card: #ffffff;
-      --bg-card-hover: #f8fafc;
-      --bg-header: rgba(255, 255, 255, 0.92);
-      --bg-chip: #f1f5f9;
+      --bg-surface: rgba(255, 255, 255, 0.88);
+      --bg-card: rgba(255, 255, 255, 0.84);
+      --bg-card-hover: rgba(248, 250, 252, 0.92);
+      --bg-header: rgba(255, 255, 255, 0.88);
+      --bg-chip: rgba(241, 245, 249, 0.82);
       --bg-sub: rgba(185, 28, 28, 0.06);
-      --bg-box: #ffffff;
+      --bg-box: rgba(255, 255, 255, 0.86);
       --border-hairline: #e2e8f0;
       --border-strong: #cbd5e1;
       --text-primary: #0f172a;
@@ -58,9 +58,27 @@
       --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.045);
       --shadow-md: 0 12px 28px rgba(15, 23, 42, 0.09);
       --shadow-card-hover: 0 10px 24px rgba(15, 23, 42, 0.075);
-      --copy-bg: #f8fafc;
+      --copy-bg: rgba(248, 250, 252, 0.88);
       --copy-bg-hover: rgba(220, 38, 38, 0.08);
       --copy-bg-done: rgba(220, 38, 38, 0.12);
+    }
+    html[data-theme="light"] body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background: url('./assets/ataturk-bg-light.png?v=1') center 14% / cover no-repeat;
+      opacity: 0.48;
+      mix-blend-mode: multiply;
+    }
+    html[data-theme="light"] body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at 60% 24%, rgba(243, 245, 249, 0.06) 0%, rgba(243, 245, 249, 0.55) 65%, rgba(243, 245, 249, 0.88) 100%);
     }
 
     html[data-theme="dark"] {
@@ -114,9 +132,20 @@
       pointer-events: none;
       background: radial-gradient(circle at 60% 24%, rgba(3, 4, 6, 0.12) 0%, rgba(3, 4, 6, 0.68) 62%, rgba(3, 4, 6, 0.94) 100%);
     }
-    html[data-theme="dark"] .shell {
+    .shell {
       position: relative;
       z-index: 1;
+    }
+    .sidebar-acc,
+    .doc-hero,
+    .search-box,
+    .rule-card,
+    .directive-box,
+    .protocol-box,
+    .harmful-box,
+    .notice-card {
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
     }
     html[data-theme="dark"] .sidebar-acc,
     html[data-theme="dark"] .doc-hero,
