@@ -552,8 +552,8 @@
     /* SECTIONS */
     .doc-section {
       scroll-margin-top: 76px;
-      margin-bottom: 36px;
-      padding-bottom: 28px;
+      margin-bottom: 40px;
+      padding-bottom: 32px;
       border-bottom: 1px solid var(--border-hairline);
     }
     .doc-section:last-of-type { border-bottom: none; }
@@ -777,12 +777,12 @@
       margin: 0 0 12px 0;
     }
     .sub-gap { margin-top: 24px; }
-    .cards-container { display: flex; flex-direction: column; gap: 12px; }
+    .cards-container { display: flex; flex-direction: column; gap: 14px; }
     .rule-card {
       background: #15171d;
       border: 1px solid #262933;
       border-radius: 10px;
-      padding: 16px 18px;
+      padding: 18px 20px;
       box-shadow: var(--shadow-sm);
     }
     .rule-title {
@@ -815,9 +815,9 @@
       gap: 4px;
       padding: 4px 8px;
       border-radius: 6px;
-      border: 1px solid #2a2e39;
-      background: rgba(255, 255, 255, 0.04);
-      color: #cbd5e1;
+      border: 1px solid #262933;
+      background: transparent;
+      color: #94a3b8;
       font-family: 'Inter', sans-serif;
       font-size: 0.75rem;
       font-weight: 600;
@@ -827,9 +827,9 @@
       transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
     }
     .copy-reason-btn:hover {
-      border-color: #ef4444;
-      background: rgba(239, 68, 68, 0.12);
-      color: #ffffff;
+      border-color: rgba(239, 68, 68, 0.45);
+      background: rgba(204, 0, 0, 0.12);
+      color: #f8fafc;
     }
     .copy-reason-btn:focus-visible {
       outline: 2px solid #ef4444;
@@ -839,9 +839,9 @@
       display: none;
     }
     .copy-reason-btn.is-copied {
-      border-color: #10b981;
-      background: rgba(16, 185, 129, 0.14);
-      color: #34d399;
+      border-color: rgba(239, 68, 68, 0.55);
+      background: rgba(204, 0, 0, 0.16);
+      color: #fecaca;
     }
     .copy-reason-btn.is-copied .icon-copy {
       display: none;
@@ -855,7 +855,7 @@
       margin: 6px 0 10px 0;
       line-height: 1.55;
     }
-    .sanction-list { display: flex; flex-direction: column; gap: 6px; }
+    .sanction-list { display: flex; flex-direction: column; gap: 7px; }
     .sanction-item {
       display: flex;
       flex-wrap: wrap;
@@ -961,12 +961,9 @@
     }
     .scroll-top-btn:hover { border-color: var(--accent-bright); }
 
-    .sidebar-group { margin-bottom: 16px; }
+    .sidebar-group { margin-bottom: 18px; }
     .sidebar-group:last-child { margin-bottom: 0; }
-    .toc-tag-dc {
-      color: #a5b4fc;
-      border-color: rgba(129, 140, 248, 0.35);
-    }
+
   </style>
 </head>
 <body>
@@ -1007,20 +1004,20 @@
                     <a class="toc-link is-active" href="#sozel"><span class="toc-tag">VERBAL</span><span class="toc-text">Sözel İhlaller</span></a>
           <a class="toc-link" href="#rol-yapma"><span class="toc-tag">ROLEPLAY</span><span class="toc-text">Rol Yapma</span></a>
           <a class="toc-link" href="#yetkili-iliskileri"><span class="toc-tag">INTERSTAFF</span><span class="toc-text">Yetkili İlişkileri</span></a>
-          <a class="toc-link" href="#ses"><span class="toc-tag">AUDIO</span><span class="toc-text">Ses Kuralları</span></a>
+          <a class="toc-link" href="#ses"><span class="toc-tag">SES / MIC</span><span class="toc-text">Ses Kuralları</span></a>
           <a class="toc-link" href="#flort-rp"><span class="toc-tag">FRP / 18+</span><span class="toc-text">Flört RP / 18+</span></a>
           <a class="toc-link" href="#zararli"><span class="toc-tag">HARMFUL</span><span class="toc-text">Zararlı Eylemler</span></a>
-          <a class="toc-link" href="#diger-yaptirimlar"><span class="toc-tag">OTHER</span><span class="toc-text">Diğer Yaptırımlar</span></a>
+          <a class="toc-link" href="#diger-yaptirimlar"><span class="toc-tag">DİĞER</span><span class="toc-text">Diğer Yaptırımlar</span></a>
         </nav>
       </div>
 
       <div class="sidebar-group">
         <div class="side-group-title">Discord Kuralları</div>
         <nav class="toc-list">
-                    <a class="toc-link" href="#discord-verbal"><span class="toc-tag toc-tag-dc">DC VERBAL</span><span class="toc-text">Discord Sözel</span></a>
-          <a class="toc-link" href="#discord-profile"><span class="toc-tag toc-tag-dc">DC PROFILE</span><span class="toc-text">Discord Profil</span></a>
-          <a class="toc-link" href="#discord-audio"><span class="toc-tag toc-tag-dc">DC AUDIO</span><span class="toc-text">Discord Ses</span></a>
-          <a class="toc-link" href="#discord-harmful"><span class="toc-tag toc-tag-dc">DC HARMFUL</span><span class="toc-text">Discord Zararlı</span></a>
+                    <a class="toc-link" href="#discord-verbal"><span class="toc-tag">DC VERBAL</span><span class="toc-text">Discord Sözel</span></a>
+          <a class="toc-link" href="#discord-profile"><span class="toc-tag">DC PROFILE</span><span class="toc-text">Discord Profil</span></a>
+          <a class="toc-link" href="#discord-audio"><span class="toc-tag">DC AUDIO</span><span class="toc-text">Discord Ses</span></a>
+          <a class="toc-link" href="#discord-harmful"><span class="toc-tag">DC HARMFUL</span><span class="toc-text">Discord Zararlı</span></a>
         </nav>
       </div>
     </aside>
@@ -1036,16 +1033,16 @@
             </div>
           </div>
         </div>
-        <p class="hero-lead">Resmi Prison RP Staff Sanction Book'a göre güncellenmiş Oyun İçi (45) ve Discord (21) kuralları için kademeli yaptırım rehberi.</p>
+        <p class="hero-lead">Oyun İçi ve Discord kuralları için kademeli yaptırım rehberi, İngilizce ceza gerekçeleri ve kanıt protokolleri.</p>
         <div class="hero-chips">
-          <a class="hero-chip" href="#sozel">Sözel İhlaller</a><a class="hero-chip" href="#rol-yapma">Rol Yapma</a><a class="hero-chip" href="#yetkili-iliskileri">Yetkili İlişkileri</a><a class="hero-chip" href="#ses">Ses Kuralları</a><a class="hero-chip" href="#flort-rp">Flört RP / 18+</a><a class="hero-chip" href="#zararli">Zararlı Eylemler</a><a class="hero-chip" href="#diger-yaptirimlar">Diğer Yaptırımlar</a><a class="hero-chip" href="#discord-verbal">Discord Sözel</a><a class="hero-chip" href="#discord-profile">Discord Profil</a><a class="hero-chip" href="#discord-audio">Discord Ses</a><a class="hero-chip" href="#discord-harmful">Discord Zararlı</a>
+          <a class="hero-chip" href="#sozel">Sözel İhlaller</a><a class="hero-chip" href="#rol-yapma">Rol Yapma</a><a class="hero-chip" href="#yetkili-iliskileri">Yetkili İlişkileri</a><a class="hero-chip" href="#ses">Ses Kuralları</a><a class="hero-chip" href="#flort-rp">Flört RP / 18+</a><a class="hero-chip" href="#zararli">Zararlı Eylemler</a><a class="hero-chip" href="#diger-yaptirimlar">Diğer Yaptırımlar</a><a class="hero-chip" href="#discord-verbal">Discord Kuralları</a>
         </div>
       </section>
 
       <div class="search-bar-wrap">
         <div class="search-box">
           <span class="search-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
-          <input id="doc-search" class="search-input" type="search" placeholder="Kural, yaptırım veya kavram ara... (Örn: Freekill, Timeout, Dox, 30-day)" autocomplete="off" aria-label="Belge içinde ara">
+          <input id="doc-search" class="search-input" type="search" placeholder="Kural, yaptırım veya kavram ara... (Örn: Freekill, Timeout, Dox, 30 günlük)" autocomplete="off" aria-label="Belge içinde ara">
           <span id="search-status" class="search-status"></span>
           <button id="search-clear" class="search-clear" type="button" hidden>Temizle</button>
           <span class="search-kbd" aria-hidden="true">/</span>
@@ -1075,7 +1072,7 @@
         </button>
       </div>
       <div class="rule-desc">Başka bir oyuncuya kişisel düzeyde sözlü saldırıda bulunmak.</div>
-      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">Bildirim<span class="sanction-tag">(Notify)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal:</span><span class="sanction-text">Uyarı<span class="sanction-tag">(Warn)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">3. İhlal:</span><span class="sanction-text">Sunucudan Atma<span class="sanction-tag">(Kick)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">4. İhlal:</span><span class="sanction-text">3 günlük Yasaklama<span class="sanction-tag">(3-day ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">5. İhlal ve sonrası:</span><span class="sanction-text">7 günlük Yasaklama<span class="sanction-tag">(7-day ban)</span></span></div></div>
+      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">Bildirim<span class="sanction-tag">(Notify)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal:</span><span class="sanction-text">Uyarı<span class="sanction-tag">(Warn)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">3. İhlal:</span><span class="sanction-text">Sunucudan Atma<span class="sanction-tag">(Kick)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">4. İhlal:</span><span class="sanction-text">3 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">5. İhlal ve sonrası:</span><span class="sanction-text">7 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div></div>
     </div>
     <div class="rule-card staff-card">
       <div class="rule-head">
@@ -1087,7 +1084,7 @@
         </button>
       </div>
       <div class="rule-desc">Başka bir oyuncuya yönelik kişisel olmayan sözlü hakaretlerde bulunmak.</div>
-      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">Bildirim<span class="sanction-tag">(Notify)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal:</span><span class="sanction-text">Uyarı<span class="sanction-tag">(Warn)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">3. İhlal:</span><span class="sanction-text">Sunucudan Atma<span class="sanction-tag">(Kick)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">4. İhlal:</span><span class="sanction-text">3 günlük Yasaklama<span class="sanction-tag">(3-day ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">5. İhlal:</span><span class="sanction-text">7 günlük Yasaklama<span class="sanction-tag">(7-day ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">6. İhlal:</span><span class="sanction-text">14 günlük Yasaklama<span class="sanction-tag">(14-day ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">7. İhlal ve sonrası:</span><span class="sanction-text">30 günlük Yasaklama<span class="sanction-tag">(30-day ban)</span></span></div></div>
+      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">Bildirim<span class="sanction-tag">(Notify)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal:</span><span class="sanction-text">Uyarı<span class="sanction-tag">(Warn)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">3. İhlal:</span><span class="sanction-text">Sunucudan Atma<span class="sanction-tag">(Kick)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">4. İhlal:</span><span class="sanction-text">3 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">5. İhlal:</span><span class="sanction-text">7 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">6. İhlal:</span><span class="sanction-text">14 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">7. İhlal ve sonrası:</span><span class="sanction-text">30 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div></div>
     </div>
     <div class="rule-card staff-card">
       <div class="rule-head">
@@ -1099,7 +1096,7 @@
         </button>
       </div>
       <div class="rule-desc">Durması yönündeki birden fazla uyarıya rağmen bir tarafa yöneltilen istenmeyen kışkırtma.</div>
-      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">Bildirim<span class="sanction-tag">(Notify)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal:</span><span class="sanction-text">Uyarı<span class="sanction-tag">(Warn)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">3. İhlal:</span><span class="sanction-text">Sunucudan Atma<span class="sanction-tag">(Kick)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">4. İhlal:</span><span class="sanction-text">3 günlük Yasaklama<span class="sanction-tag">(3-day ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">5. İhlal:</span><span class="sanction-text">7 günlük Yasaklama<span class="sanction-tag">(7-day ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">6. İhlal:</span><span class="sanction-text">14 günlük Yasaklama<span class="sanction-tag">(14-day ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">7. İhlal ve sonrası:</span><span class="sanction-text">30 günlük Yasaklama<span class="sanction-tag">(30-day ban)</span></span></div></div>
+      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">Bildirim<span class="sanction-tag">(Notify)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal:</span><span class="sanction-text">Uyarı<span class="sanction-tag">(Warn)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">3. İhlal:</span><span class="sanction-text">Sunucudan Atma<span class="sanction-tag">(Kick)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">4. İhlal:</span><span class="sanction-text">3 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">5. İhlal:</span><span class="sanction-text">7 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">6. İhlal:</span><span class="sanction-text">14 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">7. İhlal ve sonrası:</span><span class="sanction-text">30 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div></div>
     </div>
     <div class="rule-card staff-card">
       <div class="rule-head">
@@ -1111,7 +1108,7 @@
         </button>
       </div>
       <div class="rule-desc">Birden fazla uyarıya rağmen aynı oyuncuyu tekrar tekrar hedef almak, sunucular arasında veya Discord üzerinden takip etmek.</div>
-      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">Ciddiyete göre 14 ila 30 günlük Yasaklama<span class="sanction-tag">(14 to 30-day ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal:</span><span class="sanction-text">Kalıcı Yasaklama<span class="sanction-tag">(Permanent ban)</span></span></div></div>
+      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">Ciddiyete göre 14 ila 30 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal:</span><span class="sanction-text">Kalıcı Yasaklama<span class="sanction-tag">(Ban)</span></span></div></div>
     </div>
     <div class="rule-card staff-card">
       <div class="rule-head">
@@ -1123,7 +1120,7 @@
         </button>
       </div>
       <div class="rule-desc">Birini kimliği, etnik kökeni, dini veya cinsel yönelimi nedeniyle aşağılamak ya da hedef almak.</div>
-      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">Ciddiyete göre 14 ila 30 günlük Yasaklama<span class="sanction-tag">(14 to 30-day ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal:</span><span class="sanction-text">Kalıcı Yasaklama<span class="sanction-tag">(Permanent ban)</span></span></div></div>
+      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">Ciddiyete göre 14 ila 30 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal:</span><span class="sanction-text">Kalıcı Yasaklama<span class="sanction-tag">(Ban)</span></span></div></div>
     </div>
     <div class="rule-card staff-card">
       <div class="rule-head">
@@ -1135,7 +1132,7 @@
         </button>
       </div>
       <div class="rule-desc">Birine kökeni, dini veya yönelimi nedeniyle saldırmak; nefret sembolleri kullanmak veya Nazi referansları yapmak.</div>
-      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">İlk sefer:</span><span class="sanction-text">Kalıcı Yasaklama<span class="sanction-tag">(Permanent ban)</span></span></div></div>
+      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">İlk sefer:</span><span class="sanction-text">Kalıcı Yasaklama<span class="sanction-tag">(Ban)</span></span></div></div>
     </div>
     <div class="rule-card staff-card">
       <div class="rule-head">
@@ -1147,7 +1144,7 @@
         </button>
       </div>
       <div class="rule-desc">Gerçek hayatta birine ciddi fiziksel zarar, şiddet veya tehlike tehdidinde bulunmak ya da kişisel bilgilerini ifşa etmekle tehdit etmek.</div>
-      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">İlk sefer:</span><span class="sanction-text">Kalıcı Yasaklama<span class="sanction-tag">(Permanent ban)</span></span></div></div>
+      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">İlk sefer:</span><span class="sanction-text">Kalıcı Yasaklama<span class="sanction-tag">(Ban)</span></span></div></div>
     </div>
           </div>
   <div class="protocol-box">
@@ -1171,7 +1168,7 @@
       <div class="protocol-item">
         <span class="bullet">•</span>
         <span class="protocol-label">Tek Olay, Tek Yaptırım &amp; Yetki:</span>
-        <span class="protocol-text">Aynı sahnede birden fazla ihlal varsa yalnızca en ağır olan uygulanır. Merdivene göre kalıcı ban yetkisi <strong>Junior Admin ve üzeri</strong>ne aittir; <strong>Blacklist</strong> banlara itiraz edilemez.</span>
+        <span class="protocol-text">Aynı sahnede birden fazla ihlal varsa yalnızca en ağır olan uygulanır. Kalıcı ban yetkisi <strong>Junior Admin ve üzeri</strong>ne aittir; <strong>Blacklist</strong> banlara itiraz edilemez.</span>
       </div>
     </div>
   </div>
@@ -1180,10 +1177,11 @@
       <section class="doc-section" id="rol-yapma" aria-labelledby="heading-rol-yapma">
         <div class="sec-head">
           <span class="sec-eyebrow">ROLEPLAY</span>
-          <h2 id="heading-rol-yapma">2. Rol Yapma İhlalleri</h2>
+          <h2 id="heading-rol-yapma">2. Rol Yapma &amp; Çatışma İhlalleri</h2>
           <p class="sec-desc">Rol kalitesi, sebepsiz eylemler (Freekill/Freearrest) ve oyun mekaniklerinin kötüye kullanımı.</p>
         </div>
         <div class="sec-body">
+          <div class="sub-section-label">Bölüm A — Karakter &amp; Temel Rol İhlalleri</div>
           <div class="cards-container">
     <div class="rule-card staff-card">
       <div class="rule-head">
@@ -1195,7 +1193,7 @@
         </button>
       </div>
       <div class="rule-desc">Küçük çaplı RP hataları, rol bilgisi eksikliği veya temel RP kurallarına uyulmaması.</div>
-      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">Bildirim<span class="sanction-tag">(Notify)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal:</span><span class="sanction-text">Uyarı<span class="sanction-tag">(Warn)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">3. İhlal:</span><span class="sanction-text">Sunucudan Atma<span class="sanction-tag">(Kick)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">4. İhlal:</span><span class="sanction-text">3 günlük Yasaklama<span class="sanction-tag">(3-day ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">5. İhlal ve sonrası:</span><span class="sanction-text">7 günlük Yasaklama<span class="sanction-tag">(7-day ban)</span></span></div></div>
+      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">Bildirim<span class="sanction-tag">(Notify)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal:</span><span class="sanction-text">Uyarı<span class="sanction-tag">(Warn)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">3. İhlal:</span><span class="sanction-text">Sunucudan Atma<span class="sanction-tag">(Kick)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">4. İhlal:</span><span class="sanction-text">3 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">5. İhlal ve sonrası:</span><span class="sanction-text">7 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div></div>
     </div>
     <div class="rule-card staff-card">
       <div class="rule-head">
@@ -1207,7 +1205,7 @@
         </button>
       </div>
       <div class="rule-desc">Sırf başkalarının deneyimini bozmak veya mahvetmek amacıyla RP kurallarını bilerek ihlal etmek.</div>
-      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">Bildirim<span class="sanction-tag">(Notify)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal:</span><span class="sanction-text">Uyarı<span class="sanction-tag">(Warn)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">3. İhlal:</span><span class="sanction-text">Sunucudan Atma<span class="sanction-tag">(Kick)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">4. İhlal:</span><span class="sanction-text">3 günlük Yasaklama<span class="sanction-tag">(3-day ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">5. İhlal:</span><span class="sanction-text">7 günlük Yasaklama<span class="sanction-tag">(7-day ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">6. İhlal:</span><span class="sanction-text">14 günlük Yasaklama<span class="sanction-tag">(14-day ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">7. İhlal ve sonrası:</span><span class="sanction-text">30 günlük Yasaklama<span class="sanction-tag">(30-day ban)</span></span></div></div>
+      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">Bildirim<span class="sanction-tag">(Notify)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal:</span><span class="sanction-text">Uyarı<span class="sanction-tag">(Warn)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">3. İhlal:</span><span class="sanction-text">Sunucudan Atma<span class="sanction-tag">(Kick)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">4. İhlal:</span><span class="sanction-text">3 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">5. İhlal:</span><span class="sanction-text">7 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">6. İhlal:</span><span class="sanction-text">14 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">7. İhlal ve sonrası:</span><span class="sanction-text">30 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div></div>
     </div>
     <div class="rule-card staff-card">
       <div class="rule-head">
@@ -1219,7 +1217,7 @@
         </button>
       </div>
       <div class="rule-desc">Geçerli bir RP sebebi olmaksızın bir oyuncuya yönelik haksız eylemlerde bulunmak.</div>
-      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">Bildirim<span class="sanction-tag">(Notify)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal:</span><span class="sanction-text">Uyarı<span class="sanction-tag">(Warn)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">3. İhlal:</span><span class="sanction-text">Sunucudan Atma<span class="sanction-tag">(Kick)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">4. İhlal:</span><span class="sanction-text">3 günlük Yasaklama<span class="sanction-tag">(3-day ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">5. İhlal:</span><span class="sanction-text">7 günlük Yasaklama<span class="sanction-tag">(7-day ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">6. İhlal:</span><span class="sanction-text">14 günlük Yasaklama<span class="sanction-tag">(14-day ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">7. İhlal ve sonrası:</span><span class="sanction-text">30 günlük Yasaklama<span class="sanction-tag">(30-day ban)</span></span></div></div>
+      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">Bildirim<span class="sanction-tag">(Notify)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal:</span><span class="sanction-text">Uyarı<span class="sanction-tag">(Warn)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">3. İhlal:</span><span class="sanction-text">Sunucudan Atma<span class="sanction-tag">(Kick)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">4. İhlal:</span><span class="sanction-text">3 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">5. İhlal:</span><span class="sanction-text">7 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">6. İhlal:</span><span class="sanction-text">14 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">7. İhlal ve sonrası:</span><span class="sanction-text">30 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div></div>
     </div>
     <div class="rule-card staff-card">
       <div class="rule-head">
@@ -1231,7 +1229,7 @@
         </button>
       </div>
       <div class="rule-desc">Hiçbir RP olmadan kısa sürede toplu freekill, toplu freetase gibi çoklu zararlı eylemler gerçekleştirmek.</div>
-      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">Uyarı<span class="sanction-tag">(Warn)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal:</span><span class="sanction-text">3 günlük Yasaklama<span class="sanction-tag">(3-day ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">3. İhlal:</span><span class="sanction-text">7 günlük Yasaklama<span class="sanction-tag">(7-day ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">4. İhlal:</span><span class="sanction-text">14 günlük Yasaklama<span class="sanction-tag">(14-day ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">5. İhlal ve sonrası:</span><span class="sanction-text">30 günlük Yasaklama<span class="sanction-tag">(30-day ban)</span></span></div></div>
+      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">Uyarı<span class="sanction-tag">(Warn)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal:</span><span class="sanction-text">3 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">3. İhlal:</span><span class="sanction-text">7 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">4. İhlal:</span><span class="sanction-text">14 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">5. İhlal ve sonrası:</span><span class="sanction-text">30 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div></div>
     </div>
     <div class="rule-card staff-card">
       <div class="rule-head">
@@ -1243,8 +1241,23 @@
         </button>
       </div>
       <div class="rule-desc">Geçerli bir sebep olmaksızın geçerli bir RP sahnesine katılmayı veya sürdürmeyi reddetmek.</div>
-      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">Bildirim<span class="sanction-tag">(Notify)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal:</span><span class="sanction-text">Uyarı<span class="sanction-tag">(Warn)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">3. İhlal:</span><span class="sanction-text">Sunucudan Atma<span class="sanction-tag">(Kick)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">4. İhlal:</span><span class="sanction-text">3 günlük Yasaklama<span class="sanction-tag">(3-day ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">5. İhlal ve sonrası:</span><span class="sanction-text">7 günlük Yasaklama<span class="sanction-tag">(7-day ban)</span></span></div></div>
+      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">Bildirim<span class="sanction-tag">(Notify)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal:</span><span class="sanction-text">Uyarı<span class="sanction-tag">(Warn)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">3. İhlal:</span><span class="sanction-text">Sunucudan Atma<span class="sanction-tag">(Kick)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">4. İhlal:</span><span class="sanction-text">3 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">5. İhlal ve sonrası:</span><span class="sanction-text">7 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div></div>
     </div>
+    <div class="rule-card staff-card">
+      <div class="rule-head">
+        <div class="rule-title">Warden: Abuse of Demotion / Removing a Role Without Valid Reason <span class='en-tag'>(Warden: Geçersiz Sebeple Görevden Alma / Rütbe Düşürme)</span></div>
+        <button type="button" class="copy-reason-btn" data-copy="Warden: Abuse of Demotion / Removing a Role Without Valid Reason" aria-label="İngilizce ceza sebebini kopyala: Warden: Abuse of Demotion / Removing a Role Without Valid Reason" title="İngilizce ceza sebebini kopyala">
+          <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span class="copy-btn-label">Kopyala</span>
+        </button>
+      </div>
+      <div class="rule-desc">Geçerli bir neden veya haklı gerekçe olmaksızın bir oyuncunun rolünü/görevini almak ya da rütbesini düşürmek.</div>
+      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">Ağır Uyarı<span class="sanction-tag">(Warn)</span> + rolün iadesi</span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">Tekrarı:</span><span class="sanction-text">Sunucudan Atma<span class="sanction-tag">(Kick)</span> + görevden geçici uzaklaştırma</span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">Tekrar / toplu kötüye kullanım:</span><span class="sanction-text">3 günlük Yasaklama<span class="sanction-tag">(Ban)</span> + Warden görevinden alınma</span></div></div>
+    </div>
+          </div>
+          <div class="sub-section-label sub-gap">Bölüm B — Çatışma &amp; Mekanik İhlalleri</div>
+          <div class="cards-container">
     <div class="rule-card staff-card">
       <div class="rule-head">
         <div class="rule-title">Abusive Cop Baiting <span class='en-tag'>(Aşırı Polis Kışkırtma)</span></div>
@@ -1255,7 +1268,7 @@
         </button>
       </div>
       <div class="rule-desc">Gereksiz veya gerçek dışı RP durumları yaratmak için polis memurlarını kasıtlı olarak kışkırtmak.</div>
-      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">Bildirim<span class="sanction-tag">(Notify)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal:</span><span class="sanction-text">Uyarı<span class="sanction-tag">(Warn)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">3. İhlal:</span><span class="sanction-text">Sunucudan Atma<span class="sanction-tag">(Kick)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">4. İhlal:</span><span class="sanction-text">3 günlük Yasaklama<span class="sanction-tag">(3-day ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">5. İhlal ve sonrası:</span><span class="sanction-text">7 günlük Yasaklama<span class="sanction-tag">(7-day ban)</span></span></div></div>
+      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">Bildirim<span class="sanction-tag">(Notify)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal:</span><span class="sanction-text">Uyarı<span class="sanction-tag">(Warn)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">3. İhlal:</span><span class="sanction-text">Sunucudan Atma<span class="sanction-tag">(Kick)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">4. İhlal:</span><span class="sanction-text">3 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">5. İhlal ve sonrası:</span><span class="sanction-text">7 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div></div>
     </div>
     <div class="rule-card staff-card">
       <div class="rule-head">
@@ -1267,7 +1280,7 @@
         </button>
       </div>
       <div class="rule-desc">Aktif bir RP sahnesinden veya sonuçlarından kaçmak amacıyla oyundan çıkmak ya da bağlantıyı kesmek. (Geri dönüşte otomatik oyun içi ceza yine uygulanır.)</div>
-      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">Bildirim<span class="sanction-tag">(Notify)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal:</span><span class="sanction-text">Uyarı<span class="sanction-tag">(Warn)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">3. İhlal:</span><span class="sanction-text">Sunucudan Atma<span class="sanction-tag">(Kick)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">4. İhlal:</span><span class="sanction-text">3 günlük Yasaklama<span class="sanction-tag">(3-day ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">5. İhlal:</span><span class="sanction-text">7 günlük Yasaklama<span class="sanction-tag">(7-day ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">6. İhlal:</span><span class="sanction-text">14 günlük Yasaklama<span class="sanction-tag">(14-day ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">7. İhlal ve sonrası:</span><span class="sanction-text">30 günlük Yasaklama<span class="sanction-tag">(30-day ban)</span></span></div></div>
+      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">Bildirim<span class="sanction-tag">(Notify)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal:</span><span class="sanction-text">Uyarı<span class="sanction-tag">(Warn)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">3. İhlal:</span><span class="sanction-text">Sunucudan Atma<span class="sanction-tag">(Kick)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">4. İhlal:</span><span class="sanction-text">3 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">5. İhlal:</span><span class="sanction-text">7 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">6. İhlal:</span><span class="sanction-text">14 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">7. İhlal ve sonrası:</span><span class="sanction-text">30 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div></div>
     </div>
     <div class="rule-card staff-card">
       <div class="rule-head">
@@ -1291,7 +1304,7 @@
         </button>
       </div>
       <div class="rule-desc">Haksız avantaj sağlamak için oyun hatalarını veya amaçlanmamış mekanikleri kötüye kullanmak. (Hatanın bildirilmesi zorunludur.)</div>
-      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">Uyarı<span class="sanction-tag">(Warn)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal:</span><span class="sanction-text">3 günlük Yasaklama<span class="sanction-tag">(3-day ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">3. İhlal:</span><span class="sanction-text">7 günlük Yasaklama<span class="sanction-tag">(7-day ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">4. İhlal:</span><span class="sanction-text">14 günlük Yasaklama<span class="sanction-tag">(14-day ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">5. İhlal ve sonrası:</span><span class="sanction-text">30 günlük Yasaklama<span class="sanction-tag">(30-day ban)</span></span></div></div>
+      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">Uyarı<span class="sanction-tag">(Warn)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal:</span><span class="sanction-text">3 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">3. İhlal:</span><span class="sanction-text">7 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">4. İhlal:</span><span class="sanction-text">14 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">5. İhlal ve sonrası:</span><span class="sanction-text">30 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div></div>
     </div>
     <div class="rule-card staff-card">
       <div class="rule-head">
@@ -1303,7 +1316,7 @@
         </button>
       </div>
       <div class="rule-desc">Hataları veya amaçlanmamış mekanikleri büyük ölçekte ya da ekonomiyi sömürmek için kullanmak. (Elde edilen tüm kazançlar silinir.)</div>
-      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">14 günlük Yasaklama<span class="sanction-tag">(14-day ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal ve sonrası:</span><span class="sanction-text">30 günlük Yasaklama<span class="sanction-tag">(30-day ban)</span></span></div></div>
+      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">14 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal ve sonrası:</span><span class="sanction-text">30 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div></div>
     </div>
     <div class="rule-card staff-card">
       <div class="rule-head">
@@ -1315,21 +1328,15 @@
         </button>
       </div>
       <div class="rule-desc">Hile yazılımı kullanmaksızın sunucuyu sabote eden büyük ölçekli zararlı eylemler gerçekleştirmek.</div>
-      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">14 günlük Yasaklama<span class="sanction-tag">(14-day ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal ve sonrası:</span><span class="sanction-text">30 günlük Yasaklama<span class="sanction-tag">(30-day ban)</span></span></div></div>
-    </div>
-    <div class="rule-card staff-card">
-      <div class="rule-head">
-        <div class="rule-title">Warden: Abuse of Demotion / Removing a Role Without Valid Reason <span class='en-tag'>(Warden: Geçersiz Sebeple Görevden Alma / Rütbe Düşürme)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Warden: Abuse of Demotion / Removing a Role Without Valid Reason" aria-label="İngilizce ceza sebebini kopyala: Warden: Abuse of Demotion / Removing a Role Without Valid Reason" title="İngilizce ceza sebebini kopyala">
-          <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-          <span class="copy-btn-label">Kopyala</span>
-        </button>
-      </div>
-      <div class="rule-desc">Geçerli bir neden veya haklı gerekçe olmaksızın bir oyuncunun rolünü/görevini almak ya da rütbesini düşürmek.</div>
-      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">Ağır Uyarı + rol iadesi<span class="sanction-tag">(Severe Warn + role restored)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">Tekrarı:</span><span class="sanction-text">Sunucudan Atma + görevden geçici uzaklaştırma<span class="sanction-tag">(Kick + temporary removal)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">Tekrar / toplu kötüye kullanım:</span><span class="sanction-text">Warden görevinden alınma + 3 günlük Yasaklama<span class="sanction-tag">(Removed from Warden + 3-day ban)</span></span></div></div>
+      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">14 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal ve sonrası:</span><span class="sanction-text">30 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div></div>
     </div>
           </div>
+  <div class="directive-box">
+    <div class="directive-header">ROL YAPMA VE SAHNE BÜTÜNLÜĞÜ ESASLARI <span class="directive-en">(ROLEPLAY &amp; CLIP CONTEXT)</span></div>
+    <div class="directive-desc">
+      Rol yapma ihlallerinde cezanın doğru uygulanabilmesi için eylemin öncesini de gösteren yaklaşık <strong>20 saniyelik bağlam klibi</strong> şarttır. Combat Logging vakalarında oyuncunun dönüşte aldığı otomatik oyun içi cezaya ek olarak yönetmelik merdiveni uygulanır.
+    </div>
+  </div>
         </div>
       </section>
       <section class="doc-section" id="yetkili-iliskileri" aria-labelledby="heading-yetkili-iliskileri">
@@ -1350,7 +1357,7 @@
         </button>
       </div>
       <div class="rule-desc">Bir yetkili personele karşı saygısız veya uygunsuz davranış sergilemek.</div>
-      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">Bildirim<span class="sanction-tag">(Notify)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal:</span><span class="sanction-text">Uyarı<span class="sanction-tag">(Warn)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">3. İhlal:</span><span class="sanction-text">Sunucudan Atma<span class="sanction-tag">(Kick)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">4. İhlal:</span><span class="sanction-text">3 günlük Yasaklama<span class="sanction-tag">(3-day ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">5. İhlal ve sonrası:</span><span class="sanction-text">7 günlük Yasaklama<span class="sanction-tag">(7-day ban)</span></span></div></div>
+      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">Bildirim<span class="sanction-tag">(Notify)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal:</span><span class="sanction-text">Uyarı<span class="sanction-tag">(Warn)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">3. İhlal:</span><span class="sanction-text">Sunucudan Atma<span class="sanction-tag">(Kick)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">4. İhlal:</span><span class="sanction-text">3 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">5. İhlal ve sonrası:</span><span class="sanction-text">7 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div></div>
     </div>
     <div class="rule-card staff-card">
       <div class="rule-head">
@@ -1362,7 +1369,7 @@
         </button>
       </div>
       <div class="rule-desc">Bir yetkili personele doğrudan hakaret etmek veya sözlü saldırıda bulunmak.</div>
-      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">Uyarı<span class="sanction-tag">(Warn)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal:</span><span class="sanction-text">Sunucudan Atma<span class="sanction-tag">(Kick)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">3. İhlal:</span><span class="sanction-text">3 günlük Yasaklama<span class="sanction-tag">(3-day ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">4. İhlal:</span><span class="sanction-text">7 günlük Yasaklama<span class="sanction-tag">(7-day ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">5. İhlal:</span><span class="sanction-text">14 günlük Yasaklama<span class="sanction-tag">(14-day ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">6. İhlal ve sonrası:</span><span class="sanction-text">30 günlük Yasaklama<span class="sanction-tag">(30-day ban)</span></span></div></div>
+      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">Uyarı<span class="sanction-tag">(Warn)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal:</span><span class="sanction-text">Sunucudan Atma<span class="sanction-tag">(Kick)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">3. İhlal:</span><span class="sanction-text">3 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">4. İhlal:</span><span class="sanction-text">7 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">5. İhlal:</span><span class="sanction-text">14 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">6. İhlal ve sonrası:</span><span class="sanction-text">30 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div></div>
     </div>
     <div class="rule-card staff-card">
       <div class="rule-head">
@@ -1374,7 +1381,7 @@
         </button>
       </div>
       <div class="rule-desc">Geçerli bir neden veya izin olmaksızın Interstaff görüşmesinden çıkmak.</div>
-      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">Uyarı<span class="sanction-tag">(Warn)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal:</span><span class="sanction-text">Sunucudan Atma<span class="sanction-tag">(Kick)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">3. İhlal:</span><span class="sanction-text">3 günlük Yasaklama<span class="sanction-tag">(3-day ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">4. İhlal:</span><span class="sanction-text">7 günlük Yasaklama<span class="sanction-tag">(7-day ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">5. İhlal:</span><span class="sanction-text">14 günlük Yasaklama<span class="sanction-tag">(14-day ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">6. İhlal ve sonrası:</span><span class="sanction-text">30 günlük Yasaklama<span class="sanction-tag">(30-day ban)</span></span></div></div>
+      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">Uyarı<span class="sanction-tag">(Warn)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal:</span><span class="sanction-text">Sunucudan Atma<span class="sanction-tag">(Kick)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">3. İhlal:</span><span class="sanction-text">3 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">4. İhlal:</span><span class="sanction-text">7 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">5. İhlal:</span><span class="sanction-text">14 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">6. İhlal ve sonrası:</span><span class="sanction-text">30 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div></div>
     </div>
     <div class="rule-card staff-card">
       <div class="rule-head">
@@ -1386,7 +1393,7 @@
         </button>
       </div>
       <div class="rule-desc">Makul yetkili talimatlarına uymayı veya ekiple iş birliği yapmayı reddetmek.</div>
-      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">Uyarı<span class="sanction-tag">(Warn)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal:</span><span class="sanction-text">Sunucudan Atma<span class="sanction-tag">(Kick)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">3. İhlal:</span><span class="sanction-text">3 günlük Yasaklama<span class="sanction-tag">(3-day ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">4. İhlal:</span><span class="sanction-text">7 günlük Yasaklama<span class="sanction-tag">(7-day ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">5. İhlal:</span><span class="sanction-text">14 günlük Yasaklama<span class="sanction-tag">(14-day ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">6. İhlal ve sonrası:</span><span class="sanction-text">30 günlük Yasaklama<span class="sanction-tag">(30-day ban)</span></span></div></div>
+      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">Uyarı<span class="sanction-tag">(Warn)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal:</span><span class="sanction-text">Sunucudan Atma<span class="sanction-tag">(Kick)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">3. İhlal:</span><span class="sanction-text">3 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">4. İhlal:</span><span class="sanction-text">7 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">5. İhlal:</span><span class="sanction-text">14 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">6. İhlal ve sonrası:</span><span class="sanction-text">30 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div></div>
     </div>
     <div class="rule-card staff-card">
       <div class="rule-head">
@@ -1398,7 +1405,7 @@
         </button>
       </div>
       <div class="rule-desc">Yetkili ekibine yanlış veya yanıltıcı bilgi vermek.</div>
-      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">Uyarı<span class="sanction-tag">(Warn)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal:</span><span class="sanction-text">Sunucudan Atma<span class="sanction-tag">(Kick)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">3. İhlal:</span><span class="sanction-text">3 günlük Yasaklama<span class="sanction-tag">(3-day ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">4. İhlal:</span><span class="sanction-text">7 günlük Yasaklama<span class="sanction-tag">(7-day ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">5. İhlal:</span><span class="sanction-text">14 günlük Yasaklama<span class="sanction-tag">(14-day ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">6. İhlal ve sonrası:</span><span class="sanction-text">30 günlük Yasaklama<span class="sanction-tag">(30-day ban)</span></span></div></div>
+      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">Uyarı<span class="sanction-tag">(Warn)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal:</span><span class="sanction-text">Sunucudan Atma<span class="sanction-tag">(Kick)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">3. İhlal:</span><span class="sanction-text">3 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">4. İhlal:</span><span class="sanction-text">7 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">5. İhlal:</span><span class="sanction-text">14 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">6. İhlal ve sonrası:</span><span class="sanction-text">30 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div></div>
     </div>
     <div class="rule-card staff-card">
       <div class="rule-head">
@@ -1410,9 +1417,15 @@
         </button>
       </div>
       <div class="rule-desc">Bir oyuncunun ceza almasını sağlamak amacıyla ekibe kasıtlı olarak yanlış veya yanıltıcı bilgi vermek.</div>
-      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">Uyarı<span class="sanction-tag">(Warn)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal:</span><span class="sanction-text">3 günlük Yasaklama<span class="sanction-tag">(3-day ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">3. İhlal:</span><span class="sanction-text">7 günlük Yasaklama<span class="sanction-tag">(7-day ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">4. İhlal:</span><span class="sanction-text">14 günlük Yasaklama<span class="sanction-tag">(14-day ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">5. İhlal ve sonrası:</span><span class="sanction-text">30 günlük Yasaklama<span class="sanction-tag">(30-day ban)</span></span></div></div>
+      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">Uyarı<span class="sanction-tag">(Warn)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal:</span><span class="sanction-text">3 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">3. İhlal:</span><span class="sanction-text">7 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">4. İhlal:</span><span class="sanction-text">14 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">5. İhlal ve sonrası:</span><span class="sanction-text">30 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div></div>
     </div>
           </div>
+  <div class="directive-box">
+    <div class="directive-header">INTERSTAFF VE İŞ BİRLİĞİ PROTOKOLÜ <span class="directive-en">(STAFF COOPERATION DIRECTIVE)</span></div>
+    <div class="directive-desc">
+      Yetkili görüşmelerine (Interstaff) çekilen oyuncuların sakin, saygılı ve dürüst bir tutum sergilemesi zorunludur. Yanıltıcı beyanlar, sahte raporlar veya görüşmeyi izinsiz terk etme eylemleri asıl ihlalin cezasına ek yaptırım getirir.
+    </div>
+  </div>
         </div>
       </section>
       <section class="doc-section" id="ses" aria-labelledby="heading-ses">
@@ -1433,7 +1446,7 @@
         </button>
       </div>
       <div class="rule-desc">RP akışını bozan sesler, soundboard veya müzik çalmak; düşük ses seviyesine izin verilir.</div>
-      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">Bildirim<span class="sanction-tag">(Notify)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal:</span><span class="sanction-text">Uyarı<span class="sanction-tag">(Warn)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">3. İhlal:</span><span class="sanction-text">Sunucudan Atma<span class="sanction-tag">(Kick)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">4. İhlal:</span><span class="sanction-text">3 günlük Yasaklama<span class="sanction-tag">(3-day ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">5. İhlal ve sonrası:</span><span class="sanction-text">7 günlük Yasaklama<span class="sanction-tag">(7-day ban)</span></span></div></div>
+      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">Bildirim<span class="sanction-tag">(Notify)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal:</span><span class="sanction-text">Uyarı<span class="sanction-tag">(Warn)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">3. İhlal:</span><span class="sanction-text">Sunucudan Atma<span class="sanction-tag">(Kick)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">4. İhlal:</span><span class="sanction-text">3 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">5. İhlal ve sonrası:</span><span class="sanction-text">7 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div></div>
     </div>
     <div class="rule-card staff-card">
       <div class="rule-head">
@@ -1445,7 +1458,7 @@
         </button>
       </div>
       <div class="rule-desc">Başkalarını rahatsız etmek amacıyla mikrofonu spamlemek, bağırmak veya aşırı gürültü çıkarmak.</div>
-      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">Bildirim<span class="sanction-tag">(Notify)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal:</span><span class="sanction-text">Uyarı<span class="sanction-tag">(Warn)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">3. İhlal:</span><span class="sanction-text">Sunucudan Atma<span class="sanction-tag">(Kick)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">4. İhlal:</span><span class="sanction-text">3 günlük Yasaklama<span class="sanction-tag">(3-day ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">5. İhlal ve sonrası:</span><span class="sanction-text">7 günlük Yasaklama<span class="sanction-tag">(7-day ban)</span></span></div></div>
+      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">Bildirim<span class="sanction-tag">(Notify)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal:</span><span class="sanction-text">Uyarı<span class="sanction-tag">(Warn)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">3. İhlal:</span><span class="sanction-text">Sunucudan Atma<span class="sanction-tag">(Kick)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">4. İhlal:</span><span class="sanction-text">3 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">5. İhlal ve sonrası:</span><span class="sanction-text">7 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div></div>
     </div>
     <div class="rule-card staff-card">
       <div class="rule-head">
@@ -1469,7 +1482,7 @@
         </button>
       </div>
       <div class="rule-desc">Başkalarının deneyimini bozmak amacıyla aşırı yüksek veya kasıtlı olarak rahatsız edici sesler çalmak.</div>
-      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">Sunucudan Atma<span class="sanction-tag">(Kick)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal:</span><span class="sanction-text">3 günlük Yasaklama<span class="sanction-tag">(3-day ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">3. İhlal:</span><span class="sanction-text">7 günlük Yasaklama<span class="sanction-tag">(7-day ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">4. İhlal:</span><span class="sanction-text">14 günlük Yasaklama<span class="sanction-tag">(14-day ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">5. İhlal ve sonrası:</span><span class="sanction-text">30 günlük Yasaklama<span class="sanction-tag">(30-day ban)</span></span></div></div>
+      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">Sunucudan Atma<span class="sanction-tag">(Kick)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal:</span><span class="sanction-text">3 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">3. İhlal:</span><span class="sanction-text">7 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">4. İhlal:</span><span class="sanction-text">14 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">5. İhlal ve sonrası:</span><span class="sanction-text">30 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div></div>
     </div>
           </div>
         </div>
@@ -1492,7 +1505,7 @@
         </button>
       </div>
       <div class="rule-desc">RP ortamı için uygunsuz sayılabilecek hafif flörtleşme, robanging veya her türlü imalı davranış ve eylem.</div>
-      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">Uyarı<span class="sanction-tag">(Warn)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal:</span><span class="sanction-text">Sunucudan Atma<span class="sanction-tag">(Kick)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">3. İhlal:</span><span class="sanction-text">3 günlük Yasaklama<span class="sanction-tag">(3-day ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">4. İhlal:</span><span class="sanction-text">7 günlük Yasaklama<span class="sanction-tag">(7-day ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">5. İhlal:</span><span class="sanction-text">14 günlük Yasaklama<span class="sanction-tag">(14-day ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">6. İhlal ve sonrası:</span><span class="sanction-text">30 günlük Yasaklama<span class="sanction-tag">(30-day ban)</span></span></div></div>
+      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">Uyarı<span class="sanction-tag">(Warn)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal:</span><span class="sanction-text">Sunucudan Atma<span class="sanction-tag">(Kick)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">3. İhlal:</span><span class="sanction-text">3 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">4. İhlal:</span><span class="sanction-text">7 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">5. İhlal:</span><span class="sanction-text">14 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">6. İhlal ve sonrası:</span><span class="sanction-text">30 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div></div>
     </div>
     <div class="rule-card staff-card">
       <div class="rule-head">
@@ -1504,7 +1517,7 @@
         </button>
       </div>
       <div class="rule-desc">Oyun içinde bir oyuncuya yönelik uygunsuz cinsel içerikli ifadeler ve mesajlar.</div>
-      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">Ciddiyete göre 14 ila 30 günlük Yasaklama<span class="sanction-tag">(14 to 30-day ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal:</span><span class="sanction-text">Kalıcı Yasaklama<span class="sanction-tag">(Permanent ban)</span></span></div></div>
+      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">Ciddiyete göre 14 ila 30 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal:</span><span class="sanction-text">Kalıcı Yasaklama<span class="sanction-tag">(Ban)</span></span></div></div>
     </div>
     <div class="rule-card staff-card">
       <div class="rule-head">
@@ -1516,7 +1529,7 @@
         </button>
       </div>
       <div class="rule-desc">İnleme gibi cinsel sesler çıkarmak veya açık cinsel rol yapmak.</div>
-      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">İlk sefer:</span><span class="sanction-text">Kalıcı Yasaklama<span class="sanction-tag">(Permanent ban)</span></span></div></div>
+      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">İlk sefer:</span><span class="sanction-text">Kalıcı Yasaklama<span class="sanction-tag">(Ban)</span></span></div></div>
     </div>
     <div class="rule-card staff-card">
       <div class="rule-head">
@@ -1528,7 +1541,7 @@
         </button>
       </div>
       <div class="rule-desc">Başka bir oyuncuya yöneltilen istenmeyen cinsel ilgi, yorumlar, yakınlaşma girişimleri veya davranışlar.</div>
-      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">İlk sefer:</span><span class="sanction-text">Kalıcı Yasaklama<span class="sanction-tag">(Permanent ban)</span></span></div></div>
+      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">İlk sefer:</span><span class="sanction-text">Kalıcı Yasaklama<span class="sanction-tag">(Ban)</span></span></div></div>
     </div>
           </div>
         </div>
@@ -1551,7 +1564,7 @@
         </button>
       </div>
       <div class="rule-desc">Haksız kişisel avantaj elde etmek veya oyunu bozmak amacıyla exploit, script ya da üçüncü taraf programlar kullanmak.</div>
-      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">İlk sefer:</span><span class="sanction-text">Kalıcı Yasaklama + Kara Liste<span class="sanction-tag">(Permanent ban + Blacklist)</span></span></div></div>
+      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">İlk sefer:</span><span class="sanction-text">Kalıcı Yasaklama<span class="sanction-tag">(Ban)</span> + Kara Liste (Blacklist)</span></div></div>
     </div>
     <div class="rule-card staff-card">
       <div class="rule-head">
@@ -1563,7 +1576,7 @@
         </button>
       </div>
       <div class="rule-desc">Aleyhinize uygulanan bir yaptırımı atlatmak amacıyla yan hesap kullanmak. (Yan hesap kalıcı banlanır; ana hesabın banı iki katına çıkar, en fazla 30 gün.)</div>
-      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">İlk sefer:</span><span class="sanction-text">Kalıcı Yasaklama<span class="sanction-tag">(Permanent ban)</span></span></div></div>
+      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">İlk sefer:</span><span class="sanction-text">Kalıcı Yasaklama<span class="sanction-tag">(Ban)</span></span></div></div>
     </div>
     <div class="rule-card staff-card">
       <div class="rule-head">
@@ -1575,7 +1588,7 @@
         </button>
       </div>
       <div class="rule-desc">Robux, gerçek para veya değerli eşyalar elde etmek için başkalarını kandırmaya ya da dolandırmaya çalışmak.</div>
-      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">İlk sefer:</span><span class="sanction-text">Kalıcı Yasaklama<span class="sanction-tag">(Permanent ban)</span></span></div></div>
+      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">İlk sefer:</span><span class="sanction-text">Kalıcı Yasaklama<span class="sanction-tag">(Ban)</span></span></div></div>
     </div>
     <div class="rule-card staff-card">
       <div class="rule-head">
@@ -1587,7 +1600,7 @@
         </button>
       </div>
       <div class="rule-desc">Yasaklı, uygunsuz veya NSFW içerik paylaşmak ya da yaymak.</div>
-      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">İlk sefer:</span><span class="sanction-text">Kalıcı Yasaklama<span class="sanction-tag">(Permanent ban)</span></span></div></div>
+      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">İlk sefer:</span><span class="sanction-text">Kalıcı Yasaklama<span class="sanction-tag">(Ban)</span></span></div></div>
     </div>
     <div class="rule-card staff-card">
       <div class="rule-head">
@@ -1599,7 +1612,7 @@
         </button>
       </div>
       <div class="rule-desc">Birinin özel veya kişisel bilgilerini ifşa etmeye, paylaşmaya ya da ele geçirmeye çalışmak.</div>
-      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">İlk sefer:</span><span class="sanction-text">Kalıcı Yasaklama + Kara Liste<span class="sanction-tag">(Permanent ban + Blacklist)</span></span></div></div>
+      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">İlk sefer:</span><span class="sanction-text">Kalıcı Yasaklama<span class="sanction-tag">(Ban)</span> + Kara Liste (Blacklist)</span></div></div>
     </div>
     <div class="rule-card staff-card">
       <div class="rule-head">
@@ -1611,7 +1624,7 @@
         </button>
       </div>
       <div class="rule-desc">Başka bir oyuncuyu 3.000$ takas değerinin üzerindeki bir işlemde dolandırmak. (Mağdurun zararı iade edilir.)</div>
-      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">Uyarı<span class="sanction-tag">(Warn)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal:</span><span class="sanction-text">3 günlük Yasaklama<span class="sanction-tag">(3-day ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">3. İhlal:</span><span class="sanction-text">7 günlük Yasaklama<span class="sanction-tag">(7-day ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">4. İhlal:</span><span class="sanction-text">14 günlük Yasaklama<span class="sanction-tag">(14-day ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">5. İhlal ve sonrası:</span><span class="sanction-text">30 günlük Yasaklama<span class="sanction-tag">(30-day ban)</span></span></div></div>
+      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">Uyarı<span class="sanction-tag">(Warn)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal:</span><span class="sanction-text">3 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">3. İhlal:</span><span class="sanction-text">7 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">4. İhlal:</span><span class="sanction-text">14 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">5. İhlal ve sonrası:</span><span class="sanction-text">30 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div></div>
     </div>
     <div class="rule-card staff-card">
       <div class="rule-head">
@@ -1623,7 +1636,7 @@
         </button>
       </div>
       <div class="rule-desc">Gerekli izin olmaksızın içerik, sunucu, grup veya hizmetlerin reklamını yapmak. (İlgili mesaj kaldırılır.)</div>
-      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">Sunucudan Atma<span class="sanction-tag">(Kick)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal:</span><span class="sanction-text">3 günlük Yasaklama<span class="sanction-tag">(3-day ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">3. İhlal:</span><span class="sanction-text">7 günlük Yasaklama<span class="sanction-tag">(7-day ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">4. İhlal:</span><span class="sanction-text">14 günlük Yasaklama<span class="sanction-tag">(14-day ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">5. İhlal ve sonrası:</span><span class="sanction-text">30 günlük Yasaklama<span class="sanction-tag">(30-day ban)</span></span></div></div>
+      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">Sunucudan Atma<span class="sanction-tag">(Kick)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal:</span><span class="sanction-text">3 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">3. İhlal:</span><span class="sanction-text">7 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">4. İhlal:</span><span class="sanction-text">14 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">5. İhlal ve sonrası:</span><span class="sanction-text">30 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div></div>
     </div>
     <div class="rule-card staff-card">
       <div class="rule-head">
@@ -1635,9 +1648,15 @@
         </button>
       </div>
       <div class="rule-desc">Botlar dahil olmak üzere içerik, sunucu, grup veya hizmetlerin toplu ölçekte reklamını yapmak.</div>
-      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">14 günlük Yasaklama<span class="sanction-tag">(14-day ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal ve sonrası:</span><span class="sanction-text">30 günlük Yasaklama<span class="sanction-tag">(30-day ban)</span></span></div></div>
+      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">14 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal ve sonrası:</span><span class="sanction-text">30 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div></div>
     </div>
           </div>
+  <div class="harmful-box">
+    <div class="harmful-header">ZARARLI EYLEMLER VE HİLE PROTOKOLÜ <span class="harmful-en">(ZERO TOLERANCE POLICY)</span></div>
+    <div class="harmful-desc">
+      Hile, exploit, üçüncü taraf yazılım, doxxing veya gerçek para/Robux dolandırıcılığı içeren eylemlerde kademeli ceza sistemi uygulanmaz; ilk seferde doğrudan <strong>Kalıcı Yasaklama (Ban)</strong> ve gerekli durumlarda <strong>Kara Liste (Blacklist)</strong> uygulanır. Blacklist banlara itiraz edilemez.
+    </div>
+  </div>
         </div>
       </section>
       <section class="doc-section" id="diger-yaptirimlar" aria-labelledby="heading-diger-yaptirimlar">
@@ -1670,7 +1689,7 @@
         </button>
       </div>
       <div class="rule-desc">Oynanışı kasıtlı olarak bozmak veya diğer oyuncuların deneyimini mahvetmek.</div>
-      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">Bildirim<span class="sanction-tag">(Notify)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal:</span><span class="sanction-text">Uyarı<span class="sanction-tag">(Warn)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">3. İhlal:</span><span class="sanction-text">Sunucudan Atma<span class="sanction-tag">(Kick)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">4. İhlal:</span><span class="sanction-text">3 günlük Yasaklama<span class="sanction-tag">(3-day ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">5. İhlal:</span><span class="sanction-text">7 günlük Yasaklama<span class="sanction-tag">(7-day ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">6. İhlal:</span><span class="sanction-text">14 günlük Yasaklama<span class="sanction-tag">(14-day ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">7. İhlal ve sonrası:</span><span class="sanction-text">30 günlük Yasaklama<span class="sanction-tag">(30-day ban)</span></span></div></div>
+      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">Bildirim<span class="sanction-tag">(Notify)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal:</span><span class="sanction-text">Uyarı<span class="sanction-tag">(Warn)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">3. İhlal:</span><span class="sanction-text">Sunucudan Atma<span class="sanction-tag">(Kick)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">4. İhlal:</span><span class="sanction-text">3 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">5. İhlal:</span><span class="sanction-text">7 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">6. İhlal:</span><span class="sanction-text">14 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">7. İhlal ve sonrası:</span><span class="sanction-text">30 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div></div>
     </div>
     <div class="rule-card staff-card">
       <div class="rule-head">
@@ -1682,7 +1701,7 @@
         </button>
       </div>
       <div class="rule-desc">Uygunsuz, gerçekçi olmayan veya trollemek/RP bozmak amacıyla kullanılan kullanıcı adı.</div>
-      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">Bildirim + zorunlu değişiklik<span class="sanction-tag">(Notify + mandatory change)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">Reddetme:</span><span class="sanction-text">Sunucudan Atma<span class="sanction-tag">(Kick)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">Döndükten sonra reddetme:</span><span class="sanction-text">3 günlük Yasaklama<span class="sanction-tag">(3-day ban)</span></span></div></div>
+      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">Bildirim<span class="sanction-tag">(Notify)</span> + zorunlu değişiklik</span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">Reddetme:</span><span class="sanction-text">Sunucudan Atma<span class="sanction-tag">(Kick)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">Döndükten sonra reddetme:</span><span class="sanction-text">3 günlük Yasaklama<span class="sanction-tag">(Ban)</span></span></div></div>
     </div>
     <div class="rule-card staff-card">
       <div class="rule-head">
@@ -1694,7 +1713,7 @@
         </button>
       </div>
       <div class="rule-desc">Geçerli bir sebep olmaksızın Interstaff görüşmesinden ayrılmak gibi, bir yaptırımdan kaçmak için oyundan çıkıp tekrar girmek.</div>
-      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">Her seferinde:</span><span class="sanction-text">Başlangıç yaptırımının iki katı (en fazla 30 gün)<span class="sanction-tag">(Initial sanction doubled, max 30 days)</span></span></div></div>
+      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">Her seferinde:</span><span class="sanction-text">Başlangıç yaptırımının iki katı<span class="sanction-tag">(Ban)</span> (en fazla 30 gün)</span></div></div>
     </div>
           </div>
         </div>
@@ -1717,7 +1736,7 @@
         </button>
       </div>
       <div class="rule-desc">Bir metin kanalında, alt başlıkta (thread) veya ses kanalında başka bir üyeye hakaret etmek.</div>
-      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">1 gün Zaman Aşımı<span class="sanction-tag">(TO 1 day)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal:</span><span class="sanction-text">3 gün Zaman Aşımı<span class="sanction-tag">(TO 3 days)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">3. İhlal:</span><span class="sanction-text">Kalıcı Yasaklama<span class="sanction-tag">(Permanent ban)</span></span></div></div>
+      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">1 gün Zaman Aşımı<span class="sanction-tag">(Timeout)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal:</span><span class="sanction-text">3 gün Zaman Aşımı<span class="sanction-tag">(Timeout)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">3. İhlal:</span><span class="sanction-text">Kalıcı Yasaklama<span class="sanction-tag">(Ban)</span></span></div></div>
     </div>
     <div class="rule-card staff-card">
       <div class="rule-head">
@@ -1729,7 +1748,7 @@
         </button>
       </div>
       <div class="rule-desc">Bir kanalda, destek talebinde (ticket) veya özel mesajda (DM) bir yetkiliye hakaret etmek.</div>
-      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">7 gün Zaman Aşımı<span class="sanction-tag">(TO 7 days)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal:</span><span class="sanction-text">Kalıcı Yasaklama<span class="sanction-tag">(Permanent ban)</span></span></div></div>
+      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">7 gün Zaman Aşımı<span class="sanction-tag">(Timeout)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal:</span><span class="sanction-text">Kalıcı Yasaklama<span class="sanction-tag">(Ban)</span></span></div></div>
     </div>
     <div class="rule-card staff-card">
       <div class="rule-head">
@@ -1741,7 +1760,7 @@
         </button>
       </div>
       <div class="rule-desc">Birinin ebeveynlerine veya aile üyelerine hakaret etmek.</div>
-      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">İlk sefer:</span><span class="sanction-text">Kalıcı Yasaklama<span class="sanction-tag">(Permanent ban)</span></span></div></div>
+      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">İlk sefer:</span><span class="sanction-text">Kalıcı Yasaklama<span class="sanction-tag">(Ban)</span></span></div></div>
     </div>
     <div class="rule-card staff-card">
       <div class="rule-head">
@@ -1753,7 +1772,7 @@
         </button>
       </div>
       <div class="rule-desc">Homofobi, ırkçılık, yabancı düşmanlığı, antisemitizm, ailevi küfür vb. ifadeler.</div>
-      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">İlk sefer:</span><span class="sanction-text">Kalıcı Yasaklama<span class="sanction-tag">(Permanent ban)</span></span></div></div>
+      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">İlk sefer:</span><span class="sanction-text">Kalıcı Yasaklama<span class="sanction-tag">(Ban)</span></span></div></div>
     </div>
     <div class="rule-card staff-card">
       <div class="rule-head">
@@ -1765,7 +1784,7 @@
         </button>
       </div>
       <div class="rule-desc">Başka bir üyeyle alay etmek, onu küçümsemek veya aşağılayıcı bir dille konuşmak.</div>
-      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">Uyarı<span class="sanction-tag">(Warn)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal:</span><span class="sanction-text">1 gün Zaman Aşımı<span class="sanction-tag">(TO 1 day)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">3. İhlal:</span><span class="sanction-text">3 gün Zaman Aşımı<span class="sanction-tag">(TO 3 days)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">4. İhlal:</span><span class="sanction-text">Kalıcı Yasaklama<span class="sanction-tag">(Permanent ban)</span></span></div></div>
+      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">Uyarı<span class="sanction-tag">(Warn)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal:</span><span class="sanction-text">1 gün Zaman Aşımı<span class="sanction-tag">(Timeout)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">3. İhlal:</span><span class="sanction-text">3 gün Zaman Aşımı<span class="sanction-tag">(Timeout)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">4. İhlal:</span><span class="sanction-text">Kalıcı Yasaklama<span class="sanction-tag">(Ban)</span></span></div></div>
     </div>
     <div class="rule-card staff-card">
       <div class="rule-head">
@@ -1777,7 +1796,7 @@
         </button>
       </div>
       <div class="rule-desc">Bir yetkili personele karşı kaba, alaycı veya kışkırtıcı davranış sergilemek.</div>
-      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">3 gün Zaman Aşımı<span class="sanction-tag">(TO 3 days)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal:</span><span class="sanction-text">Kalıcı Yasaklama<span class="sanction-tag">(Permanent ban)</span></span></div></div>
+      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">3 gün Zaman Aşımı<span class="sanction-tag">(Timeout)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal:</span><span class="sanction-text">Kalıcı Yasaklama<span class="sanction-tag">(Ban)</span></span></div></div>
     </div>
     <div class="rule-card staff-card">
       <div class="rule-head">
@@ -1789,7 +1808,7 @@
         </button>
       </div>
       <div class="rule-desc">Bir kanalı tekrarlayan mesajlar, emojiler, etiketlemeler (mention) veya görsellerle doldurmak (flood).</div>
-      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">Uyarı<span class="sanction-tag">(Warn)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal:</span><span class="sanction-text">3 gün Zaman Aşımı<span class="sanction-tag">(TO 3 days)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">3. İhlal:</span><span class="sanction-text">Kalıcı Yasaklama<span class="sanction-tag">(Permanent ban)</span></span></div></div>
+      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">Uyarı<span class="sanction-tag">(Warn)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal:</span><span class="sanction-text">3 gün Zaman Aşımı<span class="sanction-tag">(Timeout)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">3. İhlal:</span><span class="sanction-text">Kalıcı Yasaklama<span class="sanction-tag">(Ban)</span></span></div></div>
     </div>
           </div>
         </div>
@@ -1812,7 +1831,7 @@
         </button>
       </div>
       <div class="rule-desc">Saldırgan, cinsel içerikli, nefret dolu veya birini taklit eden kullanıcı adı ya da sunucu takma adı.</div>
-      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">İlk sefer:</span><span class="sanction-text">Kalıcı Yasaklama<span class="sanction-tag">(Permanent ban)</span></span></div></div>
+      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">İlk sefer:</span><span class="sanction-text">Kalıcı Yasaklama<span class="sanction-tag">(Ban)</span></span></div></div>
     </div>
     <div class="rule-card staff-card">
       <div class="rule-head">
@@ -1824,7 +1843,7 @@
         </button>
       </div>
       <div class="rule-desc">Saldırgan, cinsel, nefret dolu veya ayrımcı içerik barındıran biyografi ya da özel durum.</div>
-      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">İlk sefer:</span><span class="sanction-text">Kalıcı Yasaklama<span class="sanction-tag">(Permanent ban)</span></span></div></div>
+      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">İlk sefer:</span><span class="sanction-text">Kalıcı Yasaklama<span class="sanction-tag">(Ban)</span></span></div></div>
     </div>
     <div class="rule-card staff-card">
       <div class="rule-head">
@@ -1836,7 +1855,7 @@
         </button>
       </div>
       <div class="rule-desc">NSFW, nefret dolu, vahşet/kan içeren veya saldırgan profil fotoğrafı ya da banner.</div>
-      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">İlk sefer:</span><span class="sanction-text">Kalıcı Yasaklama<span class="sanction-tag">(Permanent ban)</span></span></div></div>
+      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">İlk sefer:</span><span class="sanction-text">Kalıcı Yasaklama<span class="sanction-tag">(Ban)</span></span></div></div>
     </div>
           </div>
         </div>
@@ -1859,7 +1878,7 @@
         </button>
       </div>
       <div class="rule-desc">Discord soundboard özelliğini tekrar tekrar veya ses kanalını rahatsız etmek amacıyla kullanmak.</div>
-      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">Uyarı + Kaldırma<span class="sanction-tag">(Warn + Removal)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal:</span><span class="sanction-text">1 gün Zaman Aşımı<span class="sanction-tag">(TO 1 day)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">3. İhlal:</span><span class="sanction-text">3 gün Zaman Aşımı<span class="sanction-tag">(TO 3 days)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">4. İhlal:</span><span class="sanction-text">Kalıcı Yasaklama<span class="sanction-tag">(Permanent ban)</span></span></div></div>
+      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">Uyarı<span class="sanction-tag">(Warn)</span> + kaldırma</span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal:</span><span class="sanction-text">1 gün Zaman Aşımı<span class="sanction-tag">(Timeout)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">3. İhlal:</span><span class="sanction-text">3 gün Zaman Aşımı<span class="sanction-tag">(Timeout)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">4. İhlal:</span><span class="sanction-text">Kalıcı Yasaklama<span class="sanction-tag">(Ban)</span></span></div></div>
     </div>
     <div class="rule-card staff-card">
       <div class="rule-head">
@@ -1871,7 +1890,7 @@
         </button>
       </div>
       <div class="rule-desc">Başkalarına zarar vermek veya rahatsız etmek için aşırı yüksek ya da bozuk soundboard sesleri çalmak.</div>
-      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">İlk sefer:</span><span class="sanction-text">Kalıcı Yasaklama<span class="sanction-tag">(Permanent ban)</span></span></div></div>
+      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">İlk sefer:</span><span class="sanction-text">Kalıcı Yasaklama<span class="sanction-tag">(Ban)</span></span></div></div>
     </div>
     <div class="rule-card staff-card">
       <div class="rule-head">
@@ -1883,7 +1902,7 @@
         </button>
       </div>
       <div class="rule-desc">Mikrofon üzerinden kasıtlı olarak aşırı yüksek veya bozuk gürültü çıkarmak.</div>
-      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">İlk sefer:</span><span class="sanction-text">Kalıcı Yasaklama<span class="sanction-tag">(Permanent ban)</span></span></div></div>
+      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">İlk sefer:</span><span class="sanction-text">Kalıcı Yasaklama<span class="sanction-tag">(Ban)</span></span></div></div>
     </div>
     <div class="rule-card staff-card">
       <div class="rule-head">
@@ -1895,7 +1914,7 @@
         </button>
       </div>
       <div class="rule-desc">Bir ses kanalında başkalarını kızdırmak, trollemek veya rahatsız etmek amacıyla ses değiştirici kullanmak.</div>
-      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">Uyarı + Kaldırma<span class="sanction-tag">(Warn + Removal)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal:</span><span class="sanction-text">3 gün Zaman Aşımı<span class="sanction-tag">(TO 3 days)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">3. İhlal:</span><span class="sanction-text">Kalıcı Yasaklama<span class="sanction-tag">(Permanent ban)</span></span></div></div>
+      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">Uyarı<span class="sanction-tag">(Warn)</span> + kaldırma</span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal:</span><span class="sanction-text">3 gün Zaman Aşımı<span class="sanction-tag">(Timeout)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">3. İhlal:</span><span class="sanction-text">Kalıcı Yasaklama<span class="sanction-tag">(Ban)</span></span></div></div>
     </div>
           </div>
         </div>
@@ -1918,7 +1937,7 @@
         </button>
       </div>
       <div class="rule-desc">Kanallarda veya üyelerin özel mesajlarında (DM) başka bir Discord sunucusunun davet linkini paylaşmak ya da tanıtımını yapmak.</div>
-      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">İlk sefer:</span><span class="sanction-text">Kalıcı Yasaklama<span class="sanction-tag">(Permanent ban)</span></span></div></div>
+      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">İlk sefer:</span><span class="sanction-text">Kalıcı Yasaklama<span class="sanction-tag">(Ban)</span></span></div></div>
     </div>
     <div class="rule-card staff-card">
       <div class="rule-head">
@@ -1930,7 +1949,7 @@
         </button>
       </div>
       <div class="rule-desc">Oyuncularımızla bağlantılı resmi veya gayriresmi sunucularda para kazanma yöntemleri ya da başka bir şeyin reklamını yapmak. (Tekrarı istisnasız kalıcı bandır.)</div>
-      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">7 gün Zaman Aşımı<span class="sanction-tag">(TO 7 days)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal:</span><span class="sanction-text">Kalıcı Yasaklama<span class="sanction-tag">(Permanent ban)</span></span></div></div>
+      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">1. İhlal:</span><span class="sanction-text">7 gün Zaman Aşımı<span class="sanction-tag">(Timeout)</span></span></div><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">2. İhlal:</span><span class="sanction-text">Kalıcı Yasaklama<span class="sanction-tag">(Ban)</span></span></div></div>
     </div>
     <div class="rule-card staff-card">
       <div class="rule-head">
@@ -1942,7 +1961,7 @@
         </button>
       </div>
       <div class="rule-desc">Moderasyon ekibine, kuruculara veya projeye yönelik yıkıcı/zararlı eleştiri.</div>
-      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">İlk sefer:</span><span class="sanction-text">Kalıcı Yasaklama<span class="sanction-tag">(Permanent ban)</span></span></div></div>
+      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">İlk sefer:</span><span class="sanction-text">Kalıcı Yasaklama<span class="sanction-tag">(Ban)</span></span></div></div>
     </div>
     <div class="rule-card staff-card">
       <div class="rule-head">
@@ -1954,7 +1973,7 @@
         </button>
       </div>
       <div class="rule-desc">Durması istendikten sonra bir üyeyi tekrar tekrar istenmeyen mesajlar, etiketlemeler (mention) veya DM ile hedef almak. (Tespit edilen suç ortağı da kalıcı banlanır.)</div>
-      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">İlk sefer:</span><span class="sanction-text">Kalıcı Yasaklama<span class="sanction-tag">(Permanent ban)</span></span></div></div>
+      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">İlk sefer:</span><span class="sanction-text">Kalıcı Yasaklama<span class="sanction-tag">(Ban)</span></span></div></div>
     </div>
     <div class="rule-card staff-card">
       <div class="rule-head">
@@ -1966,7 +1985,7 @@
         </button>
       </div>
       <div class="rule-desc">Nefret içeren, müstehcen/çıplaklık barındıran veya iftira/karalama niteliğinde içerik paylaşımı. (Mağdurun geçerli kanıtla ticket açması ve ilgili kişinin sunucuda olması gerekir.)</div>
-      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">İlk sefer:</span><span class="sanction-text">Kalıcı Yasaklama<span class="sanction-tag">(Permanent ban)</span></span></div></div>
+      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">İlk sefer:</span><span class="sanction-text">Kalıcı Yasaklama<span class="sanction-tag">(Ban)</span></span></div></div>
     </div>
     <div class="rule-card staff-card">
       <div class="rule-head">
@@ -1978,7 +1997,7 @@
         </button>
       </div>
       <div class="rule-desc">Bir üyeye ısrarla gerçek adını, yaşını, konumunu, fotoğrafını veya diğer özel bilgilerini sormak.</div>
-      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">İlk sefer:</span><span class="sanction-text">Kalıcı Yasaklama<span class="sanction-tag">(Permanent ban)</span></span></div></div>
+      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">İlk sefer:</span><span class="sanction-text">Kalıcı Yasaklama<span class="sanction-tag">(Ban)</span></span></div></div>
     </div>
     <div class="rule-card staff-card">
       <div class="rule-head">
@@ -1990,9 +2009,15 @@
         </button>
       </div>
       <div class="rule-desc">Birinin kişisel veya özel bilgilerini ifşa etmekle tehdit etmek.</div>
-      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">İlk sefer:</span><span class="sanction-text">Kalıcı Yasaklama<span class="sanction-tag">(Permanent ban)</span></span></div></div>
+      <div class="sanction-list"><div class="sanction-item"><span class="bullet">•</span><span class="sanction-label">İlk sefer:</span><span class="sanction-text">Kalıcı Yasaklama<span class="sanction-tag">(Ban)</span></span></div></div>
     </div>
           </div>
+  <div class="notice-card">
+    <div class="notice-title">YÖNETİM, DİSİPLİN VE İTİRAZ ESASLARI <span class="notice-en">(GENERAL DISCIPLINARY &amp; APPEALS)</span></div>
+    <div class="notice-desc">
+      Oyun içi veya Discord üzerinde uygulanan yaptırımlarda sicil süresi <strong>Notify, Warn ve Kick için 30 gün</strong>, <strong>Ban için 90 gün</strong>dür; süresi dolan cezalar kademe hesabında sayılmaz. Her türlü itiraz Discord destek kanalları üzerinden geçerli video/ekran kaydı kanıtlarıyla değerlendirilir.
+    </div>
+  </div>
         </div>
       </section>
 
@@ -2008,7 +2033,6 @@
   <button id="scroll-top-btn" class="scroll-top-btn" type="button" aria-label="Yukarı çık">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
   </button>
-
   <script>
 (function () {
   const sidebar = document.getElementById('sidebar');
