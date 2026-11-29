@@ -1075,7 +1075,7 @@
             </div>
           </div>
         </div>
-        <p class="hero-lead">Resmi Prison RP Staff Sanction Book'a göre güncellenmiş Oyun İçi, Discord ve Uygulama Esasları rehberi.</p>
+        <p class="hero-lead">Sözel, Rol Yapma, Interstaff, Ses, Flört RP, Zararlı eylemler, Ticket protokolleri ve Discord kuralları için kademeli yaptırım rehberi.</p>
         <div class="view-tabs" role="tablist" aria-label="Bölüm görünümü seç">
           <button type="button" class="view-tab-btn is-active" data-view-tab="game">Oyun İçi Kurallar (45)</button>
           <button type="button" class="view-tab-btn" data-view-tab="esaslar">Uygulama Esasları</button>
@@ -1089,7 +1089,7 @@
       <div class="search-bar-wrap">
         <div class="search-box">
           <span class="search-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
-          <input id="doc-search" class="search-input" type="search" placeholder="Tüm kurallarda ara... (Örn: Freekill, Timeout, Dox, 30 gün)" autocomplete="off" aria-label="Belge içinde ara">
+          <input id="doc-search" class="search-input" type="search" placeholder="Tüm kurallarda ara... (Örn: ADK, RDM, Glitch, Timeout, 15 dakika)" autocomplete="off" aria-label="Belge içinde ara">
           <span id="search-status" class="search-status"></span>
           <button id="search-clear" class="search-clear" type="button" hidden>Temizle</button>
           <span class="search-kbd" aria-hidden="true">/</span>
@@ -1103,374 +1103,403 @@
 
       <section class="doc-section view-hidden" id="genel-esaslar" data-view="esaslar" aria-labelledby="heading-genel-esaslar">
         <div class="sec-head">
-          <span class="sec-eyebrow">STAFF SANCTION BOOK · GENEL ESASLAR</span>
-          <h2 id="heading-genel-esaslar">Uygulama Esasları, Süre Aşımı ve Kanıt Kuralları</h2>
-          <p class="sec-desc">Resmi Prison RP Staff Team yaptırım kitabına göre ceza araçları, 30/90 gün sicil düşümü, klip şartları ve İngilizce gerekçe formatı.</p>
+          <span class="sec-eyebrow">PRİSON RP TÜRKİYE · GENEL ESASLAR</span>
+          <h2 id="heading-genel-esaslar">Uygulama Esasları, Ticket ve İtiraz Protokolleri</h2>
+          <p class="sec-desc">Prison RP Türkiye yetkili kadrosu için ceza kayıt, çevrimdışı yaptırım, Discord Ticket, kanıt ve itiraz esasları.</p>
         </div>
         <div class="sec-body">
           <div class="cards-container">
     <div class="rule-card staff-card">
       <div class="rule-head">
-        <div class="rule-title">Sanction Tools <span class='en-tag'>(Yaptırım Araçları)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Notify / Warn / Kick / Timeout / Ban" aria-label="Kopyala: Notify / Warn / Kick / Timeout / Ban" title="Kopyala">
+        <div class="rule-title">Staff Application &amp; Ticket Protocol <span class='en-tag'>(Staff Ceza İşlem ve Ticket Protokolü)</span></div>
+        <button type="button" class="copy-reason-btn" data-copy="Discord Ticket" aria-label="Kopyala: Discord Ticket" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
         </button>
       </div>
-      <div class="rule-desc">Her yaptırımın amacı oyuncuyu gereksiz cezalandırmak değil, davranışı düzeltip sunucuyu adil ve keyifli tutmaktır.</div>
-      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">Bildirim</span><span class="sanction-text">Oyun içi eğitici hatırlatma. Küçük ihlallerde ilk adımda kullanılır.</span></div><span class="sanction-tag tag-notify">Notify</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">Uyarı</span><span class="sanction-text">Oyuncunun sicil dosyasına işlenen resmi uyarı.</span></div><span class="sanction-tag tag-warn">Warn</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">Kick</span><span class="sanction-text">İhlali anında durdurur; oyuncu tekrar giriş yapabilir.</span></div><span class="sanction-tag tag-kick">Kick</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">Timeout</span><span class="sanction-text">Yalnızca Discord&#x27;da uygulanır. Üyeyi 1, 3 veya 7 gün susturur.</span></div><span class="sanction-tag tag-timeout">Timeout</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">Yasaklama</span><span class="sanction-text">Oyun içinde 3, 7, 14 veya 30 gün. Kalıcı yasaklama yalnızca kural merdiveninde yazıyorsa verilir.</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
+      <div class="rule-desc">Oyun içi ceza işlemlerinde kayıt dili, çevrimdışı oyuncular ve Discord destek taleplerinde uyulması gereken temel uygulama protokolü.</div>
+      <div class="sanction-list">
+        <div class="sanction-item"><div class="sanction-left"><span class="step-box">İngilizce Kayıt</span><span class="sanction-text">Tüm oyun içi yaptırımlar diğer bölgelerdeki yetkililerin de anlayabilmesi için İngilizce kaydedilmelidir.</span></div><span class="sanction-tag tag-notify">Zorunlu</span></div>
+        <div class="sanction-item"><div class="sanction-left"><span class="step-box">Çevrimdışı</span><span class="sanction-text">İşlem anında oyuncu oyunda değilse Kick cezası yerine doğrudan Uyarı uygulanır.</span></div><span class="sanction-tag tag-warn">Warn</span></div>
+        <div class="sanction-item"><div class="sanction-left"><span class="step-box">Ticket Notu</span><span class="sanction-text">Discord Destek Talepleri üzerinden bildirilen cezalarda ceza açıklamasına mutlaka "Discord Ticket" yazılmalıdır.</span></div><span class="sanction-tag tag-timeout">Ticket</span></div>
+        <div class="sanction-item"><div class="sanction-left"><span class="step-box">15 Dakika</span><span class="sanction-text">Bir yetkili üstlendiği talebe 15 dakika boyunca yanıt vermezse başka bir yetkili talebi devralabilir.</span></div><span class="sanction-tag tag-kick">Devralma</span></div>
+        <div class="sanction-item"><div class="sanction-left"><span class="step-box">Kanıt &amp; Sicil</span><span class="sanction-text">Yetkililer ihlalin ağırlığına ve geçmiş sicile göre cezayı artırabilir; tüm cezalarda ekran kaydı kanıtı saklanmalıdır.</span></div><span class="sanction-tag tag-ban">Kayıt</span></div>
+      </div>
     </div>
     <div class="rule-card staff-card">
       <div class="rule-head">
-        <div class="rule-title">Expiration Rules <span class='en-tag'>(Sicil ve Süre Aşımı Kuralları (30 / 90 Gün))</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="30 Days (Notify/Warn/Kick) | 90 Days (Ban)" aria-label="Kopyala: 30 Days (Notify/Warn/Kick) | 90 Days (Ban)" title="Kopyala">
+        <div class="rule-title">Roleplay, Combat &amp; Interstaff Rules <span class='en-tag'>(Rol Yapma, Çatışma ve Interstaff Esasları)</span></div>
+        <button type="button" class="copy-reason-btn" data-copy="Combat Logging" aria-label="Kopyala: Combat Logging" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
         </button>
       </div>
-      <div class="rule-desc">Süresi dolan eski cezalar oyuncunun dosyasında kalır ancak kademe merdiveni hesabına dahil edilmez. İşlem yapmadan önce tarihleri mutlaka kontrol edin.</div>
-      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">30 Gün</span><span class="sanction-text">30 günden eski Notify, Warn ve Kick cezaları merdiven hesabında sayılmaz.</span></div><span class="sanction-tag tag-notify">Notify / Warn / Kick</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">90 Gün</span><span class="sanction-text">90 günden eski Ban cezaları merdiven hesabında sayılmaz.</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">Örnek</span><span class="sanction-text">40 gün önce Freekill nedeniyle Warn almış bir oyuncu bugün tekrar Freekill yaparsa, bu durum yeniden 1. İhlal sayılır.</span></div></div></div>
+      <div class="rule-desc">Rol bütünlüğü, aktif çatışma/tutuklama sahneleri ve yetkili görüşmeleri (Interstaff) sırasında geçerli bağlayıcı esaslar.</div>
+      <div class="sanction-list">
+        <div class="sanction-item"><div class="sanction-left"><span class="step-box">NoFear / NoPain</span><span class="sanction-text">Canı hiçe sayan korkusuz davranışlar (NoFear), acıyı yansıtmama (NoPain) ve ciddiyetsiz tavırlar kabul edilmez.</span></div><span class="sanction-tag tag-warn">FailRP</span></div>
+        <div class="sanction-item"><div class="sanction-left"><span class="step-box">5 Dakika</span><span class="sanction-text">Oyun çökmesi veya bağlantı kopması halinde oyuncunun en geç 5 dakika içinde yetkili ekibe bildirip sahneye dönmesi şarttır.</span></div><span class="sanction-tag tag-ban">Combat Log</span></div>
+        <div class="sanction-item"><div class="sanction-left"><span class="step-box">Interstaff</span><span class="sanction-text">Yetkili görüşmelerinde yanıltıcı beyan, sahte rapor veya izinsiz terk etme asıl ihlalin cezasına ek yaptırım getirir.</span></div><span class="sanction-tag tag-kick">İş Birliği</span></div>
+      </div>
     </div>
     <div class="rule-card staff-card">
       <div class="rule-head">
-        <div class="rule-title">Proof and Clips <span class='en-tag'>(Kanıt ve Klip Kuralları)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="No proof, no ban" aria-label="Kopyala: No proof, no ban" title="Kopyala">
+        <div class="rule-title">Zero Tolerance Policy <span class='en-tag'>(Zararlı Eylemler ve Hile Protokolü)</span></div>
+        <button type="button" class="copy-reason-btn" data-copy="Exploit / Script / Cheat" aria-label="Kopyala: Exploit / Script / Cheat" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
         </button>
       </div>
-      <div class="rule-desc">Her ban gerekçesinde mutlaka klip, ekran görüntüsü veya log bağlantısı bulunmalıdır.</div>
-      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">Kanıt Şartı</span><span class="sanction-text">Geçerli kanıt olmadan ban uygulanamaz; kanıtsız durumda en fazla Uyarı verilebilir.</span></div><span class="sanction-tag tag-warn">Warn</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">Bağlam (~20 sn)</span><span class="sanction-text">Rol yapma kurallarının çoğu eylemin öncesini gösteren ~20 saniyelik (15–30 sn olabilir) net klip gerektirir; kesik veya anlaşılmaz klipler kabul edilmez.</span></div></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">Tek Eylem</span><span class="sanction-text">Öncesi ne olursa olsun kural ihlali sayılan ağır durumlarda eylemin kendisini gösteren klip veya ekran görüntüsü ban için yeterlidir.</span></div></div></div>
+      <div class="rule-desc">Ağır güvenlik ve dolandırıcılık ihlallerinde kademeli ceza uygulanmaz; doğrudan kalıcı yaptırım devreye girer.</div>
+      <div class="sanction-list">
+        <div class="sanction-item"><div class="sanction-left"><span class="step-box">Sıfır Tolerans</span><span class="sanction-text">Hile, exploit, üçüncü taraf yazılım, doxxing veya gerçek para/Robux dolandırıcılığında doğrudan Kalıcı Yasaklama ve Kara Liste uygulanır.</span></div><span class="sanction-tag tag-ban">Ban + Blacklist</span></div>
+        <div class="sanction-item"><div class="sanction-left"><span class="step-box">Zarar Tazmini</span><span class="sanction-text">Oyun içi dolandırıcılık vakalarında mağdur oyuncunun zararı tazmin edilmeden hiçbir yasaklama kaldırılmaz.</span></div><span class="sanction-tag tag-warn">İade Şartı</span></div>
+      </div>
     </div>
     <div class="rule-card staff-card">
       <div class="rule-head">
-        <div class="rule-title">Reason Format &amp; Staff Rules <span class='en-tag'>(İngilizce Gerekçe Formatı &amp; Yetkili Uygulama Kuralları)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Offense | step | duration | proof" aria-label="Kopyala: Offense | step | duration | proof" title="Kopyala">
+        <div class="rule-title">General Disciplinary &amp; Enforcement <span class='en-tag'>(Yönetim, Disiplin, İtiraz ve Yürürlük)</span></div>
+        <button type="button" class="copy-reason-btn" data-copy="Ceza İtiraz Talebi" aria-label="Kopyala: Ceza İtiraz Talebi" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
         </button>
       </div>
-      <div class="rule-desc">Tüm oyun içi yaptırımlar diğer bölgelerdeki yetkililerin de anlayabilmesi için İngilizce kaydedilmelidir.</div>
-      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">Format</span><span class="sanction-text">Offense | step | duration | proof (Örn: Freekill | 5th offense | 7-day ban | clip link)</span></div></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">Tekrar</span><span class="sanction-text">Son basamağa ulaşan oyuncunun sonraki her ihlalinde aynı son basamak tekrarlanır; merdivende yoksa asla kalıcı bana dönüşmez.</span></div></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">Tek Olay</span><span class="sanction-text">Aynı sahnede birden fazla ihlal varsa yalnızca en ağır olan uygulanır, cezalar üst üste yığılmaz.</span></div></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">1 Basamak</span><span class="sanction-text">Ciddiyete ve bağlama göre 1 basamak yukarı veya aşağı çıkılabilir; merdiven ulaşmadan asla kalıcı ban atılmaz.</span></div></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">Kalıcı Ban</span><span class="sanction-text">Kalıcı ban yalnızca Junior Admin ve üzeri tarafından kanıt loglara işlenerek verilir. Blacklist banlara itiraz edilemez; tereddütte Staff Manager’a danışın.</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
+      <div class="rule-desc">İşbu Ceza ve Yaptırım Yönetmeliği Prison RP Türkiye Üst Yönetimi tarafından onaylanarak yürürlüğe girmiştir.</div>
+      <div class="sanction-list">
+        <div class="sanction-item"><div class="sanction-left"><span class="step-box">Bağlayıcılık</span><span class="sanction-text">Bu belgedeki yaptırımlar tüm oyuncular ve yetkili kadrosu için bağlayıcıdır; kuralları bilmemek mazeret kabul edilmez.</span></div><span class="sanction-tag tag-notify">Yürürlük</span></div>
+        <div class="sanction-item"><div class="sanction-left"><span class="step-box">Ceza İtirazı</span><span class="sanction-text">Haksız olduğu düşünülen yaptırımlar için Discord üzerinden Ceza İtiraz Talebi açılır; karar video/ses kanıtıyla Üst Yönetim tarafından verilir.</span></div><span class="sanction-tag tag-timeout">İtiraz</span></div>
+        <div class="sanction-item"><div class="sanction-left"><span class="step-box">Yetki</span><span class="sanction-text">Prison RP Türkiye Üst Yönetimi, sunucu düzeni ve rol kalitesini korumak amacıyla maddelerde güncelleme yapma hakkını saklı tutar.</span></div><span class="sanction-tag tag-ban">Üst Yönetim</span></div>
+      </div>
     </div>
           </div>
         </div>
       </section>
+
       <section class="doc-section" id="sozel" data-view="game" aria-labelledby="heading-sozel">
         <div class="sec-head">
           <span class="sec-eyebrow">VERBAL</span>
           <h2 id="heading-sozel">1. Sözel İhlaller</h2>
-          <p class="sec-desc">Oyuncuların oyun içi yazılı sohbet ve sesli sohbette birbirleriyle iletişim kuralları.</p>
+          <p class="sec-desc">Hakaret, ADK, saygısızlık, taciz, ayrımcı ifadeler, IRL tehditler ve Ticket Protokolü.</p>
         </div>
         <div class="sec-body">
           <div class="cards-container">
-    <div class="rule-card staff-card">
+    
+        <div class="rule-card staff-card">
       <div class="rule-head">
-        <div class="rule-title">Disrespect Towards a Player <span class='en-tag'>(Oyuncuya Yönelik Saygısızlık)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Disrespect Towards a Player" aria-label="Kopyala: Disrespect Towards a Player" title="Kopyala">
+        <div class="rule-title">Insult towards Player / ADK <span class='en-tag'>(Oyuncuya Yönelik Hakaret / ADK)</span></div>
+        <button type="button" class="copy-reason-btn" data-copy="Insult towards Player / ADK" aria-label="Kopyala: Insult towards Player / ADK" title="Kopyala">
+          <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span class="copy-btn-label">Kopyala</span>
+        </button>
+      </div>
+      <div class="rule-desc">Başka bir oyuncuya yönelik sözlü hakaret veya ailevi değerlere küfür (ADK). ADK ağırlığına göre ban süresi doğrudan 7 günden de başlatılabilir.</div>
+      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Bildirim</span></div><span class="sanction-tag tag-notify">Notify</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">2. Sefer</span><span class="sanction-text">Uyarı</span></div><span class="sanction-tag tag-warn">Warn</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">3. Sefer</span><span class="sanction-text">Sunucudan Atma</span></div><span class="sanction-tag tag-kick">Kick</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">4. Sefer</span><span class="sanction-text">12 saatlik Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">Aşırı Tekrar</span><span class="sanction-text">3 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">ADK</span><span class="sanction-text">Ağırlığına göre 7 günlük Yasaklama ila Kalıcı Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
+    </div>
+    
+        <div class="rule-card staff-card">
+      <div class="rule-head">
+        <div class="rule-title">Disrespect towards Player <span class='en-tag'>(Oyuncuya Yönelik Saygısızlık)</span></div>
+        <button type="button" class="copy-reason-btn" data-copy="Disrespect towards Player" aria-label="Kopyala: Disrespect towards Player" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
         </button>
       </div>
       <div class="rule-desc">Başka bir oyuncuya kişisel düzeyde sözlü saldırıda bulunmak.</div>
-      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Bildirim</span></div><span class="sanction-tag tag-notify">Notify</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">2. Sefer</span><span class="sanction-text">Uyarı</span></div><span class="sanction-tag tag-warn">Warn</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">3. Sefer</span><span class="sanction-text">Sunucudan Atma</span></div><span class="sanction-tag tag-kick">Kick</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">4. Sefer</span><span class="sanction-text">3 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">5+ Sefer</span><span class="sanction-text">7 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
+      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Bildirim</span></div><span class="sanction-tag tag-notify">Notify</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">2. Sefer</span><span class="sanction-text">Uyarı</span></div><span class="sanction-tag tag-warn">Warn</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">3. Sefer</span><span class="sanction-text">Sunucudan Atma</span></div><span class="sanction-tag tag-kick">Kick</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">Aşırı Tekrar</span><span class="sanction-text">12 saatlik Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
     </div>
-    <div class="rule-card staff-card">
+    
+        <div class="rule-card staff-card">
       <div class="rule-head">
-        <div class="rule-title">Insults Towards a Player <span class='en-tag'>(Oyuncuya Yönelik Hakaret)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Insults Towards a Player" aria-label="Kopyala: Insults Towards a Player" title="Kopyala">
+        <div class="rule-title">Harassment / Provocation <span class='en-tag'>(Taciz / Sürekli Kışkırtma)</span></div>
+        <button type="button" class="copy-reason-btn" data-copy="Harassment / Provocation" aria-label="Kopyala: Harassment / Provocation" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
         </button>
       </div>
-      <div class="rule-desc">Başka bir oyuncuya yönelik kişisel olmayan sözlü hakaretlerde bulunmak.</div>
-      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Bildirim</span></div><span class="sanction-tag tag-notify">Notify</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">2. Sefer</span><span class="sanction-text">Uyarı</span></div><span class="sanction-tag tag-warn">Warn</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">3. Sefer</span><span class="sanction-text">Sunucudan Atma</span></div><span class="sanction-tag tag-kick">Kick</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">4. Sefer</span><span class="sanction-text">3 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">5. Sefer</span><span class="sanction-text">7 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">6. Sefer</span><span class="sanction-text">14 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">7+ Sefer</span><span class="sanction-text">30 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
+      <div class="rule-desc">Durması yönündeki birçok uyarıya rağmen bir tarafa yöneltilen istenmeyen ilgi.</div>
+      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Uyarı</span></div><span class="sanction-tag tag-warn">Warn</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">2. Sefer</span><span class="sanction-text">1 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">3. Sefer</span><span class="sanction-text">7 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">Aşırı Tekrar</span><span class="sanction-text">Kalıcı Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
     </div>
-    <div class="rule-card staff-card">
+    
+        <div class="rule-card staff-card">
       <div class="rule-head">
-        <div class="rule-title">Repeated Provocation <span class='en-tag'>(Sürekli Kışkırtma)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Repeated Provocation" aria-label="Kopyala: Repeated Provocation" title="Kopyala">
+        <div class="rule-title">Discrimination: Racism, Homophobia, etc. <span class='en-tag'>(Ayrımcı İfadeler)</span></div>
+        <button type="button" class="copy-reason-btn" data-copy="Discrimination: Racism, Homophobia, etc." aria-label="Kopyala: Discrimination: Racism, Homophobia, etc." title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
         </button>
       </div>
-      <div class="rule-desc">Durması yönündeki birden fazla uyarıya rağmen bir tarafa yöneltilen istenmeyen kışkırtma.</div>
-      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Bildirim</span></div><span class="sanction-tag tag-notify">Notify</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">2. Sefer</span><span class="sanction-text">Uyarı</span></div><span class="sanction-tag tag-warn">Warn</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">3. Sefer</span><span class="sanction-text">Sunucudan Atma</span></div><span class="sanction-tag tag-kick">Kick</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">4. Sefer</span><span class="sanction-text">3 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">5. Sefer</span><span class="sanction-text">7 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">6. Sefer</span><span class="sanction-text">14 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">7+ Sefer</span><span class="sanction-text">30 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
+      <div class="rule-desc">Birini kimliği, ırkı, dini veya cinsel yönelimi nedeniyle aşağılamak ya da hedef almak.</div>
+      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">Minimum</span><span class="sanction-text">7 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">Ağır / Tekrar</span><span class="sanction-text">Kalıcı Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
     </div>
-    <div class="rule-card staff-card">
+    
+        <div class="rule-card staff-card">
       <div class="rule-head">
-        <div class="rule-title">Harassment <span class='en-tag'>(Taciz)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Harassment" aria-label="Kopyala: Harassment" title="Kopyala">
+        <div class="rule-title">IRL Threats <span class='en-tag'>(Ciddi Tehditler / Gerçek Hayata Yönelik Tehditler)</span></div>
+        <button type="button" class="copy-reason-btn" data-copy="IRL Threats" aria-label="Kopyala: IRL Threats" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
         </button>
       </div>
-      <div class="rule-desc">Birden fazla uyarıya rağmen aynı oyuncuyu tekrar tekrar hedef almak, sunucular arasında veya Discord üzerinden takip etmek.</div>
-      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Ciddiyete göre 14 ila 30 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">2. Sefer</span><span class="sanction-text">Kalıcı Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
-    </div>
-    <div class="rule-card staff-card">
-      <div class="rule-head">
-        <div class="rule-title">Discriminatory Remarks (Racism, Homophobia, Antisemitism, etc.) <span class='en-tag'>(Ayrımcı İfadeler)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Discriminatory Remarks (Racism, Homophobia, Antisemitism, etc.)" aria-label="Kopyala: Discriminatory Remarks (Racism, Homophobia, Antisemitism, etc.)" title="Kopyala">
-          <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-          <span class="copy-btn-label">Kopyala</span>
-        </button>
-      </div>
-      <div class="rule-desc">Birini kimliği, etnik kökeni, dini veya cinsel yönelimi nedeniyle aşağılamak ya da hedef almak.</div>
-      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Ciddiyete göre 14 ila 30 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">2. Sefer</span><span class="sanction-text">Kalıcı Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
-    </div>
-    <div class="rule-card staff-card">
-      <div class="rule-head">
-        <div class="rule-title">Targeted Hate <span class='en-tag'>(Hedefli Nefret Söylemi)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Targeted Hate" aria-label="Kopyala: Targeted Hate" title="Kopyala">
-          <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-          <span class="copy-btn-label">Kopyala</span>
-        </button>
-      </div>
-      <div class="rule-desc">Birine kökeni, dini veya yönelimi nedeniyle saldırmak; nefret sembolleri kullanmak veya Nazi referansları yapmak.</div>
+      <div class="rule-desc">Gerçek hayatta birine yönelik ciddi zarar, şiddet veya tehlike tehditleri.</div>
       <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Kalıcı Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
     </div>
-    <div class="rule-card staff-card">
-      <div class="rule-head">
-        <div class="rule-title">IRL Threats / Threats to Dox <span class='en-tag'>(Gerçek Hayata Yönelik Tehditler / Dox Tehdidi)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="IRL Threats / Threats to Dox" aria-label="Kopyala: IRL Threats / Threats to Dox" title="Kopyala">
-          <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-          <span class="copy-btn-label">Kopyala</span>
-        </button>
+    
+  </div>
+  <div class="protocol-box">
+    <div class="protocol-header">STAFF CEZA İŞLEM VE TİCKET PROTOKOLÜ <span class="protocol-en">(STAFF APPLICATION PROTOCOL)</span></div>
+    <div class="protocol-list">
+      <div class="protocol-item">
+        <span class="bullet">•</span>
+        <span class="protocol-label">Çevrimdışı Oyuncu Kuralı:</span>
+        <span class="protocol-text">İşlem anında oyuncu oyunda değilse, Kick cezası yerine doğrudan <strong>Uyarı (Warn)</strong> uygulanır.</span>
       </div>
-      <div class="rule-desc">Gerçek hayatta birine ciddi fiziksel zarar, şiddet veya tehlike tehdidinde bulunmak ya da kişisel bilgilerini ifşa etmekle tehdit etmek.</div>
-      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Kalıcı Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
+      <div class="protocol-item">
+        <span class="bullet">•</span>
+        <span class="protocol-label">Discord Ticket Zorunluluğu:</span>
+        <span class="protocol-text">Discord Destek Talepleri (Ticket) üzerinden bildirilen cezalarda, personelin Warn veya Ban uygularken ceza açıklamasına mutlaka <strong>"Discord Ticket"</strong> yazması zorunludur.</span>
+      </div>
+      <div class="protocol-item">
+        <span class="bullet">•</span>
+        <span class="protocol-label">Ticket Yanıtsızlık & Devralma (15 Dakika):</span>
+        <span class="protocol-text">Bir yetkili açılan destek talebini (Ticket) üstlendikten sonra <strong>15 dakika boyunca</strong> ilgilenmez veya aktif yanıt vermezse, başka bir yetkili personelin talebi devralma hakkı doğar.</span>
+      </div>
+      <div class="protocol-item">
+        <span class="bullet">•</span>
+        <span class="protocol-label">Yetkili İnisiyatifi & Kayıt:</span>
+        <span class="protocol-text">Yetkili personeller kural ihlalinin ağırlığına ve oyuncunun geçmiş ceza siciline bağlı olarak cezayı artırma yetkisine sahiptir. Verilen tüm cezalarda geçerli ekran kaydı kanıtının saklanması mecburidir.</span>
+      </div>
     </div>
-          </div>
+  </div>
         </div>
       </section>
+
       <section class="doc-section" id="rol-yapma" data-view="game" aria-labelledby="heading-rol-yapma">
         <div class="sec-head">
           <span class="sec-eyebrow">ROLEPLAY</span>
           <h2 id="heading-rol-yapma">2. Rol Yapma &amp; Çatışma İhlalleri</h2>
-          <p class="sec-desc">Rol kalitesi, sebepsiz eylemler (Freekill/Freearrest) ve oyun mekaniklerinin kötüye kullanımı.</p>
+          <p class="sec-desc">FRP, MetaGaming, PowerGaming, FearRP, Random Punch, RDM, Glitch, Combat Log ve Baiting.</p>
         </div>
         <div class="sec-body">
-          <div class="sub-section-label">Bölüm A — Karakter &amp; Temel Rol İhlalleri</div>
-          <div class="cards-container">
-    <div class="rule-card staff-card">
+          <div class="sub-section-label">Bölüm A — Karakter & Temel Rol İhlalleri</div><div class="cards-container">
+    
+        <div class="rule-card staff-card">
       <div class="rule-head">
-        <div class="rule-title">Unintentional FailRP (NoFear, NoPain, minor RP mistakes) <span class='en-tag'>(Kasıtsız Hatalı Rol Yapma)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Unintentional FailRP (NoFear, NoPain, minor RP mistakes)" aria-label="Kopyala: Unintentional FailRP (NoFear, NoPain, minor RP mistakes)" title="Kopyala">
+        <div class="rule-title">FailRP: NoFear, NoPain, Minor <span class='en-tag'>(Kasıtsız Hatalı Rol Yapma)</span></div>
+        <button type="button" class="copy-reason-btn" data-copy="FailRP: NoFear, NoPain, Minor" aria-label="Kopyala: FailRP: NoFear, NoPain, Minor" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
         </button>
       </div>
-      <div class="rule-desc">Küçük çaplı RP hataları, rol bilgisi eksikliği veya temel RP kurallarına uyulmaması.</div>
-      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Bildirim</span></div><span class="sanction-tag tag-notify">Notify</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">2. Sefer</span><span class="sanction-text">Uyarı</span></div><span class="sanction-tag tag-warn">Warn</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">3. Sefer</span><span class="sanction-text">Sunucudan Atma</span></div><span class="sanction-tag tag-kick">Kick</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">4. Sefer</span><span class="sanction-text">3 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">5+ Sefer</span><span class="sanction-text">7 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
+      <div class="rule-desc">NoFear, NoPain ve ufak çaplı Ufak çaplı Rol Yapma (RP) hataları, yetersiz bilgi veya temel kurallara uyulmaması.</div>
+      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Bildirim</span></div><span class="sanction-tag tag-notify">Notify</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">2. Sefer</span><span class="sanction-text">Uyarı</span></div><span class="sanction-tag tag-warn">Warn</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">3. Sefer</span><span class="sanction-text">Sunucudan Atma</span></div><span class="sanction-tag tag-kick">Kick</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">Aşırı Tekrar</span><span class="sanction-text">12 saatlik Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
     </div>
-    <div class="rule-card staff-card">
+    
+        <div class="rule-card staff-card">
       <div class="rule-head">
-        <div class="rule-title">Intentional FailRP / Troll RP <span class='en-tag'>(Kasıtlı Hatalı Rol Yapma / Troll RP)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Intentional FailRP / Troll RP" aria-label="Kopyala: Intentional FailRP / Troll RP" title="Kopyala">
+        <div class="rule-title">FailRP / Troll RP <span class='en-tag'>(Kasıtlı Hatalı Rol Yapma / Trol Rol Yapma)</span></div>
+        <button type="button" class="copy-reason-btn" data-copy="FailRP / Troll RP" aria-label="Kopyala: FailRP / Troll RP" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
         </button>
       </div>
-      <div class="rule-desc">Sırf başkalarının deneyimini bozmak veya mahvetmek amacıyla RP kurallarını bilerek ihlal etmek.</div>
-      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Bildirim</span></div><span class="sanction-tag tag-notify">Notify</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">2. Sefer</span><span class="sanction-text">Uyarı</span></div><span class="sanction-tag tag-warn">Warn</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">3. Sefer</span><span class="sanction-text">Sunucudan Atma</span></div><span class="sanction-tag tag-kick">Kick</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">4. Sefer</span><span class="sanction-text">3 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">5. Sefer</span><span class="sanction-text">7 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">6. Sefer</span><span class="sanction-text">14 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">7+ Sefer</span><span class="sanction-text">30 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
+      <div class="rule-desc">Sırf başkalarının deneyimini bozmak veya mahvetmek amacıyla kuralları kasıtlı olarak ihlal etmek.</div>
+      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Uyarı</span></div><span class="sanction-tag tag-warn">Warn</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">2. Sefer</span><span class="sanction-text">Sunucudan Atma</span></div><span class="sanction-tag tag-kick">Kick</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">3. Sefer</span><span class="sanction-text">1 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">4. Sefer</span><span class="sanction-text">3 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">Aşırı Tekrar</span><span class="sanction-text">7 günlük ila Kalıcı Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
     </div>
-    <div class="rule-card staff-card">
+    
+        <div class="rule-card staff-card">
       <div class="rule-head">
-        <div class="rule-title">Freekill / Freeshoot / Freearrest / Freecuff / Freepunch / Freetase <span class='en-tag'>(Sebepsiz Eylemler)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Freekill / Freeshoot / Freearrest / Freecuff / Freepunch / Freetase" aria-label="Kopyala: Freekill / Freeshoot / Freearrest / Freecuff / Freepunch / Freetase" title="Kopyala">
+        <div class="rule-title">Unjust Dismissal / Firing <span class='en-tag'>(Gereksiz Yere Birini İşten Atmak)</span></div>
+        <button type="button" class="copy-reason-btn" data-copy="Unjust Dismissal / Firing" aria-label="Kopyala: Unjust Dismissal / Firing" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
         </button>
       </div>
-      <div class="rule-desc">Geçerli bir RP sebebi olmaksızın bir oyuncuya yönelik haksız eylemlerde bulunmak.</div>
-      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Bildirim</span></div><span class="sanction-tag tag-notify">Notify</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">2. Sefer</span><span class="sanction-text">Uyarı</span></div><span class="sanction-tag tag-warn">Warn</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">3. Sefer</span><span class="sanction-text">Sunucudan Atma</span></div><span class="sanction-tag tag-kick">Kick</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">4. Sefer</span><span class="sanction-text">3 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">5. Sefer</span><span class="sanction-text">7 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">6. Sefer</span><span class="sanction-text">14 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">7+ Sefer</span><span class="sanction-text">30 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
+      <div class="rule-desc">Bir oyuncuyu geçerli bir rol sebebi veya haklı bir gerekçe olmaksızın işten/görevden atmak.</div>
+      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Ağır Uyarı + gerekiyorsa işin/rolün iadesi</span></div><span class="sanction-tag tag-warn">Warn</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">2. Sefer</span><span class="sanction-text">Sunucudan Atma + görevden geçici uzaklaştırma</span></div><span class="sanction-tag tag-kick">Kick</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">Kötüye Kullanım</span><span class="sanction-text">Görevden kalıcı alınma + 7 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
     </div>
-    <div class="rule-card staff-card">
+    
+        <div class="rule-card staff-card">
       <div class="rule-head">
-        <div class="rule-title">Mass Freekill <span class='en-tag'>(Toplu Sebepsiz Öldürme)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Mass Freekill" aria-label="Kopyala: Mass Freekill" title="Kopyala">
+        <div class="rule-title">Freekill / Freeshoot / Freearrest / Freecuff <span class='en-tag'>(Sebepsiz Eylemler)</span></div>
+        <button type="button" class="copy-reason-btn" data-copy="Freekill / Freeshoot / Freearrest / Freecuff" aria-label="Kopyala: Freekill / Freeshoot / Freearrest / Freecuff" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
         </button>
       </div>
-      <div class="rule-desc">Hiçbir RP olmadan kısa sürede toplu freekill, toplu freetase gibi çoklu zararlı eylemler gerçekleştirmek.</div>
-      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Uyarı</span></div><span class="sanction-tag tag-warn">Warn</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">2. Sefer</span><span class="sanction-text">3 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">3. Sefer</span><span class="sanction-text">7 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">4. Sefer</span><span class="sanction-text">14 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">5+ Sefer</span><span class="sanction-text">30 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
+      <div class="rule-desc">Geçerli bir Rol Yapma (RP) nedeni olmaksızın bir oyuncuya karşı haksız eylemler.</div>
+      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Bildirim</span></div><span class="sanction-tag tag-notify">Notify</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">2. Sefer</span><span class="sanction-text">Uyarı</span></div><span class="sanction-tag tag-warn">Warn</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">3. Sefer</span><span class="sanction-text">Sunucudan Atma</span></div><span class="sanction-tag tag-kick">Kick</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">4. Sefer</span><span class="sanction-text">12 saatlik Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">Aşırı Tekrar</span><span class="sanction-text">3 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
     </div>
-    <div class="rule-card staff-card">
+    
+        <div class="rule-card staff-card">
       <div class="rule-head">
-        <div class="rule-title">Refusing an RP Scene <span class='en-tag'>(Rol Yapma Sahnesini Reddetme)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Refusing an RP Scene" aria-label="Kopyala: Refusing an RP Scene" title="Kopyala">
+        <div class="rule-title">Mass FRP <span class='en-tag'>(Toplu Hatalı Rol Yapma / Büyük Ölçekli Zarar Verici Eylemler)</span></div>
+        <button type="button" class="copy-reason-btn" data-copy="Mass FRP" aria-label="Kopyala: Mass FRP" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
         </button>
       </div>
-      <div class="rule-desc">Geçerli bir sebep olmaksızın geçerli bir RP sahnesine katılmayı veya sürdürmeyi reddetmek.</div>
-      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Bildirim</span></div><span class="sanction-tag tag-notify">Notify</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">2. Sefer</span><span class="sanction-text">Uyarı</span></div><span class="sanction-tag tag-warn">Warn</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">3. Sefer</span><span class="sanction-text">Sunucudan Atma</span></div><span class="sanction-tag tag-kick">Kick</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">4. Sefer</span><span class="sanction-text">3 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">5+ Sefer</span><span class="sanction-text">7 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
+      <div class="rule-desc">Toplu sebepsiz öldürme (freekill) veya şok tabancası kullanımı (free tase) gibi çoklu zararlı eylemler.</div>
+      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Ciddiyete göre 3 günlük ila Kalıcı Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
     </div>
-    <div class="rule-card staff-card">
+    
+  </div>
+  <div class="directive-box">
+    <div class="directive-header">ROL YAPMA VE KARAKTER ESASLARI <span class="directive-en">(ROLEPLAY INTEGRITY DIRECTIVE)</span></div>
+    <div class="directive-desc">
+      Karakterinizin canını hiçe sayan korkusuz davranışlar (NoFear), rol gereği yaralanma durumunda acıyı yansıtmama (NoPain) ve oyun kalitesini baltalayan ciddiyetsiz tavırlar kabul edilemez. Şüpheli ve tartışmalı durumlarda yetkili personelin yönlendirmesi dikkate alınarak rolün akışı bozulmadan sürdürülmelidir.
+    </div>
+  </div><div class="sub-section-label sub-gap">Bölüm B — Çatışma & Sahne İhlalleri</div><div class="cards-container">
+    
+        <div class="rule-card staff-card">
       <div class="rule-head">
-        <div class="rule-title">Warden: Abuse of Demotion / Removing a Role Without Valid Reason <span class='en-tag'>(Warden: Geçersiz Sebeple Görevden Alma / Rütbe Düşürme)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Warden: Abuse of Demotion / Removing a Role Without Valid Reason" aria-label="Kopyala: Warden: Abuse of Demotion / Removing a Role Without Valid Reason" title="Kopyala">
+        <div class="rule-title">Refusal of RP Scene <span class='en-tag'>(Rol Yapma Sahnesini Reddetme)</span></div>
+        <button type="button" class="copy-reason-btn" data-copy="Refusal of RP Scene" aria-label="Kopyala: Refusal of RP Scene" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
         </button>
       </div>
-      <div class="rule-desc">Geçerli bir neden veya haklı gerekçe olmaksızın bir oyuncunun rolünü/görevini almak ya da rütbesini düşürmek.</div>
-      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Ağır Uyarı + rolün iadesi</span></div><span class="sanction-tag tag-warn">Warn</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">Tekrarı</span><span class="sanction-text">Sunucudan Atma + görevden geçici uzaklaştırma</span></div><span class="sanction-tag tag-kick">Kick</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">Toplu / Tekrar</span><span class="sanction-text">3 günlük Yasaklama + Warden görevinden alınma</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
+      <div class="rule-desc">Geçerli bir neden olmaksızın, geçerli bir sahneye katılmayı veya sürdürmeyi reddetmek.</div>
+      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Bildirim</span></div><span class="sanction-tag tag-notify">Notify</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">2. Sefer</span><span class="sanction-text">Uyarı</span></div><span class="sanction-tag tag-warn">Warn</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">3. Sefer</span><span class="sanction-text">Sunucudan Atma</span></div><span class="sanction-tag tag-kick">Kick</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">Aşırı Tekrar</span><span class="sanction-text">12 saatlik Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
     </div>
-          </div>
-          <div class="sub-section-label sub-gap">Bölüm B — Çatışma &amp; Mekanik İhlalleri</div>
-          <div class="cards-container">
-    <div class="rule-card staff-card">
+    
+        <div class="rule-card staff-card">
       <div class="rule-head">
-        <div class="rule-title">Abusive Cop Baiting <span class='en-tag'>(Aşırı Polis Kışkırtma)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Abusive Cop Baiting" aria-label="Kopyala: Abusive Cop Baiting" title="Kopyala">
+        <div class="rule-title">Combat Logging <span class='en-tag'>(Çatışmadan Kaçma / Sahneden Kaçmak İçin Çıkma)</span></div>
+        <button type="button" class="copy-reason-btn" data-copy="Combat Logging" aria-label="Kopyala: Combat Logging" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
         </button>
       </div>
-      <div class="rule-desc">Gereksiz veya gerçek dışı RP durumları yaratmak için polis memurlarını kasıtlı olarak kışkırtmak.</div>
-      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Bildirim</span></div><span class="sanction-tag tag-notify">Notify</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">2. Sefer</span><span class="sanction-text">Uyarı</span></div><span class="sanction-tag tag-warn">Warn</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">3. Sefer</span><span class="sanction-text">Sunucudan Atma</span></div><span class="sanction-tag tag-kick">Kick</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">4. Sefer</span><span class="sanction-text">3 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">5+ Sefer</span><span class="sanction-text">7 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
+      <div class="rule-desc">Aktif bir sahneden veya bunun sonuçlarından kaçınmak amacıyla bağlantıyı kesmek.</div>
+      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Uyarı (oyun içi otomatik ceza dönüşte zaten uygulanır)</span></div><span class="sanction-tag tag-warn">Warn</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">2. Sefer</span><span class="sanction-text">12 saatlik Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">Aşırı Tekrar</span><span class="sanction-text">3 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
     </div>
-    <div class="rule-card staff-card">
+    
+        <div class="rule-card staff-card">
       <div class="rule-head">
-        <div class="rule-title">Combat Logging / Disconnecting to Avoid a Scene <span class='en-tag'>(Çatışmadan / Sahneden Kaçmak İçin Çıkma)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Combat Logging / Disconnecting to Avoid a Scene" aria-label="Kopyala: Combat Logging / Disconnecting to Avoid a Scene" title="Kopyala">
+        <div class="rule-title">Bunny Hop Abuse <span class='en-tag'>(Sürekli Zıplama / Gerçek Dışı Hareketler)</span></div>
+        <button type="button" class="copy-reason-btn" data-copy="Bunny Hop Abuse" aria-label="Kopyala: Bunny Hop Abuse" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
         </button>
       </div>
-      <div class="rule-desc">Aktif bir RP sahnesinden veya sonuçlarından kaçmak amacıyla oyundan çıkmak ya da bağlantıyı kesmek. (Geri dönüşte otomatik oyun içi ceza yine uygulanır.)</div>
-      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Bildirim</span></div><span class="sanction-tag tag-notify">Notify</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">2. Sefer</span><span class="sanction-text">Uyarı</span></div><span class="sanction-tag tag-warn">Warn</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">3. Sefer</span><span class="sanction-text">Sunucudan Atma</span></div><span class="sanction-tag tag-kick">Kick</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">4. Sefer</span><span class="sanction-text">3 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">5. Sefer</span><span class="sanction-text">7 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">6. Sefer</span><span class="sanction-text">14 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">7+ Sefer</span><span class="sanction-text">30 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
+      <div class="rule-desc">Haksız bir avantaj elde etmek veya deneyimi bozmak amacıyla gerçekçi olmayan hareketler kullanmak.</div>
+      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Bildirim</span></div><span class="sanction-tag tag-notify">Notify</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">2. Sefer</span><span class="sanction-text">Uyarı</span></div><span class="sanction-tag tag-warn">Warn</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">Aşırı Tekrar</span><span class="sanction-text">Sunucudan Atma</span></div><span class="sanction-tag tag-kick">Kick</span></div></div>
     </div>
-    <div class="rule-card staff-card">
+    
+        <div class="rule-card staff-card">
       <div class="rule-head">
-        <div class="rule-title">Bunny Hopping / Unrealistic Movement <span class='en-tag'>(Sürekli Zıplama / Gerçek Dışı Hareketler)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Bunny Hopping / Unrealistic Movement" aria-label="Kopyala: Bunny Hopping / Unrealistic Movement" title="Kopyala">
+        <div class="rule-title">Cop Bait <span class='en-tag'>(Aşırı Polis Kışkırtma)</span></div>
+        <button type="button" class="copy-reason-btn" data-copy="Cop Bait" aria-label="Kopyala: Cop Bait" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
         </button>
       </div>
-      <div class="rule-desc">Haksız avantaj elde etmek veya RP akışını bozmak için tekrarlı zıplama ya da gerçek dışı hareketler kullanmak.</div>
-      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Bildirim</span></div><span class="sanction-tag tag-notify">Notify</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">2. Sefer</span><span class="sanction-text">Uyarı</span></div><span class="sanction-tag tag-warn">Warn</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">3+ Sefer</span><span class="sanction-text">Sunucudan Atma</span></div><span class="sanction-tag tag-kick">Kick</span></div></div>
+      <div class="rule-desc">Gereksiz veya gerçekçi olmayan sahneler yaratmak amacıyla polise kasıtlı olarak kışkırtıcı davranmak.</div>
+      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Bildirim</span></div><span class="sanction-tag tag-notify">Notify</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">2. Sefer</span><span class="sanction-text">Uyarı</span></div><span class="sanction-tag tag-warn">Warn</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">3. Sefer</span><span class="sanction-text">Sunucudan Atma</span></div><span class="sanction-tag tag-kick">Kick</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">Aşırı Tekrar</span><span class="sanction-text">12 saatlik Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
     </div>
-    <div class="rule-card staff-card">
+    
+        <div class="rule-card staff-card">
       <div class="rule-head">
-        <div class="rule-title">Bug Abuse (no cheat software) <span class='en-tag'>(Hata Kullanımı (Hilesiz))</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Bug Abuse (no cheat software)" aria-label="Kopyala: Bug Abuse (no cheat software)" title="Kopyala">
+        <div class="rule-title">Usebug / Exploit Abuse <span class='en-tag'>(Hata Kullanımı / Oyun Hatası İstismarı)</span></div>
+        <button type="button" class="copy-reason-btn" data-copy="Usebug / Exploit Abuse" aria-label="Kopyala: Usebug / Exploit Abuse" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
         </button>
       </div>
-      <div class="rule-desc">Haksız avantaj sağlamak için oyun hatalarını veya amaçlanmamış mekanikleri kötüye kullanmak. (Hatanın bildirilmesi zorunludur.)</div>
-      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Uyarı</span></div><span class="sanction-tag tag-warn">Warn</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">2. Sefer</span><span class="sanction-text">3 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">3. Sefer</span><span class="sanction-text">7 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">4. Sefer</span><span class="sanction-text">14 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">5+ Sefer</span><span class="sanction-text">30 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
+      <div class="rule-desc">Haksız bir avantaj elde etmek için hataları veya amaçlanmamış oyun mekaniklerini kullanmak.</div>
+      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Uyarı + hatanın bildirilmesi zorunlu</span></div><span class="sanction-tag tag-warn">Warn</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">2. Sefer</span><span class="sanction-text">1 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">3. Sefer</span><span class="sanction-text">7 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">Toplu İstismar</span><span class="sanction-text">Kalıcı Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
     </div>
-    <div class="rule-card staff-card">
+    
+        <div class="rule-card staff-card">
       <div class="rule-head">
-        <div class="rule-title">Large-scale Bug Abuse / Economy Exploitation <span class='en-tag'>(Büyük Ölçekli Hata İstismarı / Ekonomi Sömürüsü)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Large-scale Bug Abuse / Economy Exploitation" aria-label="Kopyala: Large-scale Bug Abuse / Economy Exploitation" title="Kopyala">
+        <div class="rule-title">Cross-Trading / Robux Trading <span class='en-tag'>(Oyun Parası / Eşyaların Robux ile Satışı)</span></div>
+        <button type="button" class="copy-reason-btn" data-copy="Cross-Trading / Robux Trading" aria-label="Kopyala: Cross-Trading / Robux Trading" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
         </button>
       </div>
-      <div class="rule-desc">Hataları veya amaçlanmamış mekanikleri büyük ölçekte ya da ekonomiyi sömürmek için kullanmak. (Elde edilen tüm kazançlar silinir.)</div>
-      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">14 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">2+ Sefer</span><span class="sanction-text">30 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
+      <div class="rule-desc">Oyun içi para, araç, mülk veya eşyaların Robux ya da gerçek para karşılığında satılması, takas edilmesi veya ticaretinin yapılması.</div>
+      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">7 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">2. Sefer</span><span class="sanction-text">Kalıcı Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
     </div>
-    <div class="rule-card staff-card">
-      <div class="rule-head">
-        <div class="rule-title">Server Sabotage Without Cheats <span class='en-tag'>(Hilesiz Sunucu Sabotajı)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Server Sabotage Without Cheats" aria-label="Kopyala: Server Sabotage Without Cheats" title="Kopyala">
-          <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-          <span class="copy-btn-label">Kopyala</span>
-        </button>
-      </div>
-      <div class="rule-desc">Hile yazılımı kullanmaksızın sunucuyu sabote eden büyük ölçekli zararlı eylemler gerçekleştirmek.</div>
-      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">14 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">2+ Sefer</span><span class="sanction-text">30 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
+    
+  </div>
+  <div class="directive-box">
+    <div class="directive-header">ÇATIŞMA VE SAHNE BÜTÜNLÜĞÜ PROTOKOLÜ <span class="directive-en">(COMBAT & SCENE INTEGRITY)</span></div>
+    <div class="directive-desc">
+      Aktif bir çatışma, tutuklama veya rol sahnesi devam ederken cezadan veya kayıptan kurtulmak amacıyla oyundan çıkış yapmak (Combat Logging) ağır yaptırıma tabidir. Oyun çökmesi veya bağlantı kopması durumunda oyuncunun <strong>en geç 5 dakika içinde</strong> yetkili ekibine durumu bildirmesi ve sahneye dönmesi şarttır.
     </div>
-          </div>
+  </div>
         </div>
       </section>
+
       <section class="doc-section" id="yetkili-iliskileri" data-view="game" aria-labelledby="heading-yetkili-iliskileri">
         <div class="sec-head">
           <span class="sec-eyebrow">INTERSTAFF</span>
           <h2 id="heading-yetkili-iliskileri">3. Yetkili İlişkileri (Interstaff)</h2>
-          <p class="sec-desc">Yetkili personellere karşı tutum ve Interstaff görüşmesi sırasındaki davranış kuralları.</p>
+          <p class="sec-desc">Troll, yalan bilgi, staff saygısızlığı, görev ihlali ve haksız ceza yaptırımları.</p>
         </div>
         <div class="sec-body">
           <div class="cards-container">
-    <div class="rule-card staff-card">
+    
+        <div class="rule-card staff-card">
       <div class="rule-head">
-        <div class="rule-title">Disrespect Towards Staff <span class='en-tag'>(Yetkiliye Saygısızlık)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Disrespect Towards Staff" aria-label="Kopyala: Disrespect Towards Staff" title="Kopyala">
+        <div class="rule-title">Insult towards Staff <span class='en-tag'>(Yetkiliye Hakaret)</span></div>
+        <button type="button" class="copy-reason-btn" data-copy="Insult towards Staff" aria-label="Kopyala: Insult towards Staff" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
         </button>
       </div>
-      <div class="rule-desc">Bir yetkili personele karşı saygısız veya uygunsuz davranış sergilemek.</div>
-      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Bildirim</span></div><span class="sanction-tag tag-notify">Notify</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">2. Sefer</span><span class="sanction-text">Uyarı</span></div><span class="sanction-tag tag-warn">Warn</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">3. Sefer</span><span class="sanction-text">Sunucudan Atma</span></div><span class="sanction-tag tag-kick">Kick</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">4. Sefer</span><span class="sanction-text">3 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">5+ Sefer</span><span class="sanction-text">7 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
+      <div class="rule-desc">Bir personele doğrudan hakaret etmek veya sözlü saldırıda bulunmak.</div>
+      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Uyarı</span></div><span class="sanction-tag tag-warn">Warn</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">2. Sefer</span><span class="sanction-text">Sunucudan Atma</span></div><span class="sanction-tag tag-kick">Kick</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">3. Sefer</span><span class="sanction-text">1 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">Aşırı Tekrar</span><span class="sanction-text">7 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
     </div>
-    <div class="rule-card staff-card">
+    
+        <div class="rule-card staff-card">
       <div class="rule-head">
-        <div class="rule-title">Insults Towards Staff <span class='en-tag'>(Yetkiliye Hakaret)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Insults Towards Staff" aria-label="Kopyala: Insults Towards Staff" title="Kopyala">
+        <div class="rule-title">Disrespect towards Staff <span class='en-tag'>(Yetkiliye Saygısızlık)</span></div>
+        <button type="button" class="copy-reason-btn" data-copy="Disrespect towards Staff" aria-label="Kopyala: Disrespect towards Staff" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
         </button>
       </div>
-      <div class="rule-desc">Bir yetkili personele doğrudan hakaret etmek veya sözlü saldırıda bulunmak.</div>
-      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Uyarı</span></div><span class="sanction-tag tag-warn">Warn</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">2. Sefer</span><span class="sanction-text">Sunucudan Atma</span></div><span class="sanction-tag tag-kick">Kick</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">3. Sefer</span><span class="sanction-text">3 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">4. Sefer</span><span class="sanction-text">7 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">5. Sefer</span><span class="sanction-text">14 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">6+ Sefer</span><span class="sanction-text">30 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
+      <div class="rule-desc">Bir personele karşı saygısız veya uygunsuz davranış sergilemek.</div>
+      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Bildirim</span></div><span class="sanction-tag tag-notify">Notify</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">2. Sefer</span><span class="sanction-text">Uyarı</span></div><span class="sanction-tag tag-warn">Warn</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">3. Sefer</span><span class="sanction-text">Sunucudan Atma</span></div><span class="sanction-tag tag-kick">Kick</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">Aşırı Tekrar</span><span class="sanction-text">12 saatlik Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
     </div>
-    <div class="rule-card staff-card">
+    
+        <div class="rule-card staff-card">
       <div class="rule-head">
-        <div class="rule-title">Leaving an Interstaff Without a Valid Reason <span class='en-tag'>(Interstaff Görüşmesinden İzinsiz Ayrılma)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Leaving an Interstaff Without a Valid Reason" aria-label="Kopyala: Leaving an Interstaff Without a Valid Reason" title="Kopyala">
+        <div class="rule-title">Leaving Interstaff <span class='en-tag'>(Yetkili Görüşmesi Sırasında Ayrılma)</span></div>
+        <button type="button" class="copy-reason-btn" data-copy="Leaving Interstaff" aria-label="Kopyala: Leaving Interstaff" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
         </button>
       </div>
-      <div class="rule-desc">Geçerli bir neden veya izin olmaksızın Interstaff görüşmesinden çıkmak.</div>
-      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Uyarı</span></div><span class="sanction-tag tag-warn">Warn</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">2. Sefer</span><span class="sanction-text">Sunucudan Atma</span></div><span class="sanction-tag tag-kick">Kick</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">3. Sefer</span><span class="sanction-text">3 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">4. Sefer</span><span class="sanction-text">7 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">5. Sefer</span><span class="sanction-text">14 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">6+ Sefer</span><span class="sanction-text">30 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
+      <div class="rule-desc">Geçerli bir neden veya izin olmaksızın, bir personel ile gerçekleştirilen kurum içi görüşmeden ayrılmak.</div>
+      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Uyarı</span></div><span class="sanction-tag tag-warn">Warn</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">2. Sefer</span><span class="sanction-text">12 saatlik Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">Aşırı Tekrar</span><span class="sanction-text">3 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
     </div>
-    <div class="rule-card staff-card">
-      <div class="rule-head">
-        <div class="rule-title">Refusing to Cooperate With Staff <span class='en-tag'>(Yetkili ile İş Birliğini Reddetme)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Refusing to Cooperate With Staff" aria-label="Kopyala: Refusing to Cooperate With Staff" title="Kopyala">
-          <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-          <span class="copy-btn-label">Kopyala</span>
-        </button>
-      </div>
-      <div class="rule-desc">Makul yetkili talimatlarına uymayı veya ekiple iş birliği yapmayı reddetmek.</div>
-      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Uyarı</span></div><span class="sanction-tag tag-warn">Warn</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">2. Sefer</span><span class="sanction-text">Sunucudan Atma</span></div><span class="sanction-tag tag-kick">Kick</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">3. Sefer</span><span class="sanction-text">3 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">4. Sefer</span><span class="sanction-text">7 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">5. Sefer</span><span class="sanction-text">14 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">6+ Sefer</span><span class="sanction-text">30 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
-    </div>
-    <div class="rule-card staff-card">
+    
+        <div class="rule-card staff-card">
       <div class="rule-head">
         <div class="rule-title">Lying to Staff <span class='en-tag'>(Yetkiliye Yalan Söyleme)</span></div>
         <button type="button" class="copy-reason-btn" data-copy="Lying to Staff" aria-label="Kopyala: Lying to Staff" title="Kopyala">
@@ -1479,223 +1508,212 @@
           <span class="copy-btn-label">Kopyala</span>
         </button>
       </div>
-      <div class="rule-desc">Yetkili ekibine yanlış veya yanıltıcı bilgi vermek.</div>
-      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Uyarı</span></div><span class="sanction-tag tag-warn">Warn</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">2. Sefer</span><span class="sanction-text">Sunucudan Atma</span></div><span class="sanction-tag tag-kick">Kick</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">3. Sefer</span><span class="sanction-text">3 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">4. Sefer</span><span class="sanction-text">7 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">5. Sefer</span><span class="sanction-text">14 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">6+ Sefer</span><span class="sanction-text">30 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
+      <div class="rule-desc">Yanlış veya yanıltıcı bilgi vermek.</div>
+      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Uyarı</span></div><span class="sanction-tag tag-warn">Warn</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">2. Sefer</span><span class="sanction-text">1 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">Sahte Rapor</span><span class="sanction-text">7 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
     </div>
-    <div class="rule-card staff-card">
+    
+        <div class="rule-card staff-card">
       <div class="rule-head">
-        <div class="rule-title">False Report / False Accusation <span class='en-tag'>(Sahte Rapor / Asılsız Suçlama)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="False Report / False Accusation" aria-label="Kopyala: False Report / False Accusation" title="Kopyala">
+        <div class="rule-title">Refusal to Cooperate <span class='en-tag'>(Yetkili ile İş Birliğini Reddetme)</span></div>
+        <button type="button" class="copy-reason-btn" data-copy="Refusal to Cooperate" aria-label="Kopyala: Refusal to Cooperate" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
         </button>
       </div>
-      <div class="rule-desc">Bir oyuncunun ceza almasını sağlamak amacıyla ekibe kasıtlı olarak yanlış veya yanıltıcı bilgi vermek.</div>
-      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Uyarı</span></div><span class="sanction-tag tag-warn">Warn</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">2. Sefer</span><span class="sanction-text">3 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">3. Sefer</span><span class="sanction-text">7 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">4. Sefer</span><span class="sanction-text">14 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">5+ Sefer</span><span class="sanction-text">30 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
+      <div class="rule-desc">Makul talimatlara uymayı veya iş birliği yapmayı reddetmek.</div>
+      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Uyarı</span></div><span class="sanction-tag tag-warn">Warn</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">2. Sefer</span><span class="sanction-text">Sunucudan Atma</span></div><span class="sanction-tag tag-kick">Kick</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">Aşırı Tekrar</span><span class="sanction-text">12 saatlik Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
     </div>
-          </div>
+    
+        <div class="rule-card staff-card">
+      <div class="rule-head">
+        <div class="rule-title">Troll Ticket <span class='en-tag'>(Gereksiz Destek Talebi)</span></div>
+        <button type="button" class="copy-reason-btn" data-copy="Troll Ticket" aria-label="Kopyala: Troll Ticket" title="Kopyala">
+          <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span class="copy-btn-label">Kopyala</span>
+        </button>
+      </div>
+      <div class="rule-desc">Geçerli bir amacı olmadan veya sadece trol yapmak için talep açmak.</div>
+      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Bildirim</span></div><span class="sanction-tag tag-notify">Notify</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">2. Sefer</span><span class="sanction-text">Uyarı</span></div><span class="sanction-tag tag-warn">Warn</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">Aşırı Tekrar</span><span class="sanction-text">Sunucudan Atma</span></div><span class="sanction-tag tag-kick">Kick</span></div></div>
+    </div>
+    
+        <div class="rule-card staff-card">
+      <div class="rule-head">
+        <div class="rule-title">Staff Impersonation <span class='en-tag'>(Kendini Yetkili Olarak Gösterme)</span></div>
+        <button type="button" class="copy-reason-btn" data-copy="Staff Impersonation" aria-label="Kopyala: Staff Impersonation" title="Kopyala">
+          <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span class="copy-btn-label">Kopyala</span>
+        </button>
+      </div>
+      <div class="rule-desc">Yetkili kadrosunda olmadığı halde kendini yetkili (staff) gibi tanıtmak, taklit etmek veya oyunculara yetki taslamak.</div>
+      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">Abartı Değilse</span><span class="sanction-text">7 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">Abartı İse</span><span class="sanction-text">Kalıcı Yasaklama</span></div><span class="sanction-tag tag-ban">Permaban</span></div></div>
+    </div>
+    
+  </div>
+  <div class="directive-box">
+    <div class="directive-header">INTERSTAFF VE İŞ BİRLİĞİ PROTOKOLÜ <span class="directive-en">(STAFF COOPERATION DIRECTIVE)</span></div>
+    <div class="directive-desc">
+      Yetkili görüşmelerine (Interstaff) çekilen oyuncuların sakin, saygılı ve dürüst bir tutum sergilemesi zorunludur. Yanıltıcı beyanlar, sahte raporlar veya görüşmeyi izinsiz terk etme eylemleri asıl ihlalin cezasına ek yaptırım getirilmesine neden olur.
+    </div>
+  </div>
         </div>
       </section>
+
       <section class="doc-section" id="ses" data-view="game" aria-labelledby="heading-ses">
         <div class="sec-head">
-          <span class="sec-eyebrow">SES / AUDIO</span>
-          <h2 id="heading-ses">4. Ses &amp; Mikrofon Kuralları</h2>
-          <p class="sec-desc">Oyun içi sesli sohbet kuralları. Rahatsızlığı anında kesmek için temel araç Kick işlemidir.</p>
+          <span class="sec-eyebrow">SES / MIC</span>
+          <h2 id="heading-ses">4. Ses &amp; Mikrofon İhlalleri</h2>
+          <p class="sec-desc">Mikrofon kirliliği, ses değiştirici, soundboard ve RP dışı yüksek ses kullanımı.</p>
         </div>
         <div class="sec-body">
           <div class="cards-container">
-    <div class="rule-card staff-card">
+    
+        <div class="rule-card staff-card">
       <div class="rule-head">
-        <div class="rule-title">Soundboard <span class='en-tag'>(Ses Panosu Kullanımı)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Soundboard" aria-label="Kopyala: Soundboard" title="Kopyala">
+        <div class="rule-title">Soundboard Abuse <span class='en-tag'>(Ses Panosu Kullanımı)</span></div>
+        <button type="button" class="copy-reason-btn" data-copy="Soundboard Abuse" aria-label="Kopyala: Soundboard Abuse" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
         </button>
       </div>
-      <div class="rule-desc">RP akışını bozan sesler, soundboard veya müzik çalmak; düşük ses seviyesine izin verilir.</div>
-      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Bildirim</span></div><span class="sanction-tag tag-notify">Notify</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">2. Sefer</span><span class="sanction-text">Uyarı</span></div><span class="sanction-tag tag-warn">Warn</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">3. Sefer</span><span class="sanction-text">Sunucudan Atma</span></div><span class="sanction-tag tag-kick">Kick</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">4. Sefer</span><span class="sanction-text">3 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">5+ Sefer</span><span class="sanction-text">7 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
+      <div class="rule-desc">Deneyimi bozan sesler veya müzikler çalmak; düşük ses seviyesine izin verilir.</div>
+      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Bildirim</span></div><span class="sanction-tag tag-notify">Notify</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">2. Sefer</span><span class="sanction-text">Uyarı</span></div><span class="sanction-tag tag-warn">Warn</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">3. Sefer</span><span class="sanction-text">Sunucudan Atma</span></div><span class="sanction-tag tag-kick">Kick</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">Aşırı Tekrar</span><span class="sanction-text">12 saatlik Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
     </div>
-    <div class="rule-card staff-card">
+    
+        <div class="rule-card staff-card">
       <div class="rule-head">
-        <div class="rule-title">Mic Spam / Screaming / Noise Nuisance <span class='en-tag'>(Mikrofon Spamı / Bağırma / Gürültü Kirliliği)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Mic Spam / Screaming / Noise Nuisance" aria-label="Kopyala: Mic Spam / Screaming / Noise Nuisance" title="Kopyala">
+        <div class="rule-title">Earrape / Loud Audio <span class='en-tag'>(Kulak Tırmalayan Ses / Kasıtlı Agresif Sesler)</span></div>
+        <button type="button" class="copy-reason-btn" data-copy="Earrape / Loud Audio" aria-label="Kopyala: Earrape / Loud Audio" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
         </button>
       </div>
-      <div class="rule-desc">Başkalarını rahatsız etmek amacıyla mikrofonu spamlemek, bağırmak veya aşırı gürültü çıkarmak.</div>
-      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Bildirim</span></div><span class="sanction-tag tag-notify">Notify</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">2. Sefer</span><span class="sanction-text">Uyarı</span></div><span class="sanction-tag tag-warn">Warn</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">3. Sefer</span><span class="sanction-text">Sunucudan Atma</span></div><span class="sanction-tag tag-kick">Kick</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">4. Sefer</span><span class="sanction-text">3 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">5+ Sefer</span><span class="sanction-text">7 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
+      <div class="rule-desc">Başkalarının deneyimini bozmak amacıyla aşırı yüksek veya rahatsız edici sesler çalmak.</div>
+      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Anında Sunucudan Atma</span></div><span class="sanction-tag tag-kick">Kick</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">2. Sefer</span><span class="sanction-text">1 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">Aşırı Tekrar</span><span class="sanction-text">7 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
     </div>
-    <div class="rule-card staff-card">
+    
+        <div class="rule-card staff-card">
       <div class="rule-head">
-        <div class="rule-title">Abusive Voice Changer <span class='en-tag'>(Aşırı Ses Değiştirici Kullanımı)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Abusive Voice Changer" aria-label="Kopyala: Abusive Voice Changer" title="Kopyala">
+        <div class="rule-title">Voice Changer Abuse <span class='en-tag'>(Aşırı Ses Değiştirici Kullanımı)</span></div>
+        <button type="button" class="copy-reason-btn" data-copy="Voice Changer Abuse" aria-label="Kopyala: Voice Changer Abuse" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
         </button>
       </div>
-      <div class="rule-desc">Başkalarının RP deneyimini bozacak, taciz edecek veya mahvedecek şekilde rahatsız edici ses değiştirici kullanmak.</div>
-      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Bildirim</span></div><span class="sanction-tag tag-notify">Notify</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">2. Sefer</span><span class="sanction-text">Uyarı</span></div><span class="sanction-tag tag-warn">Warn</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">3+ Sefer</span><span class="sanction-text">Sunucudan Atma</span></div><span class="sanction-tag tag-kick">Kick</span></div></div>
+      <div class="rule-desc">Rahatsız edici bir ses değiştirici kullanarak başkalarının deneyimini ciddi şekilde bozmak.</div>
+      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Bildirim</span></div><span class="sanction-tag tag-notify">Notify</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">2. Sefer</span><span class="sanction-text">Uyarı</span></div><span class="sanction-tag tag-warn">Warn</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">Aşırı Tekrar</span><span class="sanction-text">Sunucudan Atma</span></div><span class="sanction-tag tag-kick">Kick</span></div></div>
     </div>
-    <div class="rule-card staff-card">
+    
+        <div class="rule-card staff-card">
       <div class="rule-head">
-        <div class="rule-title">Earrape / Intentionally Aggressive Sounds <span class='en-tag'>(Kulak Tırmalayan Ses / Kasıtlı Agresif Sesler)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Earrape / Intentionally Aggressive Sounds" aria-label="Kopyala: Earrape / Intentionally Aggressive Sounds" title="Kopyala">
+        <div class="rule-title">Mic Spam / Shouting <span class='en-tag'>(Mikrofon Spamı / Bağırma / Gürültü Kirliliği)</span></div>
+        <button type="button" class="copy-reason-btn" data-copy="Mic Spam / Shouting" aria-label="Kopyala: Mic Spam / Shouting" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
         </button>
       </div>
-      <div class="rule-desc">Başkalarının deneyimini bozmak amacıyla aşırı yüksek veya kasıtlı olarak rahatsız edici sesler çalmak.</div>
-      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Sunucudan Atma</span></div><span class="sanction-tag tag-kick">Kick</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">2. Sefer</span><span class="sanction-text">3 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">3. Sefer</span><span class="sanction-text">7 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">4. Sefer</span><span class="sanction-text">14 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">5+ Sefer</span><span class="sanction-text">30 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
+      <div class="rule-desc">Başkalarını rahatsız etmek amacıyla mikrofonu sürekli kullanmak veya bağırmak.</div>
+      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Bildirim</span></div><span class="sanction-tag tag-notify">Notify</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">2. Sefer</span><span class="sanction-text">Uyarı</span></div><span class="sanction-tag tag-warn">Warn</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">3. Sefer</span><span class="sanction-text">Sunucudan Atma</span></div><span class="sanction-tag tag-kick">Kick</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">Aşırı Tekrar</span><span class="sanction-text">12 saatlik Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
     </div>
-          </div>
+    
+  </div>
         </div>
       </section>
+
       <section class="doc-section" id="flort-rp" data-view="game" aria-labelledby="heading-flort-rp">
         <div class="sec-head">
-          <span class="sec-eyebrow">FRP / 18+</span>
+          <span class="sec-eyebrow">FRP / ERP</span>
           <h2 id="heading-flort-rp">5. Flört RP ve +18 İçerik</h2>
-          <p class="sec-desc">Roblox kuralları burada da geçerlidir: tolerans gösterilmez.</p>
+          <p class="sec-desc">Yüzeysel flört sınırı, izinsiz flört, e-dating, ERP/cinsel RP ve pedofili yasağı.</p>
         </div>
         <div class="sec-body">
           <div class="cards-container">
-    <div class="rule-card staff-card">
+    
+        <div class="rule-card staff-card">
       <div class="rule-head">
-        <div class="rule-title">Type A: Light Flirting / Suggestive Behavior <span class='en-tag'>(Tip A — Hafif Flört / İmalı Davranış)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Type A: Light Flirting / Suggestive Behavior" aria-label="Kopyala: Type A: Light Flirting / Suggestive Behavior" title="Kopyala">
+        <div class="rule-title">Type A: Suggestive Behavior <span class='en-tag'>(Tip A — Hafif Flört / İmalı Davranış)</span></div>
+        <button type="button" class="copy-reason-btn" data-copy="Type A: Suggestive Behavior" aria-label="Kopyala: Type A: Suggestive Behavior" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
         </button>
       </div>
-      <div class="rule-desc">RP ortamı için uygunsuz sayılabilecek hafif flörtleşme, robanging veya her türlü imalı davranış ve eylem.</div>
-      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Uyarı</span></div><span class="sanction-tag tag-warn">Warn</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">2. Sefer</span><span class="sanction-text">Sunucudan Atma</span></div><span class="sanction-tag tag-kick">Kick</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">3. Sefer</span><span class="sanction-text">3 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">4. Sefer</span><span class="sanction-text">7 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">5. Sefer</span><span class="sanction-text">14 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">6+ Sefer</span><span class="sanction-text">30 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
+      <div class="rule-desc">Hafif flörtleşme veya ortam için uygunsuz sayılabilecek her türlü imalı davranış.</div>
+      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Uyarı</span></div><span class="sanction-tag tag-warn">Warn</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">2. Sefer</span><span class="sanction-text">Sunucudan Atma</span></div><span class="sanction-tag tag-kick">Kick</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">3. Sefer</span><span class="sanction-text">1 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">Aşırı Tekrar</span><span class="sanction-text">7 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
     </div>
-    <div class="rule-card staff-card">
+    
+        <div class="rule-card staff-card">
       <div class="rule-head">
-        <div class="rule-title">Type B: Sexual Remarks / Inappropriate Messages <span class='en-tag'>(Tip B — Cinsel Söylemler / Uygunsuz Mesajlar)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Type B: Sexual Remarks / Inappropriate Messages" aria-label="Kopyala: Type B: Sexual Remarks / Inappropriate Messages" title="Kopyala">
+        <div class="rule-title">Type B: Explicit Messages <span class='en-tag'>(Tip B — Cinsel Söylemler / Uygunsuz Mesajlar)</span></div>
+        <button type="button" class="copy-reason-btn" data-copy="Type B: Explicit Messages" aria-label="Kopyala: Type B: Explicit Messages" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
         </button>
       </div>
       <div class="rule-desc">Oyun içinde bir oyuncuya yönelik uygunsuz cinsel içerikli ifadeler ve mesajlar.</div>
-      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Ciddiyete göre 14 ila 30 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">2. Sefer</span><span class="sanction-text">Kalıcı Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
+      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">3 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">2. Sefer</span><span class="sanction-text">Kalıcı Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
     </div>
-    <div class="rule-card staff-card">
+    
+        <div class="rule-card staff-card">
       <div class="rule-head">
-        <div class="rule-title">Type C: Sexual Noises / Explicit Sexual RP <span class='en-tag'>(Tip C — Cinsel Sesler / Açık Cinsel RP)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Type C: Sexual Noises / Explicit Sexual RP" aria-label="Kopyala: Type C: Sexual Noises / Explicit Sexual RP" title="Kopyala">
+        <div class="rule-title">Type C: Explicit ERP <span class='en-tag'>(Tip C — Cinsel Sesler / Açık Cinsel Rol Yapma)</span></div>
+        <button type="button" class="copy-reason-btn" data-copy="Type C: Explicit ERP" aria-label="Kopyala: Type C: Explicit ERP" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
         </button>
       </div>
-      <div class="rule-desc">İnleme gibi cinsel sesler çıkarmak veya açık cinsel rol yapmak.</div>
+      <div class="rule-desc">İnleme gibi cinsel sesler veya açık cinsel rol yapma.</div>
       <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Kalıcı Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
     </div>
-    <div class="rule-card staff-card">
+    
+        <div class="rule-card staff-card">
       <div class="rule-head">
-        <div class="rule-title">Sexual Harassment Towards a Player <span class='en-tag'>(Bir Oyuncuya Yönelik Cinsel Taciz)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Sexual Harassment Towards a Player" aria-label="Kopyala: Sexual Harassment Towards a Player" title="Kopyala">
+        <div class="rule-title">Sexual Harassment <span class='en-tag'>(Bir Oyuncuya Yönelik Cinsel Taciz)</span></div>
+        <button type="button" class="copy-reason-btn" data-copy="Sexual Harassment" aria-label="Kopyala: Sexual Harassment" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
         </button>
       </div>
-      <div class="rule-desc">Başka bir oyuncuya yöneltilen istenmeyen cinsel ilgi, yorumlar, yakınlaşma girişimleri veya davranışlar.</div>
-      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Kalıcı Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
+      <div class="rule-desc">İstenmeyen cinsel ilgi, yorumlar, yakınlaşma girişimleri veya davranışlar.</div>
+      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Ciddiyete göre 7 günlük ila Kalıcı Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
     </div>
-          </div>
+    
+  </div>
         </div>
       </section>
+
       <section class="doc-section" id="zararli" data-view="game" aria-labelledby="heading-zararli">
         <div class="sec-head">
           <span class="sec-eyebrow">HARMFUL</span>
           <h2 id="heading-zararli">6. Zararlı ve Güvenlik İhlalleri</h2>
-          <p class="sec-desc">Hile, dolandırıcılık, ban aşma ve reklam ihlalleri. Çoğu ilk seferde kalıcı yasaklama ile sonuçlanır.</p>
+          <p class="sec-desc">Hile, açık sömürü (Bug Abuse), dolandırıcılık, Robux ticareti ve dış bağlantı (OOC links).</p>
         </div>
         <div class="sec-body">
           <div class="cards-container">
-    <div class="rule-card staff-card">
+    
+        <div class="rule-card staff-card">
       <div class="rule-head">
-        <div class="rule-title">Exploit / Script / Cheat <span class='en-tag'>(Açık Kullanımı / Betik / Hile)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Exploit / Script / Cheat" aria-label="Kopyala: Exploit / Script / Cheat" title="Kopyala">
+        <div class="rule-title">Alt Account / Ban Evading <span class='en-tag'>(Cezadan Kaçmak İçin İkinci Hesap)</span></div>
+        <button type="button" class="copy-reason-btn" data-copy="Alt Account / Ban Evading" aria-label="Kopyala: Alt Account / Ban Evading" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
         </button>
       </div>
-      <div class="rule-desc">Haksız kişisel avantaj elde etmek veya oyunu bozmak amacıyla exploit, script ya da üçüncü taraf programlar kullanmak.</div>
-      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Kalıcı Yasaklama + Kara Liste (Blacklist)</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
+      <div class="rule-desc">Aleyhinize uygulanan bir Yaptırımı (Sanction) atlatmak veya etrafından dolaşmak için yan hesap kullanmak.</div>
+      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Kalıcı Yasaklama + olası Kara Liste (Blacklist)</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
     </div>
-    <div class="rule-card staff-card">
-      <div class="rule-head">
-        <div class="rule-title">Alt Account to Bypass a Ban <span class='en-tag'>(Ban Aşmak İçin Yan Hesap)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Alt Account to Bypass a Ban" aria-label="Kopyala: Alt Account to Bypass a Ban" title="Kopyala">
-          <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-          <span class="copy-btn-label">Kopyala</span>
-        </button>
-      </div>
-      <div class="rule-desc">Aleyhinize uygulanan bir yaptırımı atlatmak amacıyla yan hesap kullanmak. (Yan hesap kalıcı banlanır; ana hesabın banı iki katına çıkar, en fazla 30 gün.)</div>
-      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Kalıcı Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
-    </div>
-    <div class="rule-card staff-card">
-      <div class="rule-head">
-        <div class="rule-title">Robux / Real-Money Scam (attempt included) <span class='en-tag'>(Robux / Gerçek Para Dolandırıcılığı)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Robux / Real-Money Scam (attempt included)" aria-label="Kopyala: Robux / Real-Money Scam (attempt included)" title="Kopyala">
-          <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-          <span class="copy-btn-label">Kopyala</span>
-        </button>
-      </div>
-      <div class="rule-desc">Robux, gerçek para veya değerli eşyalar elde etmek için başkalarını kandırmaya ya da dolandırmaya çalışmak.</div>
-      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Kalıcı Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
-    </div>
-    <div class="rule-card staff-card">
-      <div class="rule-head">
-        <div class="rule-title">Sharing NSFW / Forbidden Content <span class='en-tag'>(NSFW / Yasaklı İçerik Paylaşımı)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Sharing NSFW / Forbidden Content" aria-label="Kopyala: Sharing NSFW / Forbidden Content" title="Kopyala">
-          <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-          <span class="copy-btn-label">Kopyala</span>
-        </button>
-      </div>
-      <div class="rule-desc">Yasaklı, uygunsuz veya NSFW içerik paylaşmak ya da yaymak.</div>
-      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Kalıcı Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
-    </div>
-    <div class="rule-card staff-card">
-      <div class="rule-head">
-        <div class="rule-title">Doxxing / Leaking Private Information <span class='en-tag'>(Doxxing / Özel Bilgi Sızdırma)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Doxxing / Leaking Private Information" aria-label="Kopyala: Doxxing / Leaking Private Information" title="Kopyala">
-          <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-          <span class="copy-btn-label">Kopyala</span>
-        </button>
-      </div>
-      <div class="rule-desc">Birinin özel veya kişisel bilgilerini ifşa etmeye, paylaşmaya ya da ele geçirmeye çalışmak.</div>
-      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Kalıcı Yasaklama + Kara Liste (Blacklist)</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
-    </div>
-    <div class="rule-card staff-card">
-      <div class="rule-head">
-        <div class="rule-title">In-Game Scam Above $3,000 (Trade Value) <span class='en-tag'>(3.000$ Üzeri Oyun İçi Dolandırıcılık)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="In-Game Scam Above $3,000 (Trade Value)" aria-label="Kopyala: In-Game Scam Above $3,000 (Trade Value)" title="Kopyala">
-          <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-          <span class="copy-btn-label">Kopyala</span>
-        </button>
-      </div>
-      <div class="rule-desc">Başka bir oyuncuyu 3.000$ takas değerinin üzerindeki bir işlemde dolandırmak. (Mağdurun zararı iade edilir.)</div>
-      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Uyarı</span></div><span class="sanction-tag tag-warn">Warn</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">2. Sefer</span><span class="sanction-text">3 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">3. Sefer</span><span class="sanction-text">7 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">4. Sefer</span><span class="sanction-text">14 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">5+ Sefer</span><span class="sanction-text">30 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
-    </div>
-    <div class="rule-card staff-card">
+    
+        <div class="rule-card staff-card">
       <div class="rule-head">
         <div class="rule-title">Unauthorized Advertising <span class='en-tag'>(İzinsiz Reklam)</span></div>
         <button type="button" class="copy-reason-btn" data-copy="Unauthorized Advertising" aria-label="Kopyala: Unauthorized Advertising" title="Kopyala">
@@ -1704,83 +1722,201 @@
           <span class="copy-btn-label">Kopyala</span>
         </button>
       </div>
-      <div class="rule-desc">Gerekli izin olmaksızın içerik, sunucu, grup veya hizmetlerin reklamını yapmak. (İlgili mesaj kaldırılır.)</div>
-      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Sunucudan Atma</span></div><span class="sanction-tag tag-kick">Kick</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">2. Sefer</span><span class="sanction-text">3 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">3. Sefer</span><span class="sanction-text">7 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">4. Sefer</span><span class="sanction-text">14 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">5+ Sefer</span><span class="sanction-text">30 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
+      <div class="rule-desc">Gerekli izin olmaksızın içerik, sunucu, grup veya hizmetlerin reklamını yapmak.</div>
+      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Sunucudan Atma + içeriğin kaldırılması</span></div><span class="sanction-tag tag-kick">Kick</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">2. Sefer</span><span class="sanction-text">3 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">Aşırı / Toplu</span><span class="sanction-text">7 günlük ila Kalıcı Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
     </div>
-    <div class="rule-card staff-card">
+    
+        <div class="rule-card staff-card">
       <div class="rule-head">
-        <div class="rule-title">Mass Advertising / Bot Spam <span class='en-tag'>(Toplu Reklam / Bot Spamı)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Mass Advertising / Bot Spam" aria-label="Kopyala: Mass Advertising / Bot Spam" title="Kopyala">
+        <div class="rule-title">Scam / Real Money Fraud <span class='en-tag'>(Dolandırıcılık / Dolandırıcılık Girişimi)</span></div>
+        <button type="button" class="copy-reason-btn" data-copy="Scam / Real Money Fraud" aria-label="Kopyala: Scam / Real Money Fraud" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
         </button>
       </div>
-      <div class="rule-desc">Botlar dahil olmak üzere içerik, sunucu, grup veya hizmetlerin toplu ölçekte reklamını yapmak.</div>
-      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">14 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">2+ Sefer</span><span class="sanction-text">30 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
+      <div class="rule-desc">Değerli eşyalar elde etmek amacıyla başkalarını kandırmaya çalışmak.</div>
+      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Kalıcı Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
     </div>
-          </div>
+    
+        <div class="rule-card staff-card">
+      <div class="rule-head">
+        <div class="rule-title">High-Value Trade Scam <span class='en-tag'>(3000$ Üzeri Oyun İçi Dolandırıcılık)</span></div>
+        <button type="button" class="copy-reason-btn" data-copy="High-Value Trade Scam" aria-label="Kopyala: High-Value Trade Scam" title="Kopyala">
+          <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span class="copy-btn-label">Kopyala</span>
+        </button>
+      </div>
+      <div class="rule-desc">Başka bir oyuncuyu 3.000$ üzerinde takas değeri olan bir işlemde dolandırmak.</div>
+      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">3 günlük Yasaklama + mağdurun zararının karşılanması</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">2. Sefer</span><span class="sanction-text">7 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">Aşırı Tekrar</span><span class="sanction-text">Kalıcı Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
+    </div>
+    
+        <div class="rule-card staff-card">
+      <div class="rule-head">
+        <div class="rule-title">Spreading Misinformation <span class='en-tag'>(Zararlı Yanlış Bilgi Yayma)</span></div>
+        <button type="button" class="copy-reason-btn" data-copy="Spreading Misinformation" aria-label="Kopyala: Spreading Misinformation" title="Kopyala">
+          <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span class="copy-btn-label">Kopyala</span>
+        </button>
+      </div>
+      <div class="rule-desc">Zarara, paniğe veya ciddi kafa karışıklığına yol açabilecek yanlış bilgileri kasıtlı yaymak.</div>
+      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Ağır Uyarı</span></div><span class="sanction-tag tag-warn">Warn</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">2. Sefer</span><span class="sanction-text">3 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">Ağır Durum</span><span class="sanction-text">7 günlük ila Kalıcı Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
+    </div>
+    
+        <div class="rule-card staff-card">
+      <div class="rule-head">
+        <div class="rule-title">Hate Campaign against Project <span class='en-tag'>(Projeye Karşı Zararlı Eleştiri / Sürekli Saldırı)</span></div>
+        <button type="button" class="copy-reason-btn" data-copy="Hate Campaign against Project" aria-label="Kopyala: Hate Campaign against Project" title="Kopyala">
+          <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span class="copy-btn-label">Kopyala</span>
+        </button>
+      </div>
+      <div class="rule-desc">Projeye zarar verici veya yıkıcı bir biçimde tekrar tekrar saldırmak ya da eleştirmek.</div>
+      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Ağır Uyarı</span></div><span class="sanction-tag tag-warn">Warn</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">2. Sefer</span><span class="sanction-text">3 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">Ağır Durum</span><span class="sanction-text">7 günlük ila Kalıcı Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
+    </div>
+    
+        <div class="rule-card staff-card">
+      <div class="rule-head">
+        <div class="rule-title">Exploit / Script / Cheat <span class='en-tag'>(Açık Kullanımı / Betik / Hile)</span></div>
+        <button type="button" class="copy-reason-btn" data-copy="Exploit / Script / Cheat" aria-label="Kopyala: Exploit / Script / Cheat" title="Kopyala">
+          <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span class="copy-btn-label">Kopyala</span>
+        </button>
+      </div>
+      <div class="rule-desc">Haksız bir kişisel avantaj elde etmek amacıyla üçüncü taraf aracı kullanmak.</div>
+      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Kalıcı Yasaklama + Kara Liste (Blacklist)</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
+    </div>
+    
+        <div class="rule-card staff-card">
+      <div class="rule-head">
+        <div class="rule-title">NSFW Content <span class='en-tag'>(Yasaklı İçerik / Uygunsuz İçerik Paylaşımı)</span></div>
+        <button type="button" class="copy-reason-btn" data-copy="NSFW Content" aria-label="Kopyala: NSFW Content" title="Kopyala">
+          <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span class="copy-btn-label">Kopyala</span>
+        </button>
+      </div>
+      <div class="rule-desc">Yasak veya iş ortamında uygun olmayan içerik paylaşmak veya dağıtmak.</div>
+      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Kalıcı Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
+    </div>
+    
+        <div class="rule-card staff-card">
+      <div class="rule-head">
+        <div class="rule-title">Doxx Attempt / Data Leak <span class='en-tag'>(Kişisel Bilgi İfşası Girişimi / Bilgilerin Sızdırılması)</span></div>
+        <button type="button" class="copy-reason-btn" data-copy="Doxx Attempt / Data Leak" aria-label="Kopyala: Doxx Attempt / Data Leak" title="Kopyala">
+          <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span class="copy-btn-label">Kopyala</span>
+        </button>
+      </div>
+      <div class="rule-desc">Birinin özel veya kişisel bilgilerini ifşa etmeye veya ele geçirmeye çalışmak.</div>
+      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Kalıcı Yasaklama + Kara Liste (Blacklist)</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
+    </div>
+    
+  </div>
+  <div class="harmful-box">
+    <div class="harmful-header">ZARARLI EYLEMLER VE HİLE PROTOKOLÜ <span class="harmful-en">(ZERO TOLERANCE POLICY)</span></div>
+    <div class="harmful-desc">
+      Hile, exploit, üçüncü taraf yazılım, doxxing veya gerçek para/Robux dolandırıcılığı içeren eylemlerde kademeli ceza sistemi uygulanmaz; ilk seferde doğrudan <strong>Kalıcı Yasaklama (Ban)</strong> ve <strong>Kara Liste (Blacklist)</strong> uygulanır. Oyun içi dolandırıcılık vakalarında mağdur oyuncunun zararı tazmin edilmeden hiçbir yasaklama kaldırılmaz.
+    </div>
+  </div>
         </div>
       </section>
+
       <section class="doc-section" id="diger-yaptirimlar" data-view="game" aria-labelledby="heading-diger-yaptirimlar">
         <div class="sec-head">
-          <span class="sec-eyebrow">OTHER</span>
-          <h2 id="heading-diger-yaptirimlar">7. Diğer Oyun İçi Yaptırımlar</h2>
-          <p class="sec-desc">AFK kasılma, anti-oyun davranışı, trol kullanıcı adları ve yaptırımdan kaçma kuralları.</p>
+          <span class="sec-eyebrow">DİĞER</span>
+          <h2 id="heading-diger-yaptirimlar">7. Diğer Yaptırımlar ve Yürürlük</h2>
+          <p class="sec-desc">Trol kullanıcı adı, gereksiz işten atma, yetki kötüye kullanımı, özel not ve yürürlük esasları.</p>
         </div>
         <div class="sec-body">
           <div class="cards-container">
-    <div class="rule-card staff-card">
+    
+        <div class="rule-card staff-card">
       <div class="rule-head">
-        <div class="rule-title">Abusive AFK Farming <span class='en-tag'>(Aşırı AFK Kasılma)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Abusive AFK Farming" aria-label="Kopyala: Abusive AFK Farming" title="Kopyala">
+        <div class="rule-title">AFK Farm <span class='en-tag'>(Aşırı Klavye Başında Olmadan Kasılma)</span></div>
+        <button type="button" class="copy-reason-btn" data-copy="AFK Farm" aria-label="Kopyala: AFK Farm" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
         </button>
       </div>
-      <div class="rule-desc">Haksız şekilde para, XP, ödül veya oyun içi kazanç elde etmek için AFK kalmak. (Kötüye kullanımda ilgili ilerleme sıfırlanır.)</div>
-      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Bildirim</span></div><span class="sanction-tag tag-notify">Notify</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">2. Sefer</span><span class="sanction-text">Uyarı</span></div><span class="sanction-tag tag-warn">Warn</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">3+ Sefer</span><span class="sanction-text">Sunucudan Atma</span></div><span class="sanction-tag tag-kick">Kick</span></div></div>
+      <div class="rule-desc">Oyun içi avantajları elde etmek amacıyla oyun içinde klavye başında olmadan kalmak.</div>
+      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Bildirim</span></div><span class="sanction-tag tag-notify">Notify</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">2. Sefer</span><span class="sanction-text">Uyarı</span></div><span class="sanction-tag tag-warn">Warn</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">3. Sefer</span><span class="sanction-text">Sunucudan Atma</span></div><span class="sanction-tag tag-kick">Kick</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">Aşırı Durum</span><span class="sanction-text">İlgili ilerlemenin sıfırlanması</span></div><span class="sanction-tag tag-notify">Reset</span></div></div>
     </div>
-    <div class="rule-card staff-card">
+    
+        <div class="rule-card staff-card">
       <div class="rule-head">
-        <div class="rule-title">Intentional Anti-Game Behavior <span class='en-tag'>(Kasıtlı Anti-Oyun Davranışı)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Intentional Anti-Game Behavior" aria-label="Kopyala: Intentional Anti-Game Behavior" title="Kopyala">
+        <div class="rule-title">Anti-Game / Griefing <span class='en-tag'>(Kasıtlı Anti-Oyun Davranışı)</span></div>
+        <button type="button" class="copy-reason-btn" data-copy="Anti-Game / Griefing" aria-label="Kopyala: Anti-Game / Griefing" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
         </button>
       </div>
-      <div class="rule-desc">Oynanışı kasıtlı olarak bozmak veya diğer oyuncuların deneyimini mahvetmek.</div>
-      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Bildirim</span></div><span class="sanction-tag tag-notify">Notify</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">2. Sefer</span><span class="sanction-text">Uyarı</span></div><span class="sanction-tag tag-warn">Warn</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">3. Sefer</span><span class="sanction-text">Sunucudan Atma</span></div><span class="sanction-tag tag-kick">Kick</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">4. Sefer</span><span class="sanction-text">3 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">5. Sefer</span><span class="sanction-text">7 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">6. Sefer</span><span class="sanction-text">14 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">7+ Sefer</span><span class="sanction-text">30 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
+      <div class="rule-desc">Oyun akışını kasıtlı olarak bozmak veya diğer oyuncuların deneyimini mahvetmek.</div>
+      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Uyarı</span></div><span class="sanction-tag tag-warn">Warn</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">2. Sefer</span><span class="sanction-text">Sunucudan Atma</span></div><span class="sanction-tag tag-kick">Kick</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">3. Sefer</span><span class="sanction-text">1 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">Aşırı Tekrar</span><span class="sanction-text">7 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
     </div>
-    <div class="rule-card staff-card">
+    
+        <div class="rule-card staff-card">
       <div class="rule-head">
-        <div class="rule-title">Troll / Non-RP Username <span class='en-tag'>(Trol / RP Dışı Kullanıcı Adı)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Troll / Non-RP Username" aria-label="Kopyala: Troll / Non-RP Username" title="Kopyala">
+        <div class="rule-title">Non-RP / Troll Username <span class='en-tag'>(Rol Yapma Dışı / Trol Kullanıcı Adı)</span></div>
+        <button type="button" class="copy-reason-btn" data-copy="Non-RP / Troll Username" aria-label="Kopyala: Non-RP / Troll Username" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
         </button>
       </div>
-      <div class="rule-desc">Uygunsuz, gerçekçi olmayan veya trollemek/RP bozmak amacıyla kullanılan kullanıcı adı.</div>
-      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Bildirim + zorunlu değişiklik</span></div><span class="sanction-tag tag-notify">Notify</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">Reddetme</span><span class="sanction-text">Sunucudan Atma</span></div><span class="sanction-tag tag-kick">Kick</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">Dönüşte Ret</span><span class="sanction-text">3 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
+      <div class="rule-desc">Uygunsuz, gerçekçi olmayan veya süreci sekteye uğratmaya yönelik kullanıcı adı.</div>
+      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Bildirim + zorunlu değişiklik</span></div><span class="sanction-tag tag-notify">Notify</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">Reddetme</span><span class="sanction-text">Sunucudan Atma</span></div><span class="sanction-tag tag-kick">Kick</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">Dönüşte Ret</span><span class="sanction-text">12 saatlik Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
     </div>
-    <div class="rule-card staff-card">
+    
+        <div class="rule-card staff-card">
       <div class="rule-head">
-        <div class="rule-title">Sanction Evasion <span class='en-tag'>(Yaptırımdan Kaçma)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Sanction Evasion" aria-label="Kopyala: Sanction Evasion" title="Kopyala">
+        <div class="rule-title">Troll Skin / Offensive Outfit <span class='en-tag'>(Trol Kaplama / Şok Edici İçerik)</span></div>
+        <button type="button" class="copy-reason-btn" data-copy="Troll Skin / Offensive Outfit" aria-label="Kopyala: Troll Skin / Offensive Outfit" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
         </button>
       </div>
-      <div class="rule-desc">Geçerli bir sebep olmaksızın Interstaff görüşmesinden ayrılmak gibi, bir yaptırımdan kaçmak için oyundan çıkıp tekrar girmek.</div>
-      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">Her Sefer</span><span class="sanction-text">Başlangıç yaptırımının iki katı (en fazla 30 gün)</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
+      <div class="rule-desc">Oyuncuyu rahatsız edici veya kışkırtıcı kaplama/içerikler.</div>
+      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Bildirim + zorunlu kaldırma</span></div><span class="sanction-tag tag-notify">Notify</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">Reddetme</span><span class="sanction-text">Sunucudan Atma</span></div><span class="sanction-tag tag-kick">Kick</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">Dönüşte Ret</span><span class="sanction-text">1 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
     </div>
-          </div>
+    
+        <div class="rule-card staff-card">
+      <div class="rule-head">
+        <div class="rule-title">Evading Sanction <span class='en-tag'>(Cezadan Kaçma)</span></div>
+        <button type="button" class="copy-reason-btn" data-copy="Evading Sanction" aria-label="Kopyala: Evading Sanction" title="Kopyala">
+          <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span class="copy-btn-label">Kopyala</span>
+        </button>
+      </div>
+      <div class="rule-desc">Geçerli bir neden olmaksızın personel değişimi sırasında ayrılan oyuncular için geçerlidir.</div>
+      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Başlangıç cezasının iki katı</span></div><span class="sanction-tag tag-warn">2x Ceza</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">Aşırı Durum</span><span class="sanction-text">Kalıcı Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
+    </div>
+    
+  </div>
+  <div class="notice-card">
+    <div class="notice-title">YÖNETİM, DİSİPLİN VE İTİRAZ ESASLARI <span class="notice-en">(GENERAL DISCIPLINARY & APPEALS)</span></div>
+    <div class="notice-desc">
+      Bu belgedeki yaptırımlar tüm oyuncular ve yetkili kadrosu için bağlayıcıdır. Kuralları bilmemek mazeret kabul edilmez. Haksız uygulandığı düşünülen yaptırımlar için oyuncular Discord destek kanalları üzerinden <strong>Ceza İtiraz Talebi</strong> açabilir; inceleme yalnızca video/ses kanıtları doğrultusunda Üst Yönetim tarafından sonuçlandırılır.
+    </div>
+  </div>
+  <div class="directive-box">
+    <div class="directive-header">YÜRÜRLÜK VE UYGULAMA ESASLARI <span class="directive-en">(ENFORCEMENT & VALIDITY)</span></div>
+    <div class="directive-desc">
+      İşbu Ceza ve Yaptırım Yönetmeliği, Prison RP Türkiye Üst Yönetimi tarafından onaylanarak yürürlüğe girmiştir. Yönetim, sunucu düzenini ve rol kalitesini korumak amacıyla gerekli gördüğü durumlarda maddelerde güncelleme yapma hakkını saklı tutar.
+    </div>
+  </div>
         </div>
       </section>
+
       <section class="doc-section view-hidden" id="discord-verbal" data-view="discord" aria-labelledby="heading-discord-verbal">
         <div class="sec-head">
           <span class="sec-eyebrow">DISCORD · VERBAL</span>
