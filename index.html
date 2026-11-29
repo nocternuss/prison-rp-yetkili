@@ -1835,9 +1835,33 @@
     }
   });
 
-  document.querySelectorAll('.toc-link').forEach((link) => {
-    link.addEventListener('click', () => {
-      if (window.innerWidth < 960) setDrawer(false);
+  // Keep URL clean without #hash or ?query while preserving smooth section navigation
+  if (window.location.hash) {
+    const initialTarget = document.getElementById(window.location.hash.slice(1));
+    if (initialTarget) {
+      requestAnimationFrame(() => initialTarget.scrollIntoView());
+    }
+  }
+  if ((window.location.hash || window.location.search) && window.history && window.history.replaceState) {
+    window.history.replaceState(null, '', window.location.pathname);
+  }
+
+  document.querySelectorAll('.toc-link, .hero-chip').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      const href = link.getAttribute('href');
+      if (href && href.startsWith('#')) {
+        const target = document.getElementById(href.slice(1));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth' });
+          if (window.history && window.history.replaceState) {
+            window.history.replaceState(null, '', window.location.pathname);
+          }
+        }
+      }
+      if (link.classList.contains('toc-link') && window.innerWidth < 960) {
+        setDrawer(false);
+      }
     });
   });
 
