@@ -64,31 +64,70 @@
     }
 
     html[data-theme="dark"] {
-      --bg-page: #0b0d13;
-      --bg-surface: #111520;
-      --bg-card: #141925;
-      --bg-card-hover: #191f2e;
-      --bg-header: rgba(11, 13, 19, 0.92);
-      --bg-chip: #0f131d;
-      --bg-sub: rgba(204, 0, 0, 0.12);
-      --bg-box: #151a27;
-      --border-hairline: #232a3b;
-      --border-strong: #323b52;
+      --bg-page: #030406;
+      --bg-surface: rgba(10, 12, 16, 0.86);
+      --bg-card: rgba(10, 12, 16, 0.80);
+      --bg-card-hover: rgba(15, 18, 25, 0.88);
+      --bg-header: rgba(3, 4, 6, 0.86);
+      --bg-chip: rgba(14, 17, 24, 0.82);
+      --bg-sub: rgba(204, 0, 0, 0.14);
+      --bg-box: rgba(12, 15, 21, 0.84);
+      --border-hairline: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.15);
       --text-primary: #f8fafc;
-      --text-secondary: #cbd5e1;
+      --text-secondary: #e2e8f0;
       --text-muted: #94a3b8;
       --accent: #cc0000;
       --accent-bright: #ef4444;
-      --accent-soft: rgba(204, 0, 0, 0.16);
-      --accent-border: rgba(239, 68, 68, 0.36);
+      --accent-soft: rgba(204, 0, 0, 0.18);
+      --accent-border: rgba(239, 68, 68, 0.42);
       --accent-text: #fca5a5;
       --tag-red: #ff5c5c;
-      --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.32);
-      --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.5);
-      --shadow-card-hover: 0 12px 26px rgba(0, 0, 0, 0.45);
-      --copy-bg: rgba(255, 255, 255, 0.03);
-      --copy-bg-hover: rgba(204, 0, 0, 0.12);
-      --copy-bg-done: rgba(204, 0, 0, 0.18);
+      --shadow-sm: 0 8px 24px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      --shadow-md: 0 16px 36px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      --shadow-card-hover: 0 14px 32px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      --copy-bg: rgba(255, 255, 255, 0.04);
+      --copy-bg-hover: rgba(204, 0, 0, 0.16);
+      --copy-bg-done: rgba(204, 0, 0, 0.22);
+    }
+    html[data-theme="dark"] body {
+      background-color: #030406;
+      background-image:
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.015) 0 1px, transparent 1px 6px),
+        repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.015) 0 1px, transparent 1px 6px);
+    }
+    html[data-theme="dark"] body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background: url('./assets/ataturk-bg.png?v=1') center 14% / cover no-repeat;
+      opacity: 0.28;
+      filter: grayscale(100%) contrast(1.08);
+    }
+    html[data-theme="dark"] body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at 60% 24%, rgba(3, 4, 6, 0.12) 0%, rgba(3, 4, 6, 0.68) 62%, rgba(3, 4, 6, 0.94) 100%);
+    }
+    html[data-theme="dark"] .shell {
+      position: relative;
+      z-index: 1;
+    }
+    html[data-theme="dark"] .sidebar-acc,
+    html[data-theme="dark"] .doc-hero,
+    html[data-theme="dark"] .search-box,
+    html[data-theme="dark"] .rule-card,
+    html[data-theme="dark"] .directive-box,
+    html[data-theme="dark"] .protocol-box,
+    html[data-theme="dark"] .harmful-box,
+    html[data-theme="dark"] .notice-card {
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -1012,29 +1051,29 @@
         </button>
       </div>
 
-      <div class="sidebar-acc" data-acc-view="esaslar">
-        <button type="button" class="acc-trigger" aria-expanded="false">
+      <div class="sidebar-acc is-open is-active-view" data-acc-view="esaslar">
+        <button type="button" class="acc-trigger" aria-expanded="true">
           <span>Uygulama Esasları</span>
           <span class="acc-meta"><span class="acc-count">4</span><svg class="acc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span>
         </button>
         <div class="acc-body">
           <div class="acc-inner">
             <nav class="toc-list">
-              <a class="toc-link" href="#genel-esaslar" data-target-view="esaslar"><span class="toc-tag">GENEL</span><span class="toc-text">Uygulama Esasları</span></a>
+              <a class="toc-link is-active" href="#genel-esaslar" data-target-view="esaslar"><span class="toc-tag">GENEL</span><span class="toc-text">Uygulama Esasları</span></a>
             </nav>
           </div>
         </div>
       </div>
 
-      <div class="sidebar-acc is-open is-active-view" data-acc-view="game">
-        <button type="button" class="acc-trigger" aria-expanded="true">
+      <div class="sidebar-acc" data-acc-view="game">
+        <button type="button" class="acc-trigger" aria-expanded="false">
           <span>Oyun İçi Kurallar</span>
-          <span class="acc-meta"><span class="acc-count">45</span><svg class="acc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span>
+          <span class="acc-meta"><span class="acc-count">46</span><svg class="acc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span>
         </button>
         <div class="acc-body">
           <div class="acc-inner">
             <nav class="toc-list">
-              <a class="toc-link is-active" href="#sozel" data-target-view="game"><span class="toc-tag">VERBAL</span><span class="toc-text">Sözel İhlaller</span></a>
+              <a class="toc-link" href="#sozel" data-target-view="game"><span class="toc-tag">VERBAL</span><span class="toc-text">Sözel İhlaller</span></a>
               <a class="toc-link" href="#rol-yapma" data-target-view="game"><span class="toc-tag">ROLEPLAY</span><span class="toc-text">Rol Yapma</span></a>
               <a class="toc-link" href="#yetkili-iliskileri" data-target-view="game"><span class="toc-tag">INTERSTAFF</span><span class="toc-text">Yetkili İlişkileri</span></a>
               <a class="toc-link" href="#ses" data-target-view="game"><span class="toc-tag">SES / MIC</span><span class="toc-text">Ses Kuralları</span></a>
@@ -1077,12 +1116,12 @@
         </div>
         <p class="hero-lead">Sözel, Rol Yapma, Interstaff, Ses, Flört RP, Zararlı eylemler, Ticket protokolleri ve Discord kuralları için kademeli yaptırım rehberi.</p>
         <div class="view-tabs" role="tablist" aria-label="Bölüm görünümü seç">
-          <button type="button" class="view-tab-btn" data-view-tab="esaslar">Uygulama Esasları</button>
-          <button type="button" class="view-tab-btn is-active" data-view-tab="game">Oyun İçi Kurallar (45)</button>
+          <button type="button" class="view-tab-btn is-active" data-view-tab="esaslar">Uygulama Esasları</button>
+          <button type="button" class="view-tab-btn" data-view-tab="game">Oyun İçi Kurallar (46)</button>
           <button type="button" class="view-tab-btn" data-view-tab="discord">Discord Kuralları (21)</button>
         </div>
         <div class="hero-chips">
-          <a class="hero-chip view-hidden" href="#genel-esaslar" data-chip-view="esaslar">Uygulama Esasları</a><a class="hero-chip" href="#sozel" data-chip-view="game">Sözel İhlaller</a><a class="hero-chip" href="#rol-yapma" data-chip-view="game">Rol Yapma</a><a class="hero-chip" href="#yetkili-iliskileri" data-chip-view="game">Yetkili İlişkileri</a><a class="hero-chip" href="#ses" data-chip-view="game">Ses Kuralları</a><a class="hero-chip" href="#flort-rp" data-chip-view="game">Flört RP / 18+</a><a class="hero-chip" href="#zararli" data-chip-view="game">Zararlı Eylemler</a><a class="hero-chip" href="#diger-yaptirimlar" data-chip-view="game">Diğer Yaptırımlar</a><a class="hero-chip view-hidden" href="#discord-verbal" data-chip-view="discord">Discord Sözel</a><a class="hero-chip view-hidden" href="#discord-profile" data-chip-view="discord">Discord Profil</a><a class="hero-chip view-hidden" href="#discord-audio" data-chip-view="discord">Discord Ses</a><a class="hero-chip view-hidden" href="#discord-harmful" data-chip-view="discord">Discord Zararlı</a>
+          <a class="hero-chip" href="#genel-esaslar" data-chip-view="esaslar">Uygulama Esasları</a><a class="hero-chip view-hidden" href="#sozel" data-chip-view="game">Sözel İhlaller</a><a class="hero-chip view-hidden" href="#rol-yapma" data-chip-view="game">Rol Yapma</a><a class="hero-chip view-hidden" href="#yetkili-iliskileri" data-chip-view="game">Yetkili İlişkileri</a><a class="hero-chip view-hidden" href="#ses" data-chip-view="game">Ses Kuralları</a><a class="hero-chip view-hidden" href="#flort-rp" data-chip-view="game">Flört RP / 18+</a><a class="hero-chip view-hidden" href="#zararli" data-chip-view="game">Zararlı Eylemler</a><a class="hero-chip view-hidden" href="#diger-yaptirimlar" data-chip-view="game">Diğer Yaptırımlar</a><a class="hero-chip view-hidden" href="#discord-verbal" data-chip-view="discord">Discord Sözel</a><a class="hero-chip view-hidden" href="#discord-profile" data-chip-view="discord">Discord Profil</a><a class="hero-chip view-hidden" href="#discord-audio" data-chip-view="discord">Discord Ses</a><a class="hero-chip view-hidden" href="#discord-harmful" data-chip-view="discord">Discord Zararlı</a>
         </div>
       </section>
 
@@ -1101,7 +1140,7 @@
         <button id="reset-search-btn" class="reset-btn" type="button">Aramayı Sıfırla</button>
       </div>
 
-      <section class="doc-section view-hidden" id="genel-esaslar" data-view="esaslar" aria-labelledby="heading-genel-esaslar">
+      <section class="doc-section" id="genel-esaslar" data-view="esaslar" aria-labelledby="heading-genel-esaslar">
         <div class="sec-head">
           <span class="sec-eyebrow">PRISON RP TÜRKİYE · GENEL ESASLAR</span>
           <h2 id="heading-genel-esaslar">Uygulama Esasları, Ticket ve İtiraz Protokolleri</h2>
@@ -1178,7 +1217,7 @@
         </div>
       </section>
 
-      <section class="doc-section" id="sozel" data-view="game" aria-labelledby="heading-sozel">
+      <section class="doc-section view-hidden" id="sozel" data-view="game" aria-labelledby="heading-sozel">
         <div class="sec-head">
           <span class="sec-eyebrow">VERBAL</span>
           <h2 id="heading-sozel">1. Sözel İhlaller</h2>
@@ -1189,15 +1228,27 @@
     
         <div class="rule-card staff-card">
       <div class="rule-head">
-        <div class="rule-title">Insults Towards a Player / Parental Insults <span class='en-tag'>(Oyuncuya Yönelik Hakaret / ADK)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Insults Towards a Player / Parental Insults" aria-label="Kopyala: Insults Towards a Player / Parental Insults" title="Kopyala">
+        <div class="rule-title">Insults Towards a Player <span class='en-tag'>(Oyuncuya Yönelik Hakaret)</span></div>
+        <button type="button" class="copy-reason-btn" data-copy="Insults Towards a Player" aria-label="Kopyala: Insults Towards a Player" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
         </button>
       </div>
-      <div class="rule-desc">Başka bir oyuncuya yönelik sözlü hakaret veya ailevi değerlere küfür (ADK). ADK ağırlığına göre ban süresi doğrudan 7 günden de başlatılabilir.</div>
-      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Bildirim</span></div><span class="sanction-tag tag-notify">Notify</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">2. Sefer</span><span class="sanction-text">Uyarı</span></div><span class="sanction-tag tag-warn">Warn</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">3. Sefer</span><span class="sanction-text">Sunucudan Atma</span></div><span class="sanction-tag tag-kick">Kick</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">4. Sefer</span><span class="sanction-text">12 saatlik Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">Aşırı Tekrar</span><span class="sanction-text">3 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">ADK</span><span class="sanction-text">Ağırlığına göre 7 günlük Yasaklama ila Kalıcı Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
+      <div class="rule-desc">Başka bir oyuncuya yönelik sözlü hakaret veya küfür.</div>
+      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Bildirim</span></div><span class="sanction-tag tag-notify">Notify</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">2. Sefer</span><span class="sanction-text">Uyarı</span></div><span class="sanction-tag tag-warn">Warn</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">3. Sefer</span><span class="sanction-text">Sunucudan Atma</span></div><span class="sanction-tag tag-kick">Kick</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">4. Sefer</span><span class="sanction-text">12 saatlik Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">Aşırı Tekrar</span><span class="sanction-text">3 günlük Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
+    </div>
+    <div class="rule-card staff-card">
+      <div class="rule-head">
+        <div class="rule-title">Family Insult <span class='en-tag'>(Ailevi Değerlere Küfür / ADK)</span></div>
+        <button type="button" class="copy-reason-btn" data-copy="Family Insult" aria-label="Kopyala: Family Insult" title="Kopyala">
+          <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span class="copy-btn-label">Kopyala</span>
+        </button>
+      </div>
+      <div class="rule-desc">Bir oyuncunun ailesine veya ailevi değerlerine yönelik hakaret ve küfür (ADK). Ağırlığına göre ban süresi doğrudan 7 günden başlatılabilir veya kalıcı olarak uygulanabilir.</div>
+      <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">ADK</span><span class="sanction-text">Ağırlığına göre 7 günlük Yasaklama ila Kalıcı Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
     </div>
     
         <div class="rule-card staff-card">
@@ -1281,7 +1332,7 @@
         </div>
       </section>
 
-      <section class="doc-section" id="rol-yapma" data-view="game" aria-labelledby="heading-rol-yapma">
+      <section class="doc-section view-hidden" id="rol-yapma" data-view="game" aria-labelledby="heading-rol-yapma">
         <div class="sec-head">
           <span class="sec-eyebrow">ROLEPLAY</span>
           <h2 id="heading-rol-yapma">2. Rol Yapma &amp; Çatışma İhlalleri</h2>
@@ -1451,7 +1502,7 @@
         </div>
       </section>
 
-      <section class="doc-section" id="yetkili-iliskileri" data-view="game" aria-labelledby="heading-yetkili-iliskileri">
+      <section class="doc-section view-hidden" id="yetkili-iliskileri" data-view="game" aria-labelledby="heading-yetkili-iliskileri">
         <div class="sec-head">
           <span class="sec-eyebrow">INTERSTAFF</span>
           <h2 id="heading-yetkili-iliskileri">3. Yetkili İlişkileri (Interstaff)</h2>
@@ -1561,7 +1612,7 @@
         </div>
       </section>
 
-      <section class="doc-section" id="ses" data-view="game" aria-labelledby="heading-ses">
+      <section class="doc-section view-hidden" id="ses" data-view="game" aria-labelledby="heading-ses">
         <div class="sec-head">
           <span class="sec-eyebrow">SES / MIC</span>
           <h2 id="heading-ses">4. Ses &amp; Mikrofon İhlalleri</h2>
@@ -1626,7 +1677,7 @@
         </div>
       </section>
 
-      <section class="doc-section" id="flort-rp" data-view="game" aria-labelledby="heading-flort-rp">
+      <section class="doc-section view-hidden" id="flort-rp" data-view="game" aria-labelledby="heading-flort-rp">
         <div class="sec-head">
           <span class="sec-eyebrow">FRP / ERP</span>
           <h2 id="heading-flort-rp">5. Flört RP ve +18 İçerik</h2>
@@ -1691,7 +1742,7 @@
         </div>
       </section>
 
-      <section class="doc-section" id="zararli" data-view="game" aria-labelledby="heading-zararli">
+      <section class="doc-section view-hidden" id="zararli" data-view="game" aria-labelledby="heading-zararli">
         <div class="sec-head">
           <span class="sec-eyebrow">HARMFUL</span>
           <h2 id="heading-zararli">6. Zararlı ve Güvenlik İhlalleri</h2>
@@ -1827,7 +1878,7 @@
         </div>
       </section>
 
-      <section class="doc-section" id="diger-yaptirimlar" data-view="game" aria-labelledby="heading-diger-yaptirimlar">
+      <section class="doc-section view-hidden" id="diger-yaptirimlar" data-view="game" aria-labelledby="heading-diger-yaptirimlar">
         <div class="sec-head">
           <span class="sec-eyebrow">DİĞER</span>
           <h2 id="heading-diger-yaptirimlar">7. Diğer Yaptırımlar ve Yürürlük</h2>
@@ -1921,20 +1972,20 @@
         <div class="sec-head">
           <span class="sec-eyebrow">DISCORD · VERBAL</span>
           <h2 id="heading-discord-verbal">1. Discord — Sözel İhlaller</h2>
-          <p class="sec-desc">Üyelerin Discord kanallarında, alt başlıklarda, ses odalarında, ticketlarda ve DM üzerinden iletişim kuralları.</p>
+          <p class="sec-desc">Oyuncuların Discord kanallarında, alt başlıklarda, ses odalarında, ticketlarda ve DM üzerinden iletişim kuralları.</p>
         </div>
         <div class="sec-body">
           <div class="cards-container">
     <div class="rule-card staff-card">
       <div class="rule-head">
-        <div class="rule-title">Insulting Comments Toward a Member <span class='en-tag'>(Üyeye Yönelik Hakaret)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Insulting Comments Toward a Member" aria-label="Kopyala: Insulting Comments Toward a Member" title="Kopyala">
+        <div class="rule-title">Insulting Comments Toward a Player <span class='en-tag'>(Oyuncuya Yönelik Hakaret)</span></div>
+        <button type="button" class="copy-reason-btn" data-copy="Insulting Comments Toward a Player" aria-label="Kopyala: Insulting Comments Toward a Player" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
         </button>
       </div>
-      <div class="rule-desc">Bir metin kanalında, alt başlıkta (thread) veya ses kanalında başka bir üyeye hakaret etmek.</div>
+      <div class="rule-desc">Bir metin kanalında, alt başlıkta (thread) veya ses kanalında başka bir oyuncuya hakaret etmek.</div>
       <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">1 gün Zaman Aşımı</span></div><span class="sanction-tag tag-timeout">Timeout</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">2. Sefer</span><span class="sanction-text">3 gün Zaman Aşımı</span></div><span class="sanction-tag tag-timeout">Timeout</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">3. Sefer</span><span class="sanction-text">Kalıcı Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
     </div>
     <div class="rule-card staff-card">
@@ -1951,14 +2002,14 @@
     </div>
     <div class="rule-card staff-card">
       <div class="rule-head">
-        <div class="rule-title">Parental Insults <span class='en-tag'>(Ailevi Değerlere Küfür)</span></div>
-        <button type="button" class="copy-reason-btn" data-copy="Parental Insults" aria-label="Kopyala: Parental Insults" title="Kopyala">
+        <div class="rule-title">Family Insult <span class='en-tag'>(Ailevi Değerlere Küfür / ADK)</span></div>
+        <button type="button" class="copy-reason-btn" data-copy="Family Insult" aria-label="Kopyala: Family Insult" title="Kopyala">
           <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span class="copy-btn-label">Kopyala</span>
         </button>
       </div>
-      <div class="rule-desc">Birinin ebeveynlerine veya aile üyelerine hakaret etmek.</div>
+      <div class="rule-desc">Bir oyuncunun ailesine veya ailevi değerlerine hakaret etmek.</div>
       <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Kalıcı Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
     </div>
     <div class="rule-card staff-card">
@@ -1982,7 +2033,7 @@
           <span class="copy-btn-label">Kopyala</span>
         </button>
       </div>
-      <div class="rule-desc">Başka bir üyeyle alay etmek, onu küçümsemek veya aşağılayıcı bir dille konuşmak.</div>
+      <div class="rule-desc">Başka bir oyuncuyla alay etmek, onu küçümsemek veya aşağılayıcı bir dille konuşmak.</div>
       <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Uyarı</span></div><span class="sanction-tag tag-warn">Warn</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">2. Sefer</span><span class="sanction-text">1 gün Zaman Aşımı</span></div><span class="sanction-tag tag-timeout">Timeout</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">3. Sefer</span><span class="sanction-text">3 gün Zaman Aşımı</span></div><span class="sanction-tag tag-timeout">Timeout</span></div><div class="sanction-item"><div class="sanction-left"><span class="step-box">4. Sefer</span><span class="sanction-text">Kalıcı Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
     </div>
     <div class="rule-card staff-card">
@@ -2135,7 +2186,7 @@
           <span class="copy-btn-label">Kopyala</span>
         </button>
       </div>
-      <div class="rule-desc">Kanallarda veya üyelerin özel mesajlarında (DM) başka bir Discord sunucusunun davet linkini paylaşmak ya da tanıtımını yapmak.</div>
+      <div class="rule-desc">Kanallarda veya oyuncuların özel mesajlarında (DM) başka bir Discord sunucusunun davet linkini paylaşmak ya da tanıtımını yapmak.</div>
       <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Kalıcı Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
     </div>
     <div class="rule-card staff-card">
@@ -2171,7 +2222,7 @@
           <span class="copy-btn-label">Kopyala</span>
         </button>
       </div>
-      <div class="rule-desc">Durması istendikten sonra bir üyeyi tekrar tekrar istenmeyen mesajlar, etiketlemeler (mention) veya DM ile hedef almak. (Tespit edilen suç ortağı da kalıcı banlanır.)</div>
+      <div class="rule-desc">Durması istendikten sonra bir oyuncuyu tekrar tekrar istenmeyen mesajlar, etiketlemeler (mention) veya DM ile hedef almak. (Tespit edilen suç ortağı da kalıcı banlanır.)</div>
       <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Kalıcı Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
     </div>
     <div class="rule-card staff-card">
@@ -2195,7 +2246,7 @@
           <span class="copy-btn-label">Kopyala</span>
         </button>
       </div>
-      <div class="rule-desc">Bir üyeye ısrarla gerçek adını, yaşını, konumunu, fotoğrafını veya diğer özel bilgilerini sormak.</div>
+      <div class="rule-desc">Bir oyuncuya ısrarla gerçek adını, yaşını, konumunu, fotoğrafını veya diğer özel bilgilerini sormak.</div>
       <div class="sanction-list"><div class="sanction-item"><div class="sanction-left"><span class="step-box">İlk Sefer</span><span class="sanction-text">Kalıcı Yasaklama</span></div><span class="sanction-tag tag-ban">Ban</span></div></div>
     </div>
     <div class="rule-card staff-card">
@@ -2292,7 +2343,7 @@
   }
 
   // 4. View switcher & Click-to-open Sidebar Accordions
-  let activeView = 'game';
+  let activeView = 'esaslar';
   const sections = Array.from(document.querySelectorAll('.doc-section'));
   const viewTabs = Array.from(document.querySelectorAll('[data-view-tab]'));
   const heroChips = Array.from(document.querySelectorAll('[data-chip-view]'));
